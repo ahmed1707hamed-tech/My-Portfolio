@@ -10,7 +10,7 @@ const Contact = () => {
     const formRef = useRef();
     const { t, isRTL } = useLanguage();
 
-    const SERVICE_ID = "service_xqf8lth";
+    const SERVICE_ID = "service_sb56fzn";
     const TEMPLATE_ID = "template_0fafhc9";
     const PUBLIC_KEY = "5ARUwkGWcGbfTxqeO";
 
