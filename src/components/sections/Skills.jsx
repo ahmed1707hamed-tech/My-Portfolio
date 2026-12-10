@@ -5,9 +5,11 @@ import { Pagination, Autoplay, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const Skills = () => {
     const sectionRef = useRef(null);
+    const { t, dir, isRTL } = useLanguage();
 
     useEffect(() => {
         const skillsObserver = new IntersectionObserver((entries) => {
@@ -37,115 +39,21 @@ const Skills = () => {
         return () => skillsObserver.disconnect();
     }, []);
 
-    const circularSkills = [
-        { label: 'Cloud', sub: 'AWS Expert', percent: 90, icon: 'fab fa-aws' },
-        { label: 'Containers', sub: 'Docker + K8s', percent: 88, icon: 'fab fa-docker' },
-        { label: 'CI/CD', sub: 'Pipelines', percent: 92, icon: 'fas fa-infinity' },
-        { label: 'IaC', sub: 'Terraform', percent: 85, icon: 'fas fa-code-branch' },
-        { label: 'Networking', sub: 'CCNA / CCNP', percent: 80, icon: 'fas fa-network-wired' },
-    ];
-
-    const skillCards = [
-        {
-            title: 'Cloud Platform',
-            count: '4 Tools',
-            icon: 'fab fa-aws',
-            metrics: [
-                { label: 'EC2 & VPC', percent: 90 },
-                { label: 'IAM & Security', percent: 85 },
-                { label: 'S3 Storage', percent: 88 },
-                { label: 'Load Balancer', percent: 82 },
-            ]
-        },
-        {
-            title: 'DevOps & CI/CD',
-            count: '4 Tools',
-            icon: 'fas fa-infinity',
-            metrics: [
-                { label: 'Jenkins', percent: 88 },
-                { label: 'GitHub Actions', percent: 85 },
-                { label: 'CI/CD Pipelines', percent: 90 },
-                { label: 'Automation', percent: 87 },
-            ]
-        },
-        {
-            title: 'Containers & Orchestration',
-            count: '4 Tools',
-            icon: 'fab fa-docker',
-            metrics: [
-                { label: 'Docker', percent: 92 },
-                { label: 'Docker Compose', percent: 88 },
-                { label: 'Kubernetes', percent: 85 },
-                { label: 'Container Security', percent: 80 },
-            ]
-        },
-        {
-            title: 'Infrastructure as Code',
-            count: '3 Tools',
-            icon: 'fas fa-code-branch',
-            metrics: [
-                { label: 'Terraform', percent: 87 },
-                { label: 'Infrastructure Automation', percent: 85 },
-                { label: 'Provisioning', percent: 83 },
-            ]
-        },
-        {
-            title: 'Networking',
-            count: '4 Tools',
-            icon: 'fas fa-network-wired',
-            metrics: [
-                { label: 'Routing & Switching', percent: 92 },
-                { label: 'TCP/IP', percent: 90 },
-                { label: 'Network Security', percent: 85 },
-                { label: 'Load Balancing', percent: 84 },
-            ]
-        },
-        {
-            title: 'Programming & Scripting',
-            count: '3 Tools',
-            icon: 'fas fa-terminal',
-            metrics: [
-                { label: 'Python', percent: 85 },
-                { label: 'Bash', percent: 82 },
-                { label: 'Shell Scripting', percent: 80 },
-            ]
-        },
-        {
-            title: 'Operating Systems',
-            count: '4 Tools',
-            icon: 'fab fa-linux',
-            metrics: [
-                { label: 'Linux Administration', percent: 92 },
-                { label: 'Windows Server', percent: 85 },
-                { label: 'System Hardening', percent: 83 },
-                { label: 'Process Management', percent: 86 },
-            ]
-        },
-        {
-            title: 'Monitoring & Observability',
-            count: '4 Tools',
-            icon: 'fas fa-chart-line',
-            metrics: [
-                { label: 'Prometheus', percent: 88 },
-                { label: 'Grafana', percent: 87 },
-                { label: 'Logging (ELK / Loki)', percent: 85 },
-                { label: 'Metrics & Alerting', percent: 86 },
-            ]
-        }
-    ];
+    const circularSkills = t.skills.circularSkills;
+    const skillCards = t.skills.skillCards;
 
     return (
         <section id="skills" className="section" ref={sectionRef}>
             <div className="container mx-auto px-8">
                 <div className="section-header animate-up text-center mb-16">
                     <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
-                        Expertise
+                        {t.skills.subtitle}
                     </span>
                     <h2 className="section-title text-4xl md:text-5xl font-black mb-4">
-                        Skills & Technologies
+                        {t.skills.title}
                     </h2>
                     <p className="section-desc text-[var(--clr-text-dim)] max-w-2xl mx-auto">
-                        A comprehensive toolkit for building and managing modern cloud infrastructure.
+                        {t.skills.description}
                     </p>
                 </div>
 
@@ -196,32 +104,34 @@ const Skills = () => {
                     {/* Previous skills button */}
                     <button
                         type="button"
-                        className="skills-prev absolute left-0 top-1/2 -translate-y-1/2 z-10
+                        className="skills-prev absolute start-0 top-1/2 -translate-y-1/2 z-10
                         w-11 h-11 rounded-full bg-[var(--clr-card-bg)]
                         border border-[var(--clr-card-border)]
                         text-[var(--clr-accent)] hover:bg-[var(--clr-accent)]
                         hover:text-black transition-all duration-300
                         flex items-center justify-center cursor-pointer"
-                        aria-label="Previous skills"
+                        aria-label={t.skills.prevAria}
                     >
-                        <i className="fas fa-chevron-left"></i>
+                        <i className={`fas fa-chevron-${isRTL ? 'right' : 'left'}`}></i>
                     </button>
 
                     {/* Next skills button */}
                     <button
                         type="button"
-                        className="skills-next absolute right-0 top-1/2 -translate-y-1/2 z-10
+                        className="skills-next absolute end-0 top-1/2 -translate-y-1/2 z-10
                         w-11 h-11 rounded-full bg-[var(--clr-card-bg)]
                         border border-[var(--clr-card-border)]
                         text-[var(--clr-accent)] hover:bg-[var(--clr-accent)]
                         hover:text-black transition-all duration-300
                         flex items-center justify-center cursor-pointer"
-                        aria-label="Next skills"
+                        aria-label={t.skills.nextAria}
                     >
-                        <i className="fas fa-chevron-right"></i>
+                        <i className={`fas fa-chevron-${isRTL ? 'left' : 'right'}`}></i>
                     </button>
 
                     <Swiper
+                        key={dir}
+                        dir={dir}
                         modules={[Pagination, Autoplay, Navigation]}
                         slidesPerView={1}
                         spaceBetween={20}

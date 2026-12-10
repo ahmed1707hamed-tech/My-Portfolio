@@ -217,18 +217,31 @@ html {
     transform: translateY(0);
   }
 
+  /* RTL Typography & Layout Support */
+  [dir="rtl"] body {
+    font-family: 'Inter', 'Cairo', sans-serif;
+  }
+
+  [dir="rtl"] *:not(code):not(pre):not([dir="ltr"]):not([dir="ltr"] *) {
+    letter-spacing: 0 !important;
+  }
+
   /* Mobile Adjustments */
   @media (max-width: 768px) {
     h2 { font-size: 2.25rem !important; text-align: left !important; }
+    [dir="rtl"] h2 { text-align: right !important; }
     h3 { font-size: 1.5rem !important; }
     .section-header { text-align: left !important; margin-bottom: 3rem !important; }
+    [dir="rtl"] .section-header { text-align: right !important; }
     .container { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
     
     .floating-social-container, .scroll-top-btn {
       bottom: 15px !important;
     }
     .floating-social-container { left: 15px !important; }
+    [dir="rtl"] .floating-social-container { left: auto !important; right: 15px !important; }
     .scroll-top-btn { right: 15px !important; }
+    [dir="rtl"] .scroll-top-btn { right: auto !important; left: 15px !important; }
     
     body.menu-open .floating-social-container,
     body.menu-open .scroll-top-btn {

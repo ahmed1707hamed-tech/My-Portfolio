@@ -1,16 +1,19 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('hero');
+    const { t, isRTL } = useLanguage();
 
     const navLinks = [
-        { name: 'Home', href: '#hero', id: 'hero', icon: 'fas fa-home' },
-        { name: 'About', href: '#about', id: 'about', icon: 'fas fa-user' },
-        { name: 'Skills', href: '#skills', id: 'skills', icon: 'fas fa-tools' },
-        { name: 'Projects', href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
-        { name: 'Certifications', href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
+        { name: t.nav.home, href: '#hero', id: 'hero', icon: 'fas fa-home' },
+        { name: t.nav.about, href: '#about', id: 'about', icon: 'fas fa-user' },
+        { name: t.nav.skills, href: '#skills', id: 'skills', icon: 'fas fa-tools' },
+        { name: t.nav.projects, href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
+        { name: t.nav.certifications, href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
     ];
 
     const handleNavClick = (id) => {
@@ -71,7 +74,7 @@ const Navbar = () => {
                     <nav className={`flex items-center justify-between px-6 py-2.5 rounded-full border transition-all duration-700 ${isScrolled ? 'bg-[rgba(10,12,16,0.92)] border-[rgba(0,210,255,0.35)] backdrop-blur-2xl shadow-[0_15px_50px_rgba(0,0,0,0.7)]' : 'bg-transparent border-transparent'}`}>
                         {/* Logo */}
                         <a href="#" className="logo flex items-center gap-2 group shrink-0" onClick={() => handleNavClick('hero')}>
-                            <span className={`font-black tracking-tighter text-white transition-all duration-500 ${isScrolled ? 'text-xl' : 'text-2xl'}`}>
+                            <span dir="ltr" className={`font-black tracking-tighter text-white transition-all duration-500 ${isScrolled ? 'text-xl' : 'text-2xl'}`}>
                                 <span className="text-[var(--clr-accent)]">&lt;</span>A<span className="hidden md:inline">HMED</span><span className="text-[var(--clr-accent)]">/</span>H<span className="hidden md:inline">AMED</span><span className="text-[var(--clr-accent)]">&gt;</span>
                             </span>
                         </a>
@@ -83,7 +86,7 @@ const Navbar = () => {
                                     <a 
                                         href={link.href} 
                                         onClick={() => handleNavClick(link.id)}
-                                        className={`flex items-center gap-2.5 px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-[0.12em] transition-all duration-300 ${activeSection === link.id ? 'bg-[var(--clr-accent)] text-black shadow-[0_0_20px_rgba(0,210,255,0.5)]' : 'text-[var(--clr-text-dim)] hover:text-white hover:bg-[rgba(255,255,255,0.08)]'}`}
+                                        className={`flex items-center gap-2.5 px-4 py-2 rounded-full font-black transition-all duration-300 ${isRTL ? 'text-xs' : 'text-[11px] uppercase tracking-[0.12em]'} ${activeSection === link.id ? 'bg-[var(--clr-accent)] text-black shadow-[0_0_20px_rgba(0,210,255,0.5)]' : 'text-[var(--clr-text-dim)] hover:text-white hover:bg-[rgba(255,255,255,0.08)]'}`}
                                     >
                                         <i className={`${link.icon} ${activeSection === link.id ? 'opacity-100 scale-110' : 'opacity-70'}`}></i>
                                         <span>{link.name}</span>
@@ -93,11 +96,13 @@ const Navbar = () => {
                         </ul>
 
                         {/* Action Buttons */}
-                        <div className="flex items-center gap-3 shrink-0">
+                        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                            <LanguageSwitcher />
+
                             <button 
                                 onClick={toggleMenu}
                                 className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none z-[1001] bg-[rgba(255,255,255,0.05)] rounded-full hover:bg-[rgba(255,255,255,0.12)] transition-all"
-                                aria-label="Toggle Menu"
+                                aria-label={t.nav.toggleMenu}
                             >
                                 <span className={`w-5 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
                                 <span className={`w-5 h-0.5 bg-white transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
@@ -107,10 +112,10 @@ const Navbar = () => {
                             <a 
                                 href="#contact" 
                                 onClick={() => handleNavClick('contact')}
-                                className={`hidden md:flex items-center gap-2.5 px-4 md:px-6 py-2.5 text-[11px] font-black uppercase tracking-widest rounded-full transition-all duration-500 ${activeSection === 'contact' ? 'bg-white text-black ring-2 ring-white' : 'bg-[var(--clr-accent)] text-black'}`}
+                                className={`hidden md:flex items-center gap-2.5 px-4 md:px-6 py-2.5 font-black rounded-full transition-all duration-500 ${isRTL ? 'text-xs' : 'text-[11px] uppercase tracking-widest'} ${activeSection === 'contact' ? 'bg-white text-black ring-2 ring-white' : 'bg-[var(--clr-accent)] text-black'}`}
                             >
                                 <i className="fas fa-paper-plane text-xs"></i>
-                                <span className="hidden md:inline">Contact</span>
+                                <span className="hidden md:inline">{t.nav.contact}</span>
                             </a>
                         </div>
                     </nav>
@@ -121,12 +126,12 @@ const Navbar = () => {
             <div className={`fixed inset-0 z-[999] bg-[#0a0c10]/98 backdrop-blur-2xl transition-all duration-700 lg:hidden ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
                 <div className="mobile-menu-content h-full flex flex-col justify-between p-12 py-32 relative z-10">
                     <ul className="flex flex-col gap-6">
-                        {[...navLinks, { name: 'Contact', href: '#contact', id: 'contact', icon: 'fas fa-paper-plane' }].map((link, idx) => (
+                        {[...navLinks, { name: t.nav.contact, href: '#contact', id: 'contact', icon: 'fas fa-paper-plane' }].map((link, idx) => (
                             <li key={idx}>
                                 <a 
                                     href={link.href}
                                     onClick={() => handleNavClick(link.id)}
-                                    className={`flex items-center gap-5 text-3xl font-black uppercase tracking-tighter transition-all duration-500 ${activeSection === link.id ? 'text-[var(--clr-accent)]' : 'text-white'}`}
+                                    className={`flex items-center gap-5 text-3xl font-black transition-all duration-500 ${isRTL ? '' : 'uppercase tracking-tighter'} ${activeSection === link.id ? 'text-[var(--clr-accent)]' : 'text-white'}`}
                                 >
                                     <i className={`${link.icon} text-2xl opacity-70`}></i>
                                     {link.name}
@@ -136,7 +141,7 @@ const Navbar = () => {
                     </ul>
                     
                     <div className="mobile-menu-footer border-t border-[rgba(255,255,255,0.1)] pt-12">
-                        <p className="text-[var(--clr-text-dim)] uppercase text-[10px] font-black tracking-[0.2em] mb-6">Let's Connect</p>
+                        <p className={`text-[var(--clr-text-dim)] font-black mb-6 ${isRTL ? 'text-xs' : 'uppercase text-[10px] tracking-[0.2em]'}`}>{t.nav.letsConnect}</p>
                         <div className="flex gap-8">
                             <a href="https://github.com/ahmed1707hamed-tech" target="_blank" rel="noreferrer" className="text-3xl text-white hover:text-[var(--clr-accent)] transition-all"><i className="fab fa-github"></i></a>
                             <a href="https://www.linkedin.com/in/ahmed-hamed-340570364" target="_blank" rel="noreferrer" className="text-3xl text-white hover:text-[var(--clr-accent)] transition-all"><i className="fab fa-linkedin"></i></a>

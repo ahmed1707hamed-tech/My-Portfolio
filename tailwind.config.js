@@ -19,7 +19,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'Cairo', 'sans-serif'],
         mono: ['Roboto Mono', 'monospace'],
       },
       animation: {

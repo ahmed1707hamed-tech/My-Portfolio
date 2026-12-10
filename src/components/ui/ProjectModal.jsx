@@ -1,5 +1,7 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
+import { getLocalizedProjectDescription } from '../../utils/projectLocalization';
+import { useLanguage } from '../../hooks/useLanguage';
 import TechTags from './TechTags';
 
 const FALLBACK_IMAGE = '/portfolio-preview.png';
@@ -8,6 +10,7 @@ const ProjectModal = ({ project, onClose }) => {
   const modalRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [imageSrc, setImageSrc] = useState(FALLBACK_IMAGE);
+  const { language, t, isRTL } = useLanguage();
 
   useEffect(() => {
     if (!project) {
@@ -46,6 +49,10 @@ const ProjectModal = ({ project, onClose }) => {
   }, [project]);
 
   const technologies = useMemo(() => normalizeProjectTechnologies(project), [project]);
+  const localizedDescription = useMemo(
+    () => getLocalizedProjectDescription(project, language, t),
+    [project, language, t]
+  );
 
   const repoLink = useMemo(() => {
     if (typeof project?.repo === 'string' && project.repo.trim().length > 0) {
@@ -96,14 +103,14 @@ const ProjectModal = ({ project, onClose }) => {
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/95 via-[#020617]/60 to-transparent" />
-          <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
+          <div dir="ltr" className="absolute left-4 top-4 z-10 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.45)]" />
             <span className="h-3 w-3 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(245,158,11,0.35)]" />
             <span className="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
           </div>
           <button
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t.projects.closeModalAria}
             className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 transition hover:bg-white/10"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -113,18 +120,18 @@ const ProjectModal = ({ project, onClose }) => {
         </div>
 
         <div className="px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
-          <h2 id="project-modal-title" className="text-3xl font-black tracking-tight text-white sm:text-4xl">
+          <h2 id="project-modal-title" dir="ltr" className="text-3xl font-black tracking-tight text-white sm:text-4xl text-start">
             {project.title}
           </h2>
 
           <TechTags technologies={technologies} className="mt-4" />
 
-          <div className="mt-8 rounded-[28px] border-l-2 border-cyan-400/70 bg-[#020617] p-6 shadow-inner shadow-cyan-500/10">
-            <div className="mb-4 font-mono text-xs uppercase tracking-[0.35em] text-cyan-300 opacity-90">
-              $ cat description.txt
+          <div className="mt-8 rounded-[28px] border-s-2 border-cyan-400/70 bg-[#020617] p-6 shadow-inner shadow-cyan-500/10">
+            <div dir="ltr" className={`mb-4 font-mono text-xs text-cyan-300 opacity-90 ${isRTL ? 'text-right' : 'uppercase tracking-[0.35em]'}`}>
+              {t.projects.descriptionHeader}
             </div>
             <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
-              {project.description || project.desc || 'No description available.'}
+              {localizedDescription}
             </p>
           </div>
 
@@ -139,7 +146,7 @@ const ProjectModal = ({ project, onClose }) => {
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                 </svg>
-                Repository
+                {t.projects.repository}
               </a>
             ) : null}
             <button
@@ -147,7 +154,7 @@ const ProjectModal = ({ project, onClose }) => {
               onClick={onClose}
               className="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-transparent px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-white"
             >
-              Close
+              {t.projects.close}
             </button>
           </div>
         </div>

@@ -2,16 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import 'swiper/css';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const Hero = () => {
     const [typedText, setTypedText] = useState('');
-    const roles = ["Cloud Engineer", "DevOps Engineer", "AWS & Kubernetes", "CI/CD Automation"];
+    const { t } = useLanguage();
+    const roles = t.hero.roles;
     
     useEffect(() => {
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
         let timeout;
+
+        setTypedText('');
 
         const type = () => {
             const currentRole = roles[roleIndex];
@@ -38,18 +42,11 @@ const Hero = () => {
             timeout = setTimeout(type, typeSpeed);
         };
 
-        timeout = setTimeout(type, 1500);
+        timeout = setTimeout(type, 600);
         return () => clearTimeout(timeout);
-    }, []);
+    }, [roles]);
 
-    const techItems = [
-        { icon: 'fab fa-aws', label: 'AWS (Cloud)' },
-        { icon: 'fab fa-docker', label: 'Kubernetes' },
-        { icon: 'fas fa-rocket', label: 'CI/CD' },
-        { icon: 'fas fa-code', label: 'Terraform' },
-        { icon: 'fab fa-linux', label: 'Linux Admin' },
-        { icon: 'fas fa-network-wired', label: 'Networking' },
-    ];
+    const techItems = t.hero.techItems;
 
     return (
         <section id="hero" className="relative flex items-center min-h-screen overflow-hidden bg-transparent">
@@ -61,20 +58,17 @@ const Hero = () => {
                         <div className="hero-badge-wrapper mb-3 pt-10">
                             <div className="hero-badge">
                                 <i className="fas fa-wand-magic-sparkles sparkle-icon"></i>
-                                <span>Cloud & DevOps Engineer</span>
+                                <span>{t.hero.badge}</span>
                             </div>
                         </div>
                         <h1 className="hero-name text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] tracking-[-2px] whitespace-nowrap">
-                            Ahmed <span className="highlight-surname text-[var(--clr-accent)]">Hamed</span>
+                            {t.hero.firstName} <span className="highlight-surname text-[var(--clr-accent)]">{t.hero.lastName}</span>
                         </h1>
                         <h2 className="hero-subtitle text-xl font-semibold mb-6 h-10 text-[var(--clr-accent-3)] whitespace-nowrap">
-                            <span>{typedText}</span><span className="typing-cursor ml-1 animate-[blink-cursor_0.8s_infinite]">|</span>
+                            <span>{typedText}</span><span className="typing-cursor ms-1 animate-[blink-cursor_0.8s_infinite]">|</span>
                         </h2>
                         <p className="hero-description text-[var(--clr-text-dim)] text-lg leading-relaxed max-w-[600px] mb-10 line-clamp-5">
-                            Specialist in designing, automating, and scaling high-availability cloud infrastructure. 
-                            Expert in bridging the gap between legacy networking and modern DevOps practices using 
-                            AWS, Kubernetes, and Infrastructure as Code. Passionate about building resilient systems 
-                            that empower businesses through seamless automation and continuous innovation.
+                            {t.hero.description}
                         </p>
 
                         {/* Tech Slider */}
@@ -107,7 +101,7 @@ const Hero = () => {
                         <div className="flex gap-6 hero-cta-group">
                             <a id="hero-btn-cv" href="https://drive.google.com/file/d/1VK3D46iHMyiIONL_a1MsT_yDuViHLzSd/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn-cv">
                                 <i className="fas fa-file-download"></i>
-                                <span>Download CV</span>
+                                <span>{t.hero.downloadCv}</span>
                             </a>
                         </div>
                     </div>
@@ -118,7 +112,7 @@ const Hero = () => {
                             <div className="portrait-frame relative aspect-[4/5] rounded-[30px] overflow-hidden">
                                 <img 
                                     src="/assets/ahmed.jpeg" 
-                                    alt="Ahmed Hamed" 
+                                    alt={t.hero.portraitAlt} 
                                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                                     loading="eager"
                                 />

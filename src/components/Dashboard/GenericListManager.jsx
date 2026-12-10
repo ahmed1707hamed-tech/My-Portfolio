@@ -2,8 +2,10 @@ import React, { useState, useEffect, useCallback, memo } from 'react';
 import { addDocument, updateDocument, deleteDocument, subscribeToCollection } from '../../services/firestore';
 import { Plus, Edit2, Trash2, X, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const GenericListManager = ({ title, collectionName, fields }) => {
+  const { t } = useLanguage();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -49,48 +51,48 @@ const GenericListManager = ({ title, collectionName, fields }) => {
     try {
       if (editingId) {
         await updateDocument(collectionName, editingId, formData);
-        toast.success(`${title} Updated!`);
+        toast.success(`${title} ${t.admin.generic.updatedSuffix}`);
       } else {
         await addDocument(collectionName, formData);
-        toast.success(`${title} Added!`);
+        toast.success(`${title} ${t.admin.generic.addedSuffix}`);
       }
       resetForm();
     } catch (err) {
-      toast.error(`Error saving ${title}: ${err.message}`);
+      toast.error(`${t.auth.errorPrefix} ${err.message}`);
     } finally {
       setIsSaving(false);
     }
-  }, [editingId, collectionName, formData, title, resetForm]);
+  }, [editingId, collectionName, formData, title, resetForm, t.admin.generic.addedSuffix, t.admin.generic.updatedSuffix, t.auth.errorPrefix]);
 
   const handleDelete = useCallback(async (id) => {
-    if (window.confirm(`Delete this ${title} item forever?`)) {
+    if (window.confirm(t.admin.generic.confirmDelete)) {
       try {
         await deleteDocument(collectionName, id);
-        toast.success('Item Deleted');
+        toast.success(t.admin.generic.itemDeleted);
       } catch (err) {
-        toast.error('Failed to delete');
+        toast.error(t.admin.generic.deleteFailed);
       }
     }
-  }, [collectionName, title]);
+  }, [collectionName, t.admin.generic.confirmDelete, t.admin.generic.deleteFailed, t.admin.generic.itemDeleted]);
 
   const toggleForm = useCallback(() => setIsFormOpen(p => !p), []);
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold">Manage {title}</h2>
+        <h2 className="text-3xl font-bold">{t.admin.generic.managePrefix} {title}</h2>
         <button 
           onClick={toggleForm} 
           className="bg-[#14f195] text-[#0a0f1c] px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-[#10d482] transition-colors"
         >
-          <Plus className="w-5 h-5"/> Add New
+          <Plus className="w-5 h-5"/> {t.admin.generic.addNew}
         </button>
       </div>
 
       {isFormOpen && (
         <div className="bg-[#131b2c] p-6 rounded-2xl border border-[#1e293b] shadow-xl overflow-hidden mt-6 animate-in fade-in slide-in-from-top-4 duration-300">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-xl font-bold">{editingId ? 'Edit Item' : 'New Item'}</h3>
+            <h3 className="text-xl font-bold">{editingId ? t.admin.generic.editItem : t.admin.generic.newItem}</h3>
             <button onClick={resetForm} className="text-gray-400 hover:text-white transition-colors"><X className="w-5 h-5"/></button>
           </div>
           
@@ -106,9 +108,9 @@ const GenericListManager = ({ title, collectionName, fields }) => {
               </div>
             ))}
             <div className="flex justify-end gap-3 mt-6">
-              <button type="button" onClick={resetForm} className="px-6 py-2 rounded-lg font-medium text-gray-400 hover:bg-[#1e293b] transition">Cancel</button>
+              <button type="button" onClick={resetForm} className="px-6 py-2 rounded-lg font-medium text-gray-400 hover:bg-[#1e293b] transition">{t.admin.generic.cancel}</button>
               <button type="submit" disabled={isSaving} className="bg-[#14f195] text-[#0a0f1c] px-6 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-[#10d482] transition disabled:opacity-50">
-                {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : editingId ? 'Update' : 'Publish'}
+                {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : editingId ? t.admin.generic.update : t.admin.generic.publish}
               </button>
             </div>
           </form>
@@ -119,7 +121,7 @@ const GenericListManager = ({ title, collectionName, fields }) => {
         <div className="flex justify-center p-12"><Loader2 className="w-10 h-10 animate-spin text-[#14f195]" /></div>
       ) : items.length === 0 ? (
         <div className="text-center p-12 bg-[#131b2c] rounded-2xl border border-[#1e293b]">
-          <p className="text-gray-400">No data found in {title}. Click Add New to start.</p>
+          <p className="text-gray-400">{t.admin.generic.noDataPrefix} {title}. {t.admin.generic.noDataSuffix}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

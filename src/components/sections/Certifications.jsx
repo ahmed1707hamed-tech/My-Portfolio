@@ -5,56 +5,25 @@ import { Pagination, Autoplay, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import { useLanguage } from '../../hooks/useLanguage';
+import {
+    PORTFOLIO_CERTIFICATES,
+    getCertificateOpenUrl,
+} from '../../utils/certificateHelpers';
 
 const Certifications = () => {
-    const certs = [
-        {
-            title: 'CCNA (Routing & Switching)',
-            issuer: 'Consulting of Computers and Information Center (CCIC)',
-            icon: 'fas fa-network-wired',
-            link: 'https://drive.google.com/file/d/1eisVglyMk12N8-BPqTaJNZzSTrPgruFj/view?usp=sharing'
-        },
-        {
-            title: 'Cloud Architect',
-            issuer: 'NTI & ITIDA',
-            icon: 'fas fa-cloud',
-            link: 'https://drive.google.com/file/d/1hJR7neWsEc0Ble6z2B_6hS1IeK-2we9-/view?usp=sharing'
-        },
-        {
-            title: 'Red Hat System Administration',
-            issuer: 'ITI & Mahara-Tech',
-            icon: 'fab fa-redhat',
-            link: 'https://drive.google.com/file/d/1-SEl_MdCC-phWbBFFmqt8Bvq3xlzgGmA/view?usp=sharing'
-        },
-        {
-            title: 'Introduction to AWS Cloud',
-            issuer: 'Udacity',
-            icon: 'fab fa-aws',
-            link: 'https://drive.google.com/file/d/17_5Cnal4OirWlMQ-bNDXvQ1VeIBFM9Gn/view?usp=sharing'
-        },
-        {
-            title: 'Cloud Platform Job Simulation',
-            issuer: 'Forage (Verizon Collaboration)',
-            icon: 'fas fa-laptop-code',
-            link: 'https://drive.google.com/file/d/1XlUoaxBmO_QXthSftTze-Bz5vlVK1hdE/view?usp=sharing'
-        },
-        {
-            title: 'DevOps Course Completion',
-            issuer: 'GDG on Campus - Al-Azhar University (Season 7, 2026)',
-            icon: 'fas fa-code-branch',
-            link: 'https://drive.google.com/file/d/1Gg0htQps76sQCmeYr5XJti9jK9Qh1BtC/view?usp=sharing'
-        }
-    ];
+    const { t, dir, isRTL } = useLanguage();
+    const certs = PORTFOLIO_CERTIFICATES;
 
     return (
         <section id="certifications" className="section">
             <div className="container mx-auto px-8">
                 <div className="section-header animate-up text-center mb-16">
                     <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
-                        Validation
+                        {t.certifications.subtitle}
                     </span>
                     <h2 className="section-title text-4xl md:text-5xl font-black mb-4">
-                        Professional Certifications
+                        {t.certifications.title}
                     </h2>
                 </div>
 
@@ -63,32 +32,34 @@ const Certifications = () => {
                     {/* Previous certificate button */}
                     <button
                         type="button"
-                        className="certs-prev absolute left-0 top-1/2 -translate-y-1/2 z-10
+                        className="certs-prev absolute start-0 top-1/2 -translate-y-1/2 z-10
                         w-11 h-11 rounded-full bg-[var(--clr-card-bg)]
                         border border-[var(--clr-card-border)]
                         text-[var(--clr-accent)] hover:bg-[var(--clr-accent)]
                         hover:text-black transition-all duration-300
                         flex items-center justify-center cursor-pointer"
-                        aria-label="Previous certificate"
+                        aria-label={t.certifications.prevAria}
                     >
-                        <i className="fas fa-chevron-left"></i>
+                        <i className={`fas fa-chevron-${isRTL ? 'right' : 'left'}`}></i>
                     </button>
 
                     {/* Next certificate button */}
                     <button
                         type="button"
-                        className="certs-next absolute right-0 top-1/2 -translate-y-1/2 z-10
+                        className="certs-next absolute end-0 top-1/2 -translate-y-1/2 z-10
                         w-11 h-11 rounded-full bg-[var(--clr-card-bg)]
                         border border-[var(--clr-card-border)]
                         text-[var(--clr-accent)] hover:bg-[var(--clr-accent)]
                         hover:text-black transition-all duration-300
                         flex items-center justify-center cursor-pointer"
-                        aria-label="Next certificate"
+                        aria-label={t.certifications.nextAria}
                     >
-                        <i className="fas fa-chevron-right"></i>
+                        <i className={`fas fa-chevron-${isRTL ? 'left' : 'right'}`}></i>
                     </button>
 
                     <Swiper
+                        key={dir}
+                        dir={dir}
                         modules={[Pagination, Autoplay, Navigation]}
                         slidesPerView={1}
                         spaceBetween={20}
@@ -121,8 +92,8 @@ const Certifications = () => {
                             <SwiperSlide key={idx} className="!h-auto">
                                 <div className="cert-card card h-full bg-[var(--clr-card-bg)] border border-[var(--clr-card-border)] p-8 rounded-2xl group hover:border-[var(--clr-accent)] transition-all duration-300 relative overflow-hidden">
 
-                                    <div className="cert-badge absolute top-4 right-4 px-3 py-1 bg-[var(--clr-accent)] text-black text-[10px] font-black uppercase tracking-tighter rounded-full shadow-lg">
-                                        Verify
+                                    <div className="cert-badge absolute top-4 end-4 px-3 py-1 bg-[var(--clr-accent)] text-black text-[10px] font-black uppercase tracking-tighter rounded-full shadow-lg">
+                                        {t.certifications.verifyBadge}
                                     </div>
 
                                     <div className="cert-icon text-4xl text-[var(--clr-accent)] mb-6 transition-transform duration-300 group-hover:scale-110">
@@ -130,21 +101,21 @@ const Certifications = () => {
                                     </div>
 
                                     <div className="cert-info">
-                                        <h3 className="cert-title text-xl font-bold mb-2 group-hover:text-[var(--clr-accent)] transition-colors">
+                                        <h3 dir="ltr" className={`cert-title text-xl font-bold mb-2 group-hover:text-[var(--clr-accent)] transition-colors ${isRTL ? 'text-right' : 'text-left'}`}>
                                             {cert.title}
                                         </h3>
 
-                                        <p className="cert-issuer text-sm text-[var(--clr-text-dim)] mb-6">
+                                        <p dir="ltr" className={`cert-issuer text-sm text-[var(--clr-text-dim)] mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>
                                             {cert.issuer}
                                         </p>
 
                                         <a
-                                            href={cert.link}
+                                            href={getCertificateOpenUrl(cert)}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="cert-link inline-flex items-center gap-2 text-[var(--clr-accent)] font-bold text-sm hover:gap-3 transition-all underline decoration-2 underline-offset-4"
                                         >
-                                            View Certificate
+                                            {t.certifications.viewCertificate}
                                             <i className="fas fa-external-link-alt"></i>
                                         </a>
                                     </div>

@@ -2,8 +2,10 @@ import React, { useState, useEffect, useCallback, memo } from 'react';
 import { setSingleDocument, subscribeToDocument } from '../../services/firestore';
 import { Loader2, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const SingleDocManager = ({ title, collection, docId, fields }) => {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [formData, setFormData] = useState({});
@@ -28,13 +30,13 @@ const SingleDocManager = ({ title, collection, docId, fields }) => {
     setIsSaving(true);
     try {
       await setSingleDocument(collection, docId, formData);
-      toast.success(`${title} Updated`);
+      toast.success(`${title} ${t.admin.generic.updatedDocSuffix}`);
     } catch (err) {
-      toast.error(`Error saving ${title}: ${err.message}`);
+      toast.error(`${t.auth.errorPrefix} ${err.message}`);
     } finally {
       setIsSaving(false);
     }
-  }, [formData, collection, docId, title]);
+  }, [formData, collection, docId, title, t.admin.generic.updatedDocSuffix, t.auth.errorPrefix]);
 
   const handleChange = useCallback((e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -46,7 +48,7 @@ const SingleDocManager = ({ title, collection, docId, fields }) => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <h2 className="text-3xl font-bold">{title} Control</h2>
+      <h2 className="text-3xl font-bold">{title}</h2>
       
       <div className="bg-[#131b2c] p-8 rounded-3xl border border-[#1e293b] shadow-xl">
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -77,7 +79,7 @@ const SingleDocManager = ({ title, collection, docId, fields }) => {
 
           <div className="pt-6 border-t border-[#1e293b] flex justify-end">
             <button type="submit" disabled={isSaving} className="bg-[#14f195] text-[#0a0f1c] px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-[#10d482] transition-colors disabled:opacity-50">
-              {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : <><Save className="w-5 h-5" /> Save {title}</>}
+              {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : <><Save className="w-5 h-5" /> {t.admin.generic.savePrefix} {title}</>}
             </button>
           </div>
         </form>

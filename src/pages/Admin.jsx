@@ -1,8 +1,10 @@
-import React, { useState, lazy, Suspense, useCallback, memo } from 'react';
+import React, { useState, lazy, Suspense, useCallback, memo, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Toaster, toast } from 'react-hot-toast';
 import Sidebar from '../components/Dashboard/Sidebar';
+import LanguageSwitcher from '../components/ui/LanguageSwitcher';
+import { useLanguage } from '../hooks/useLanguage';
 
 // Lazy loaded dashboard sections for bundle optimization
 const AnalyticsDashboard = lazy(() => import('../components/Dashboard/AnalyticsDashboard'));
@@ -71,10 +73,22 @@ const TABS_CONFIG = {
 const Admin = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   
   const [activeTab, setActiveTab] = useState('analytics');
   // TAB CACHING MECHANISM: Store which tabs have been rendered to prevent unmount/remount
   const [mountedTabs, setMountedTabs] = useState(['analytics']);
+
+  const tabsConfig = useMemo(() => ({
+    ...TABS_CONFIG,
+    home: { ...TABS_CONFIG.home, props: { ...TABS_CONFIG.home.props, title: t.admin.tabs.home } },
+    about: { ...TABS_CONFIG.about, props: { ...TABS_CONFIG.about.props, title: t.admin.tabs.about } },
+    contact: { ...TABS_CONFIG.contact, props: { ...TABS_CONFIG.contact.props, title: t.admin.tabs.contact } },
+    navbar: { ...TABS_CONFIG.navbar, props: { ...TABS_CONFIG.navbar.props, title: t.admin.tabs.navbar } },
+    skills: { ...TABS_CONFIG.skills, props: { ...TABS_CONFIG.skills.props, title: t.admin.tabs.skills } },
+    certifications: { ...TABS_CONFIG.certifications, props: { ...TABS_CONFIG.certifications.props, title: t.admin.tabs.certifications } },
+    socials: { ...TABS_CONFIG.socials, props: { ...TABS_CONFIG.socials.props, title: t.admin.tabs.socials } },
+  }), [t]);
 
   const handleTabChange = useCallback((tabId) => {
     setActiveTab(tabId);
@@ -87,12 +101,12 @@ const Admin = () => {
   const handleLogout = useCallback(async () => {
     try {
       await logout();
-      toast.success('Logged out securely');
+      toast.success(t.admin.logoutSuccess);
       navigate('/login');
     } catch (err) {
-      toast.error('Logout failed');
+      toast.error(t.admin.logoutFailed);
     }
-  }, [logout, navigate]);
+  }, [logout, navigate, t.admin.logoutFailed, t.admin.logoutSuccess]);
 
   return (
     <div className="min-h-screen bg-[#0a0f1c] text-white flex overflow-hidden">
@@ -100,22 +114,25 @@ const Admin = () => {
       
       <Sidebar activeTab={activeTab} setActiveTab={handleTabChange} handleLogout={handleLogout} />
 
-      <main className="flex-1 ml-64 flex flex-col h-screen relative">
+      <main className="flex-1 ms-64 flex flex-col h-screen relative">
         <header className="flex-shrink-0 flex justify-between items-center px-8 py-6 border-b border-[#1e293b] bg-[#0a0f1c] z-10 sticky top-0">
           <div>
-             <h1 className="text-gray-400 text-xs font-bold uppercase tracking-widest">Dashboard System</h1>
-             <p className="text-2xl font-black mt-1 text-white flex items-center gap-2">Live Control <span className="w-2 h-2 rounded-full bg-[#14f195] animate-pulse"/></p>
+             <h1 className="text-gray-400 text-xs font-bold uppercase tracking-widest">{t.admin.dashboardSystem}</h1>
+             <p className="text-2xl font-black mt-1 text-white flex items-center gap-2">{t.admin.liveControl} <span className="w-2 h-2 rounded-full bg-[#14f195] animate-pulse"/></p>
           </div>
-          <div className="bg-[#1e293b]/50 border border-[#1e293b] px-4 py-2 rounded-xl text-sm font-semibold shadow-sm flex items-center gap-2">
-            <div className="w-2 h-2 bg-[#14f195] rounded-full"></div>
-            {user?.email || 'Admin'}
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher variant="admin" />
+            <div className="bg-[#1e293b]/50 border border-[#1e293b] px-4 py-2 rounded-xl text-sm font-semibold shadow-sm flex items-center gap-2">
+              <div className="w-2 h-2 bg-[#14f195] rounded-full"></div>
+              <span dir="ltr">{user?.email || t.admin.adminTitle}</span>
+            </div>
           </div>
         </header>
 
         {/* Caching Viewport */}
         <div className="flex-1 overflow-y-auto w-full p-8 pb-32">
           {mountedTabs.map((tabId) => {
-            const TabConfig = TABS_CONFIG[tabId];
+            const TabConfig = tabsConfig[tabId];
             if (!TabConfig) return null;
             
             const Component = TabConfig.component;

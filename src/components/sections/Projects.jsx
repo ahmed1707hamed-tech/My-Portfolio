@@ -6,6 +6,7 @@ import ProjectCard from '../ui/ProjectCard';
 import { db } from '../../services/firebase';
 import { projects as fallbackProjects } from '../../data/projectsData';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const getProjectRepo = (project) => {
   if (typeof project?.repo === 'string' && project.repo.trim().length > 0) {
@@ -58,6 +59,7 @@ const devSecOpsProject = normalizeProject({
 }, 'devsecops-project');
 
 const Projects = () => {
+  const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState(null);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -171,11 +173,11 @@ const Projects = () => {
       <div className="container relative z-10 mx-auto px-8">
         <div className="section-header animate-up mb-16 text-center">
           <span className="section-subtitle mb-2 block font-mono text-sm font-bold uppercase tracking-widest text-cyan-400">
-            [ Projects_Database ]
+            {t.projects.subtitle}
           </span>
 
           <h2 className="section-title mb-4 text-4xl font-black tracking-tight text-white drop-shadow-md md:text-5xl">
-            Featured Systems
+            {t.projects.title}
           </h2>
         </div>
 
@@ -187,13 +189,13 @@ const Projects = () => {
               </span>
 
               <p className="font-mono text-sm uppercase tracking-widest text-cyan-400">
-                Fetching deployments...
+                {t.projects.loadingText}
               </p>
             </div>
           ) : visibleProjects.length === 0 ? (
             <div className="col-span-full flex flex-col items-center justify-center py-20 opacity-70">
               <p className="font-mono text-sm uppercase tracking-widest text-cyan-400">
-                No projects available.
+                {t.projects.emptyText}
               </p>
             </div>
           ) : (

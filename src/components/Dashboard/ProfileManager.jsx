@@ -3,8 +3,10 @@ import { getSingleDocument, setSingleDocument } from '../../services/firestore';
 import { uploadImage } from '../../services/storage';
 import { Loader2, Save, UploadCloud, User } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const ProfileManager = () => {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -17,11 +19,11 @@ const ProfileManager = () => {
       const data = await getSingleDocument('profile', 'main');
       if (data) setFormData(prev => ({ ...prev, ...data }));
     } catch (err) {
-      toast.error('Failed to load profile');
+      toast.error(t.admin.profileManager.loadError);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t.admin.profileManager.loadError]);
 
   useEffect(() => { fetchProfile(); }, [fetchProfile]);
 
@@ -34,7 +36,7 @@ const ProfileManager = () => {
       let avatarUrl = formData.avatar || '';
       
       if (imageFile) {
-        toast('Compressing and Uploading...', { icon: '⏳' });
+        toast(t.admin.profileManager.uploading, { icon: '⏳' });
         avatarUrl = await uploadImage(imageFile, 'profile', (progress) => {
            setUploadProgress(progress);
         });
@@ -43,14 +45,14 @@ const ProfileManager = () => {
       await setSingleDocument('profile', 'main', { ...formData, avatar: avatarUrl });
       setFormData(prev => ({ ...prev, avatar: avatarUrl }));
       setImageFile(null);
-      toast.success('Profile updated successfully!');
+      toast.success(t.admin.profileManager.updated);
     } catch (err) {
-      toast.error(`Upload Failed: ${err.message}`, { duration: 5000 });
+      toast.error(`${t.admin.profileManager.uploadFailedPrefix} ${err.message}`, { duration: 5000 });
     } finally {
       setIsSaving(false);
       setUploadProgress(0);
     }
-  }, [formData, imageFile]);
+  }, [formData, imageFile, t.admin.profileManager.updated, t.admin.profileManager.uploadFailedPrefix, t.admin.profileManager.uploading]);
 
   const handleChange = useCallback((e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -59,18 +61,18 @@ const ProfileManager = () => {
   const handleFileChange = useCallback((e) => {
     if (e.target.files[0]) {
       if (e.target.files[0].size > 2 * 1024 * 1024) {
-        toast.error("File is too large! Maximum allowed is 2MB.");
+        toast.error(t.admin.profileManager.fileTooLarge);
         return;
       }
       setImageFile(e.target.files[0]);
     }
-  }, []);
+  }, [t.admin.profileManager.fileTooLarge]);
 
   if (loading) return <div className="flex justify-center p-12"><Loader2 className="w-10 h-10 animate-spin text-[#14f195]" /></div>;
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-12">
-      <h2 className="text-3xl font-bold">Profile Info</h2>
+      <h2 className="text-3xl font-bold">{t.admin.profileManager.title}</h2>
       
       <div className="bg-[#131b2c] p-8 rounded-3xl border border-[#1e293b] shadow-xl animate-in fade-in slide-in-from-bottom-4 duration-500">
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -97,45 +99,45 @@ const ProfileManager = () => {
               )}
             </div>
             <div>
-              <h3 className="text-xl font-bold">Profile Avatar</h3>
-              <p className="text-sm text-gray-400 mb-2">Click the image to upload a new one (<span className="text-[#14f195]">Max 2MB</span>).</p>
+              <h3 className="text-xl font-bold">{t.admin.profileManager.avatarTitle}</h3>
+              <p className="text-sm text-gray-400 mb-2">{t.admin.profileManager.avatarHintPrefix}<span className="text-[#14f195]">{t.admin.profileManager.avatarMax}</span>{t.admin.profileManager.avatarHintSuffix}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Full Name</label>
+              <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.fullName}</label>
               <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" required/>
             </div>
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Public Email</label>
-              <input type="email" name="email" value={formData.email} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" required/>
+              <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.publicEmail}</label>
+              <input type="email" dir="ltr" name="email" value={formData.email} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" required/>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-2">Bio / Description</label>
+            <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.bio}</label>
             <textarea rows="4" name="bio" value={formData.bio} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" required/>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm text-gray-400 mb-2">GitHub Profile URL</label>
-              <input type="url" name="github" value={formData.github} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
+              <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.githubUrl}</label>
+              <input type="url" dir="ltr" name="github" value={formData.github} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
             </div>
             <div>
-              <label className="block text-sm text-gray-400 mb-2">LinkedIn Profile URL</label>
-              <input type="url" name="linkedin" value={formData.linkedin} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
+              <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.linkedinUrl}</label>
+              <input type="url" dir="ltr" name="linkedin" value={formData.linkedin} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm text-gray-400 mb-2">Resume / CV Document URL</label>
-              <input type="url" name="resumeUrl" value={formData.resumeUrl} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
+              <label className="block text-sm text-gray-400 mb-2">{t.admin.profileManager.resumeUrl}</label>
+              <input type="url" dir="ltr" name="resumeUrl" value={formData.resumeUrl} onChange={handleChange} className="w-full p-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors" />
             </div>
           </div>
 
           <div className="pt-6 border-t border-[#1e293b] flex justify-end">
              <button type="submit" disabled={isSaving} className="bg-[#14f195] text-[#0a0f1c] px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-[#10d482] transition-colors disabled:opacity-50">
-               {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : <><Save className="w-5 h-5" /> Save Profile</>}
+               {isSaving ? <Loader2 className="w-5 h-5 animate-spin"/> : <><Save className="w-5 h-5" /> {t.admin.profileManager.saveProfile}</>}
              </button>
           </div>
         </form>

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const ScrollToTop = () => {
     const [isVisible, setIsVisible] = useState(false);
+    const { t } = useLanguage();
 
     useEffect(() => {
         const toggleVisibility = () => {
@@ -28,7 +30,7 @@ const ScrollToTop = () => {
             id="scroll-to-top"
             className={`scroll-top-btn ${isVisible ? 'visible' : ''}`}
             onClick={scrollToTop}
-            aria-label="Scroll to top"
+            aria-label={t.social.scrollToTopAria}
         >
             <i className="fas fa-arrow-up"></i>
 
@@ -56,12 +58,18 @@ const ScrollToTop = () => {
                     z-index: 1000;
                 }
 
+                [dir="rtl"] .scroll-top-btn {
+                    right: auto;
+                    left: 30px;
+                }
+
                 .scroll-top-btn.visible {
                     opacity: 1;
                     visibility: visible;
                     transform: translateY(0);
                 }
 
+                .scroll-top-btn:hover {
                     transform: translateY(-5px);
                     box-shadow: 0 8px 20px rgba(0, 210, 255, 0.4);
                 }

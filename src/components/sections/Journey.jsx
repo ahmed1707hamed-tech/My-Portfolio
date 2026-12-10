@@ -1,103 +1,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 
-const experiences = [
-    {
-        id: '01',
-        company: 'Chemical Seed',
-        role: 'IT Engineer',
-        period: '2026 – Present',
-        status: 'Currently Working',
-        description:
-            'Providing IT support and maintaining the company’s IT infrastructure.',
-        responsibilities: [
-            'Provide IT support and troubleshoot hardware, software, Windows, and network issues.',
-            'Maintain servers, network infrastructure, IP addressing, and CCTV/NVR systems.',
-            'Perform system configuration, preventive maintenance, and technical troubleshooting.',
-        ],
-        tags: ['IT Support', 'Windows', 'Networking', 'Servers', 'CCTV/NVR'],
-        current: true,
-    },
-    {
-        id: '02',
-        company: 'Progree',
-        role: 'DevOps Intern',
-        period: 'Internship',
-        description:
-            'Working with containerization, CI/CD automation, Infrastructure as Code, and Kubernetes deployments.',
-        responsibilities: [
-            'Containerized applications using Docker and optimized multi-stage builds.',
-            'Built automated CI/CD pipelines for testing, linting, and integration.',
-            'Provisioned infrastructure using Terraform (Infrastructure as Code).',
-            'Deployed applications on Kubernetes using Ingress, Persistent Volumes, and HPA.',
-        ],
-        tags: ['Docker', 'CI/CD', 'Terraform', 'Kubernetes', 'HPA'],
-    },
-    {
-        id: '03',
-        company: 'CodeAlpha',
-        role: 'Cloud & DevOps Intern',
-        period: 'Internship',
-        description:
-            'Developed cloud and DevOps solutions with an emphasis on automation, security, and reliability.',
-        responsibilities: [
-            'Designed and implemented cloud-based systems focusing on scalability, security, and performance.',
-            'Developed secure systems against SQL Injection using AES-256 encryption.',
-            'Built CI/CD pipelines using Jenkins and GitHub Actions.',
-            'Deployed containerized applications using Docker on Linux environments.',
-            'Improved system reliability and reduced manual deployment through automation.',
-        ],
-        tags: [
-            'Cloud',
-            'Jenkins',
-            'GitHub Actions',
-            'Docker',
-            'Linux',
-            'Security',
-        ],
-    },
-];
-
-const journeyPhases = [
-    {
-        phase: '01',
-        title: 'Networking Foundations',
-        desc: 'Building a strong foundation in networking, connectivity, and network design.',
-        tags: ['Routing', 'Switching', 'TCP/IP', 'Network Design', 'CCNA'],
-    },
-    {
-        phase: '02',
-        title: 'System Administration',
-        desc: 'Managing Linux and Windows Server environments, Active Directory, and core system services.',
-        tags: ['Linux', 'Windows Server', 'Active Directory', 'System Admin'],
-    },
-    {
-        phase: '03',
-        title: 'Cloud Engineering',
-        desc: 'Designing and deploying cloud infrastructure on AWS using EC2, S3, IAM, and VPC networking.',
-        tags: ['AWS', 'EC2', 'S3', 'IAM', 'VPC'],
-    },
-    {
-        phase: '04',
-        title: 'DevOps Foundations',
-        desc: 'Building CI/CD pipelines, containerizing applications with Docker, and automating delivery.',
-        tags: ['Docker', 'Containers', 'CI/CD', 'Jenkins', 'GitHub Actions'],
-    },
-    {
-        phase: '05',
-        title: 'Infrastructure as Code',
-        desc: 'Automating infrastructure provisioning with Terraform to build scalable, repeatable environments.',
-        tags: ['Terraform', 'IaC', 'Automation', 'Scalability'],
-    },
-    {
-        phase: '06',
-        title: 'Kubernetes & Observability',
-        desc: 'Running workloads on Kubernetes with observability using Prometheus, Grafana, and monitoring tools.',
-        tags: ['Kubernetes', 'Prometheus', 'Grafana', 'Logging', 'Monitoring'],
-    },
-];
-
-const ExperienceCard = ({ experience, index }) => (
+const ExperienceCard = ({ experience, index, isRTL }) => (
     <article
         className={`experience-card card p-6 sm:p-8 border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] rounded-3xl group relative overflow-hidden h-full ${
             index % 2 === 0
@@ -105,7 +10,7 @@ const ExperienceCard = ({ experience, index }) => (
                 : 'experience-reveal-right'
         }`}
     >
-        <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--clr-accent)] opacity-[0.03] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:opacity-10 transition-opacity" />
+        <div className={`absolute top-0 end-0 w-36 h-36 bg-[var(--clr-accent)] opacity-[0.03] rounded-full -translate-y-1/2 ${isRTL ? '-translate-x-1/2' : 'translate-x-1/2'} group-hover:opacity-10 transition-opacity`} />
 
         <div className="relative">
             <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
@@ -114,7 +19,7 @@ const ExperienceCard = ({ experience, index }) => (
                         {experience.role}
                     </span>
 
-                    <h3 className="text-2xl sm:text-3xl font-black mt-2 group-hover:text-white transition-colors">
+                    <h3 dir="ltr" className={`text-2xl sm:text-3xl font-black mt-2 group-hover:text-white transition-colors ${isRTL ? 'text-right' : 'text-left'}`}>
                         {experience.company}
                     </h3>
                 </div>
@@ -142,7 +47,7 @@ const ExperienceCard = ({ experience, index }) => (
                         className="flex items-start gap-3 text-sm leading-relaxed text-[var(--clr-text-dim)]"
                     >
                         <span className="text-[var(--clr-accent)] mt-1 shrink-0">
-                            ▹
+                            {isRTL ? '◃' : '▹'}
                         </span>
                         <span>{item}</span>
                     </li>
@@ -166,6 +71,9 @@ const ExperienceCard = ({ experience, index }) => (
 const Journey = () => {
     const sectionRef = useRef(null);
     const [scrollProgress, setScrollProgress] = useState(0);
+    const { t, isRTL } = useLanguage();
+    const experiences = t.experience.items;
+    const journeyPhases = t.journey.phases;
 
     useEffect(() => {
         const element = sectionRef.current;
@@ -222,16 +130,15 @@ const Journey = () => {
                 <div className="container mx-auto px-4 sm:px-8">
                     <div className="section-header animate-up text-center mb-16">
                         <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
-                            Career & Experience
+                            {t.experience.subtitle}
                         </span>
 
                         <h2 className="section-title text-2xl sm:text-3xl md:text-5xl font-black mb-4">
-                            Professional Experience
+                            {t.experience.title}
                         </h2>
 
                         <p className="text-[var(--clr-text-dim)] max-w-2xl mx-auto">
-                            My experience in IT support, cloud engineering,
-                            and DevOps automation.
+                            {t.experience.description}
                         </p>
                     </div>
 
@@ -241,6 +148,7 @@ const Journey = () => {
                                 key={experience.id}
                                 experience={experience}
                                 index={index}
+                                isRTL={isRTL}
                             />
                         ))}
                     </div>
@@ -256,21 +164,20 @@ const Journey = () => {
                 <div className="container mx-auto px-4 sm:px-8">
                     <div className="section-header animate-up text-center mb-20">
                         <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
-                            Roadmap
+                            {t.journey.subtitle}
                         </span>
 
                         <h2 className="section-title text-2xl sm:text-3xl md:text-5xl font-black mb-4">
-                            DevOps Engineering Journey
+                            {t.journey.title}
                         </h2>
 
                         <p className="text-[var(--clr-text-dim)] max-w-xl mx-auto">
-                            Tracing the evolution from network packets to
-                            automated cloud ecosystems.
+                            {t.journey.description}
                         </p>
                     </div>
 
                     <div className="timeline relative max-w-5xl mx-auto px-0 sm:px-4">
-                        <div className="timeline-track absolute left-[20px] md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[2px] bg-[rgba(255,255,255,0.05)]">
+                        <div className={`timeline-track absolute top-0 bottom-0 w-[2px] bg-[rgba(255,255,255,0.05)] ${isRTL ? 'right-[20px] md:right-1/2 md:translate-x-1/2' : 'left-[20px] md:left-1/2 md:-translate-x-1/2'}`}>
                             <div
                                 className="timeline-track-progress absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--clr-accent)] to-[var(--clr-accent-2)] shadow-[0_0_15px_var(--clr-accent)] transition-all duration-300 ease-out"
                                 style={{
@@ -290,7 +197,11 @@ const Journey = () => {
                                     }`}
                                 >
                                     <div
-                                        className={`timeline-node absolute left-[20px] md:left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-10 transition-all duration-700 ${
+                                        className={`timeline-node absolute top-1/2 -translate-y-1/2 w-5 h-5 rounded-full z-10 transition-all duration-700 ${
+                                            isRTL
+                                                ? 'right-[20px] md:right-1/2 translate-x-1/2'
+                                                : 'left-[20px] md:left-1/2 -translate-x-1/2'
+                                        } ${
                                             scrollProgress * 100 > idx * 16
                                                 ? 'bg-[var(--clr-accent)] shadow-[0_0_20px_var(--clr-accent)] scale-125'
                                                 : 'bg-[#1a1c23] border-2 border-[rgba(255,255,255,0.1)]'
@@ -302,17 +213,17 @@ const Journey = () => {
                                     </div>
 
                                     <div
-                                        className={`timeline-card-wrapper w-full md:w-[45%] pl-10 md:pl-0 ${
+                                        className={`timeline-card-wrapper w-full md:w-[45%] ${isRTL ? 'pr-10 md:pr-0' : 'pl-10 md:pl-0'} ${
                                             idx % 2 === 0
                                                 ? 'timeline-reveal-left'
                                                 : 'timeline-reveal-right'
                                         }`}
                                     >
                                         <div className="timeline-card card p-6 sm:p-8 border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] hover:border-[var(--clr-accent)] transition-all duration-500 rounded-3xl group relative overflow-hidden h-full">
-                                            <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--clr-accent)] opacity-[0.02] rounded-full -translate-y-1/2 translate-x-1/2 group-hover:opacity-10 transition-opacity" />
+                                            <div className={`absolute top-0 end-0 w-32 h-32 bg-[var(--clr-accent)] opacity-[0.02] rounded-full -translate-y-1/2 ${isRTL ? '-translate-x-1/2' : 'translate-x-1/2'} group-hover:opacity-10 transition-opacity`} />
 
                                             <span className="timeline-phase-label text-[var(--clr-accent)] font-black text-[10px] uppercase tracking-[0.2em] mb-3 block">
-                                                PHASE {phase.phase}
+                                                {t.journey.phaseLabel} {phase.phase}
                                             </span>
 
                                             <h3 className="timeline-title text-2xl font-black mb-4 group-hover:text-white transition-colors">

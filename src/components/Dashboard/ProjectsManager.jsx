@@ -6,8 +6,10 @@ import toast from 'react-hot-toast';
 import { Loader2, Trash2, ExternalLink, Pencil } from 'lucide-react';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
 import TechTags from '../ui/TechTags';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const ProjectsManager = () => {
+  const { t } = useLanguage();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -30,11 +32,11 @@ const ProjectsManager = () => {
       setProjects(projectsData);
     } catch (error) {
       console.error('Error fetching projects:', error);
-      toast.error('Failed to load projects.');
+      toast.error(t.admin.projectsManager.loadErrorToast);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t.admin.projectsManager.loadErrorToast]);
 
   useEffect(() => {
     fetchProjects();
@@ -52,23 +54,23 @@ const ProjectsManager = () => {
           ...projectData,
           updatedAt: serverTimestamp(),
         });
-        toast.success('Project updated successfully!');
+        toast.success(t.admin.projectsManager.updatedToast);
       } else {
         await addDoc(collection(db, 'projects'), {
           ...projectData,
           createdAt: serverTimestamp(),
         });
-        toast.success('Project published successfully!');
+        toast.success(t.admin.projectsManager.publishedToast);
       }
 
       await fetchProjects();
       resetEditingState();
     } catch (err) {
       console.error('Error saving project:', err);
-      toast.error('Could not save project to database.');
+      toast.error(t.admin.projectsManager.saveErrorToast);
       throw err;
     }
-  }, [fetchProjects, isEditing, resetEditingState, selectedProject]);
+  }, [fetchProjects, isEditing, resetEditingState, selectedProject, t.admin.projectsManager.publishedToast, t.admin.projectsManager.saveErrorToast, t.admin.projectsManager.updatedToast]);
 
   const handleEditProject = useCallback((project) => {
     setSelectedProject(project);
@@ -76,28 +78,28 @@ const ProjectsManager = () => {
   }, []);
 
   const handleDelete = useCallback(async (id) => {
-    if (window.confirm('Are you sure you want to permanently delete this project?')) {
+    if (window.confirm(t.admin.projectsManager.confirmDelete)) {
       try {
         await deleteDoc(doc(db, 'projects', id));
         await fetchProjects();
         if (selectedProject?.id === id) {
           resetEditingState();
         }
-        toast.success('Project deleted');
+        toast.success(t.admin.projectsManager.deletedToast);
       } catch (err) {
-        toast.error(`Deletion failed: ${err.message}`);
+        toast.error(`${t.admin.projectsManager.deleteFailedPrefix} ${err.message}`);
       }
     }
-  }, [fetchProjects, resetEditingState, selectedProject]);
+  }, [fetchProjects, resetEditingState, selectedProject, t.admin.projectsManager.confirmDelete, t.admin.projectsManager.deleteFailedPrefix, t.admin.projectsManager.deletedToast]);
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       
       {/* Top Banner / Title */}
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold">Manage Projects</h2>
+        <h2 className="text-3xl font-bold">{t.admin.projectsManager.title}</h2>
         <span className="bg-[#1e293b] text-gray-400 px-4 py-1.5 rounded-full text-sm font-bold shadow-sm border border-[#1e293b]/50">
-           {projects.length} Total
+           {projects.length} {t.admin.projectsManager.totalSuffix}
         </span>
       </div>
 
@@ -113,7 +115,7 @@ const ProjectsManager = () => {
       {/* Real-time Project List Renderer */}
       <div className="mt-12">
         <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-[#1e293b] pb-4">
-           Published Projects
+           {t.admin.projectsManager.publishedTitle}
         </h3>
         
         {loading ? (
@@ -122,7 +124,7 @@ const ProjectsManager = () => {
           </div>
         ) : projects.length === 0 ? (
           <div className="text-center p-12 bg-[#131b2c] rounded-2xl border border-[#1e293b] shadow-xl">
-            <p className="text-gray-400 font-medium tracking-wide">No projects yet. Add one above to get started.</p>
+            <p className="text-gray-400 font-medium tracking-wide">{t.admin.projectsManager.empty}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -133,12 +135,12 @@ const ProjectsManager = () => {
                     {project.image ? (
                       <img src={project.image} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
                     ) : (
-                      <div className="flex items-center justify-center h-full text-gray-600 tracking-widest text-sm uppercase">No Image</div>
+                      <div className="flex items-center justify-center h-full text-gray-600 tracking-widest text-sm uppercase">{t.admin.projectsManager.noImage}</div>
                     )}
                   </div>
                   <div className="p-5">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-bold text-lg line-clamp-1">{project.title}</h3>
+                      <h3 dir="ltr" className="font-bold text-lg line-clamp-1">{project.title}</h3>
                       <div className="flex gap-2 text-gray-400">
                         {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="hover:text-[#14f195] transition-colors bg-[#0a0f1c] p-1.5 rounded-md border border-[#1e293b]"><ExternalLink className="w-3.5 h-3.5"/></a>}
                         {project.live && <a href={project.live} target="_blank" rel="noreferrer" className="hover:text-[#14f195] transition-colors bg-[#0a0f1c] p-1.5 rounded-md border border-[#1e293b]"><ExternalLink className="w-3.5 h-3.5"/></a>}
@@ -151,7 +153,7 @@ const ProjectsManager = () => {
                 <div className="p-5 pt-0 mt-auto">
                   <div className="flex justify-between items-center pt-4 border-t border-[#1e293b]">
                     <span className="text-xs text-gray-500 font-medium bg-[#0a0f1c] px-3 py-1 rounded-md border border-[#1e293b]">
-                       {project.createdAt?.toDate ? new Date(project.createdAt.toDate()).toLocaleDateString() : 'Just now'}
+                       {project.createdAt?.toDate ? new Date(project.createdAt.toDate()).toLocaleDateString() : t.admin.projectsManager.justNow}
                     </span>
                     <div className="flex items-center gap-2">
                       <button

@@ -1,5 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
+import { getLocalizedProjectDescription } from '../../utils/projectLocalization';
+import { useLanguage } from '../../hooks/useLanguage';
 import TechTags from './TechTags';
 
 const FALLBACK_IMAGE = '/portfolio-preview.png';
@@ -13,8 +15,13 @@ const isValidImageSource = (value) => {
 };
 
 const ProjectCard = ({ project, onClickDetails }) => {
+  const { language, t } = useLanguage();
   const imageSrc = isValidImageSource(project?.image) ? project.image.trim() : FALLBACK_IMAGE;
   const technologies = useMemo(() => normalizeProjectTechnologies(project), [project]);
+  const localizedDescription = useMemo(
+    () => getLocalizedProjectDescription(project, language, t),
+    [project, language, t]
+  );
 
   const handleOpenDetails = useCallback(() => {
     if (project) {
@@ -33,7 +40,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
       <div className="relative h-56 overflow-hidden bg-slate-950">
         <img
           src={imageSrc}
-          alt={project?.title || 'Project preview'}
+          alt={project?.title || t.projects.untitled}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
@@ -45,14 +52,14 @@ const ProjectCard = ({ project, onClickDetails }) => {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex-1">
-          <h3 className="text-xl font-black tracking-tight text-white">
-            {project?.title || 'Untitled Project'}
+          <h3 dir="ltr" className="text-xl font-black tracking-tight text-white text-start">
+            {project?.title || t.projects.untitled}
           </h3>
 
           <TechTags technologies={technologies} maxVisible={3} className="mt-4" />
 
           <p className="mt-5 line-clamp-4 text-sm leading-7 text-slate-300">
-            {project?.description || project?.desc || 'No description available.'}
+            {localizedDescription}
           </p>
         </div>
 
@@ -62,7 +69,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
             onClick={handleOpenDetails}
             className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110"
           >
-            View Details
+            {t.projects.viewDetails}
           </button>
 
           {project?.repo ? (
@@ -72,7 +79,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-white"
             >
-              Repository
+              {t.projects.repository}
             </a>
           ) : null}
         </div>

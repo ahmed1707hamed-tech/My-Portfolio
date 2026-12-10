@@ -3,6 +3,7 @@ import { Loader2, Plus, Save, UploadCloud, Image as ImageIcon, X } from 'lucide-
 import { uploadImage } from '../../services/storage';
 import toast from 'react-hot-toast';
 import { normalizeProjectTechnologies, parseTechnologiesInput } from '../../utils/projectTechnologies';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const INITIAL_FORM_DATA = {
   title: '',
@@ -32,6 +33,7 @@ const AddProject = ({
   isEditing = false,
   onCancelEdit,
 }) => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState(() => buildInitialFormData(projectToEdit));
   const [imageFile, setImageFile] = useState(null);
   const [techInput, setTechInput] = useState('');
@@ -95,7 +97,7 @@ const AddProject = ({
 
     if (file) {
       if (file.size > 2 * 1024 * 1024) {
-        toast.error('File is too large! Maximum allowed is 2MB.');
+        toast.error(t.admin.projectsManager.fileTooLarge);
         e.target.value = '';
         setImageFile(null);
         return;
@@ -142,20 +144,20 @@ const AddProject = ({
       );
 
       if (!normalizedTitle || !normalizedDescription || normalizedTechnologies.length === 0) {
-        toast.error('Please complete all required fields before saving.');
+        toast.error(t.admin.projectsManager.completeRequired);
         return;
       }
 
       let imageUrl = existingImage;
 
       if (imageFile) {
-        toast.loading('Uploading project image...', { id: 'upload-toast' });
+        toast.loading(t.admin.projectsManager.uploadingImage, { id: 'upload-toast' });
 
         imageUrl = await uploadImage(imageFile, (progress) => {
           setUploadProgress(progress);
         });
 
-        toast.success('Image uploaded successfully!', { id: 'upload-toast' });
+        toast.success(t.admin.projectsManager.imageUploaded, { id: 'upload-toast' });
       }
 
       const projectData = {
@@ -187,18 +189,18 @@ const AddProject = ({
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0a0f1c]/50 backdrop-blur-sm">
           <Loader2 className="mb-4 h-10 w-10 animate-spin text-[#14f195]" />
           <p className="text-sm font-bold uppercase tracking-widest text-white">
-            Processing {uploadProgress > 0 ? `${uploadProgress}%` : ''}
+            {t.admin.projectsManager.processing} {uploadProgress > 0 ? `${uploadProgress}%` : ''}
           </p>
         </div>
       )}
 
       <h3 className="mb-6 flex items-center gap-2 text-xl font-bold">
-        {isEditing ? 'Edit Project' : 'Add New Project'}
+        {isEditing ? t.admin.projectsManager.editTitle : t.admin.projectsManager.addTitle}
       </h3>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-gray-400">Title</label>
+          <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.titleField}</label>
           <input
             required
             type="text"
@@ -206,13 +208,13 @@ const AddProject = ({
             value={formData.title}
             onChange={handleChange}
             className="w-full rounded-lg border border-[#1e293b] bg-[#0a0f1c] p-2.5 text-white transition-colors focus:border-[#14f195] focus:outline-none"
-            placeholder="Project Name"
+            placeholder={t.admin.projectsManager.titlePlaceholder}
             disabled={isUploading}
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm text-gray-400">Project Image (Max 2MB)</label>
+          <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.imageField}</label>
           <div className="space-y-3">
             {imagePreview ? (
               <div className="overflow-hidden rounded-xl border border-[#1e293b] bg-[#0a0f1c]">
@@ -231,11 +233,11 @@ const AddProject = ({
                 </span>
               ) : existingImage ? (
                 <span className="flex items-center gap-2 truncate px-4 text-sm font-medium text-cyan-300">
-                  <ImageIcon className="h-4 w-4 shrink-0" /> Current image selected
+                  <ImageIcon className="h-4 w-4 shrink-0" /> {t.admin.projectsManager.currentImageSelected}
                 </span>
               ) : (
                 <span className="flex items-center gap-2 text-sm text-gray-400">
-                  <UploadCloud className="h-5 w-5" /> Choose an Image
+                  <UploadCloud className="h-5 w-5" /> {t.admin.projectsManager.chooseImage}
                 </span>
               )}
 
@@ -260,14 +262,14 @@ const AddProject = ({
           </div>
           {isEditing ? (
             <p className="mt-2 text-xs text-gray-500">
-              Leave the image unchanged to keep the current one, or upload a new file to replace it.
+              {t.admin.projectsManager.editImageHint}
             </p>
           ) : null}
         </div>
       </div>
 
       <div className="mt-4">
-        <label className="mb-1 block text-sm text-gray-400">Description</label>
+        <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.descriptionField}</label>
         <textarea
           required
           rows="3"
@@ -275,13 +277,13 @@ const AddProject = ({
           value={formData.description}
           onChange={handleChange}
           className="w-full rounded-lg border border-[#1e293b] bg-[#0a0f1c] p-2.5 text-white transition-colors focus:border-[#14f195] focus:outline-none"
-          placeholder="Project description..."
+          placeholder={t.admin.projectsManager.descriptionPlaceholder}
           disabled={isUploading}
         />
       </div>
 
       <div className="mt-4">
-        <label className="mb-1 block text-sm text-gray-400">Technologies</label>
+        <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.technologiesField}</label>
         <div className="rounded-xl border border-[#1e293b] bg-[#0a0f1c] p-3 transition-colors focus-within:border-[#14f195]">
           <div className="flex flex-wrap gap-2">
             {technologies.map((technology) => (
@@ -309,21 +311,22 @@ const AddProject = ({
               onKeyDown={handleTechnologyKeyDown}
               onBlur={handleTechnologyBlur}
               className="min-w-[180px] flex-1 bg-transparent text-sm text-white outline-none placeholder:text-gray-500"
-              placeholder="AWS, Docker, Kubernetes, Terraform"
+              placeholder={t.admin.projectsManager.technologiesPlaceholder}
               disabled={isUploading}
             />
           </div>
         </div>
         <p className="mt-2 text-xs text-gray-500">
-          Add technologies with commas or press Enter. Duplicate and empty values are ignored.
+          {t.admin.projectsManager.technologiesHint}
         </p>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-gray-400">GitHub URL</label>
+          <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.githubUrlField}</label>
           <input
             type="url"
+            dir="ltr"
             name="github"
             value={formData.github}
             onChange={handleChange}
@@ -333,9 +336,10 @@ const AddProject = ({
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-gray-400">Live URL</label>
+          <label className="mb-1 block text-sm text-gray-400">{t.admin.projectsManager.liveUrlField}</label>
           <input
             type="url"
+            dir="ltr"
             name="live"
             value={formData.live}
             onChange={handleChange}
@@ -354,7 +358,7 @@ const AddProject = ({
             disabled={isUploading}
             className="flex items-center gap-2 rounded-lg border border-[#1e293b] px-5 py-2.5 font-semibold text-white transition-colors hover:bg-[#1e293b] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <X className="h-4 w-4" /> Cancel Edit
+            <X className="h-4 w-4" /> {t.admin.projectsManager.cancelEdit}
           </button>
         ) : null}
         <button
@@ -364,12 +368,12 @@ const AddProject = ({
         >
           {isUploading ? (
             <>
-              <Loader2 className="h-5 w-5 animate-spin" /> Processing...
+              <Loader2 className="h-5 w-5 animate-spin" /> {t.admin.projectsManager.processing}...
             </>
           ) : (
             <>
               {isEditing ? <Save className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
-              {isEditing ? 'Update Project' : 'Add Project'}
+              {isEditing ? t.admin.projectsManager.updateProject : t.admin.projectsManager.addProject}
             </>
           )}
         </button>

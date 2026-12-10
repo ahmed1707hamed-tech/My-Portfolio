@@ -1,29 +1,30 @@
 import React, { memo } from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, Code, Terminal, User, BookOpen, LogOut, Home, Info, Award, Phone, BarChart3, Navigation, Link as LinkIcon } from 'lucide-react';
+import { Briefcase, Code, User, LogOut, Home, Info, Award, Phone, BarChart3, Navigation, Link as LinkIcon } from 'lucide-react';
+import { useLanguage } from '../../hooks/useLanguage';
 
-// Extracted static array outside the render cycle to prevent memory reallocation
 const TABS = [
-  { id: 'analytics', label: 'Analytics', icon: <BarChart3 className="w-5 h-5 text-blue-400" /> },
-  { id: 'navbar', label: 'Navbar Menu', icon: <Navigation className="w-5 h-5" /> },
-  { id: 'home', label: 'Hero Section', icon: <Home className="w-5 h-5" /> },
-  { id: 'about', label: 'About Section', icon: <Info className="w-5 h-5" /> },
-  { id: 'skills', label: 'Skills', icon: <Code className="w-5 h-5" /> },
-  { id: 'projects', label: 'Projects', icon: <Briefcase className="w-5 h-5" /> },
-  { id: 'certifications', label: 'Certifications', icon: <Award className="w-5 h-5" /> },
-  { id: 'socials', label: 'Social Links', icon: <LinkIcon className="w-5 h-5" /> },
-  { id: 'contact', label: 'Contact Info', icon: <Phone className="w-5 h-5" /> },
-  { id: 'profile', label: 'Profile Settings', icon: <User className="w-5 h-5" /> }
+  { id: 'analytics', icon: <BarChart3 className="w-5 h-5 text-blue-400" /> },
+  { id: 'navbar', icon: <Navigation className="w-5 h-5" /> },
+  { id: 'home', icon: <Home className="w-5 h-5" /> },
+  { id: 'about', icon: <Info className="w-5 h-5" /> },
+  { id: 'skills', icon: <Code className="w-5 h-5" /> },
+  { id: 'projects', icon: <Briefcase className="w-5 h-5" /> },
+  { id: 'certifications', icon: <Award className="w-5 h-5" /> },
+  { id: 'socials', icon: <LinkIcon className="w-5 h-5" /> },
+  { id: 'contact', icon: <Phone className="w-5 h-5" /> },
+  { id: 'profile', icon: <User className="w-5 h-5" /> }
 ];
 
 const Sidebar = ({ activeTab, setActiveTab, handleLogout }) => {
+  const { t } = useLanguage();
+
   return (
-    <aside className="w-64 bg-[#131b2c] border-r border-[#1e293b] min-h-screen fixed left-0 top-0 flex flex-col z-20 overflow-hidden shadow-2xl">
+    <aside className="w-64 bg-[#131b2c] border-e border-[#1e293b] min-h-screen fixed start-0 top-0 flex flex-col z-20 overflow-hidden shadow-2xl">
       <div className="p-6 border-b border-[#1e293b] bg-[#0a0f1c]/50">
         <h1 className="text-2xl font-black text-white flex items-center gap-2">
-          <span className="text-[#14f195]">CMS</span>Admin
+          <span className="text-[#14f195]">{t.admin.cms}</span>{t.admin.adminTitle}
         </h1>
-        <p className="text-xs text-gray-400 mt-2">Manage Portfolio & Analytics</p>
+        <p className="text-xs text-gray-400 mt-2">{t.admin.manageSubtitle}</p>
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto w-full custom-scrollbar">
@@ -40,7 +41,7 @@ const Sidebar = ({ activeTab, setActiveTab, handleLogout }) => {
               }`}
             >
               {tab.icon}
-              {tab.label}
+              {t.admin.tabs[tab.id]}
             </button>
           );
         })}
@@ -52,7 +53,7 @@ const Sidebar = ({ activeTab, setActiveTab, handleLogout }) => {
           className="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-500/10 rounded-xl font-bold border border-transparent hover:border-red-500/20 transition-colors shadow-sm focus:outline-none"
         >
           <LogOut className="w-5 h-5" />
-          Secure Logout
+          {t.admin.logout}
         </button>
       </div>
     </aside>

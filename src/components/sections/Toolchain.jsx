@@ -1,6 +1,9 @@
 import React from 'react';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const Toolchain = () => {
+    const { t } = useLanguage();
+
     const row1 = [
         { name: 'AWS', icon: 'fab fa-aws' }, 
         { name: 'Docker', icon: 'fab fa-docker' },
@@ -29,12 +32,12 @@ const Toolchain = () => {
                 <div className="section-header animate-up text-center">
                     <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-[rgba(0,210,255,0.05)] border border-[rgba(0,210,255,0.1)]">
                         <i className="fas fa-briefcase text-[var(--clr-accent)]"></i>
-                        <span className="text-sm font-bold tracking-wider uppercase text-[var(--clr-accent)]">DevOps Toolchain</span>
+                        <span className="text-sm font-bold tracking-wider uppercase text-[var(--clr-accent)]">{t.toolchain.badge}</span>
                     </div>
                 </div>
             </div>
 
-            <div className="toolchain-wrapper flex flex-col gap-8">
+            <div dir="ltr" className="toolchain-wrapper flex flex-col gap-8">
                 {/* First Row - Moving Left */}
                 <div className="scroll-container overflow-hidden whitespace-nowrap mask-edges py-2">
                     <div className="scroll-content animate-scroll-left flex gap-6 w-max">
