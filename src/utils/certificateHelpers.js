@@ -121,15 +121,6 @@ export const PORTFOLIO_CERTIFICATES = [
     verified: true,
   },
   {
-    id: 'cloud-sim-forage',
-    title: 'Cloud Platform Job Simulation',
-    issuer: 'Forage (Verizon Collaboration)',
-    icon: 'fas fa-laptop-code',
-    link: 'https://drive.google.com/file/d/1XlUoaxBmO_QXthSftTze-Bz5vlVK1hdE/view?usp=sharing',
-    verified: true,
-    requiresAccessFix: true,
-  },
-  {
     id: 'devops-gdg',
     title: 'DevOps Course Completion',
     issuer: 'GDG on Campus - Al-Azhar University (Season 7, 2026)',
