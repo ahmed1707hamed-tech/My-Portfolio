@@ -82,11 +82,11 @@ const ar = {
     prevAria: 'المهارات السابقة',
     nextAria: 'المهارات التالية',
     circularSkills: [
-      { label: 'السحابة', sub: 'AWS', percent: 90, icon: 'fab fa-aws' },
-      { label: 'الحاويات', sub: 'Docker + K8s', percent: 88, icon: 'fab fa-docker' },
-      { label: 'CI/CD', sub: 'خطوط النشر', percent: 92, icon: 'fas fa-infinity' },
-      { label: 'IaC', sub: 'Terraform', percent: 85, icon: 'fas fa-code-branch' },
-      { label: 'الشبكات', sub: 'CCNA', percent: 80, icon: 'fas fa-network-wired' },
+      { label: 'السحابة', sub: 'AWS', icon: 'fab fa-aws' },
+      { label: 'الحاويات', sub: 'Docker + K8s', icon: 'fab fa-docker' },
+      { label: 'CI/CD', sub: 'خطوط النشر', icon: 'fas fa-infinity' },
+      { label: 'IaC', sub: 'Terraform', icon: 'fas fa-code-branch' },
+      { label: 'الشبكات', sub: 'CCNA', icon: 'fas fa-network-wired' },
     ],
     skillCards: [
       {
@@ -94,10 +94,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fab fa-aws',
         metrics: [
-          { label: 'EC2 & VPC', percent: 90 },
-          { label: 'IAM & Security', percent: 85 },
-          { label: 'S3 Storage', percent: 88 },
-          { label: 'Load Balancer', percent: 82 },
+          { label: 'EC2 & VPC' },
+          { label: 'IAM & Security' },
+          { label: 'S3 Storage' },
+          { label: 'Load Balancer' },
         ],
       },
       {
@@ -105,10 +105,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fas fa-infinity',
         metrics: [
-          { label: 'Jenkins', percent: 88 },
-          { label: 'GitHub Actions', percent: 85 },
-          { label: 'CI/CD Pipelines', percent: 90 },
-          { label: 'الأتمتة (Automation)', percent: 87 },
+          { label: 'Jenkins' },
+          { label: 'GitHub Actions' },
+          { label: 'CI/CD Pipelines' },
+          { label: 'الأتمتة (Automation)' },
         ],
       },
       {
@@ -116,10 +116,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fab fa-docker',
         metrics: [
-          { label: 'Docker', percent: 92 },
-          { label: 'Docker Compose', percent: 88 },
-          { label: 'Kubernetes', percent: 85 },
-          { label: 'أمن الحاويات', percent: 80 },
+          { label: 'Docker' },
+          { label: 'Docker Compose' },
+          { label: 'Kubernetes' },
+          { label: 'أمن الحاويات' },
         ],
       },
       {
@@ -127,9 +127,9 @@ const ar = {
         count: '3 أدوات',
         icon: 'fas fa-code-branch',
         metrics: [
-          { label: 'Terraform', percent: 87 },
-          { label: 'أتمتة البنية التحتية', percent: 85 },
-          { label: 'تجهيز الموارد (Provisioning)', percent: 83 },
+          { label: 'Terraform' },
+          { label: 'أتمتة البنية التحتية' },
+          { label: 'تجهيز الموارد (Provisioning)' },
         ],
       },
       {
@@ -137,10 +137,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fas fa-network-wired',
         metrics: [
-          { label: 'Routing & Switching', percent: 92 },
-          { label: 'TCP/IP', percent: 90 },
-          { label: 'أمن الشبكات', percent: 85 },
-          { label: 'توزيع الأحمال (Load Balancing)', percent: 84 },
+          { label: 'Routing & Switching' },
+          { label: 'TCP/IP' },
+          { label: 'أمن الشبكات' },
+          { label: 'توزيع الأحمال (Load Balancing)' },
         ],
       },
       {
@@ -148,9 +148,9 @@ const ar = {
         count: '3 أدوات',
         icon: 'fas fa-terminal',
         metrics: [
-          { label: 'Python', percent: 85 },
-          { label: 'Bash', percent: 82 },
-          { label: 'Shell Scripting', percent: 80 },
+          { label: 'Python' },
+          { label: 'Bash' },
+          { label: 'Shell Scripting' },
         ],
       },
       {
@@ -158,10 +158,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fab fa-linux',
         metrics: [
-          { label: 'إدارة أنظمة Linux', percent: 92 },
-          { label: 'Windows Server', percent: 85 },
-          { label: 'تحصين الأنظمة (Hardening)', percent: 83 },
-          { label: 'إدارة العمليات (Process Management)', percent: 86 },
+          { label: 'إدارة أنظمة Linux' },
+          { label: 'Windows Server' },
+          { label: 'تحصين الأنظمة (Hardening)' },
+          { label: 'إدارة العمليات (Process Management)' },
         ],
       },
       {
@@ -169,10 +169,10 @@ const ar = {
         count: '4 أدوات',
         icon: 'fas fa-chart-line',
         metrics: [
-          { label: 'Prometheus', percent: 88 },
-          { label: 'Grafana', percent: 87 },
-          { label: 'السجلات (ELK / Loki)', percent: 85 },
-          { label: 'المقاييس والتنبيهات', percent: 86 },
+          { label: 'Prometheus' },
+          { label: 'Grafana' },
+          { label: 'السجلات (ELK / Loki)' },
+          { label: 'المقاييس والتنبيهات' },
         ],
       },
     ],
