@@ -99,7 +99,7 @@ const Hero = () => {
                         </div>
 
                         <div className="flex gap-6 hero-cta-group">
-                            <a id="hero-btn-cv" href="https://drive.google.com/file/d/1VK3D46iHMyiIONL_a1MsT_yDuViHLzSd/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn-cv">
+                            <a id="hero-btn-cv" href="https://drive.google.com/file/d/1ggVtPGgkRmijiQto141_aOWbL9u7JgX7/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn-cv">
                                 <i className="fas fa-file-download"></i>
                                 <span>{t.hero.downloadCv}</span>
                             </a>
