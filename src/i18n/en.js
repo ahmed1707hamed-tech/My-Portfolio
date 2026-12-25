@@ -82,11 +82,11 @@ const en = {
     prevAria: 'Previous skills',
     nextAria: 'Next skills',
     circularSkills: [
-      { label: 'Cloud', sub: 'AWS', percent: 90, icon: 'fab fa-aws' },
-      { label: 'Containers', sub: 'Docker + K8s', percent: 88, icon: 'fab fa-docker' },
-      { label: 'CI/CD', sub: 'Pipelines', percent: 92, icon: 'fas fa-infinity' },
-      { label: 'IaC', sub: 'Terraform', percent: 85, icon: 'fas fa-code-branch' },
-      { label: 'Networking', sub: 'CCNA', percent: 80, icon: 'fas fa-network-wired' },
+      { label: 'Cloud', sub: 'AWS', icon: 'fab fa-aws' },
+      { label: 'Containers', sub: 'Docker + K8s', icon: 'fab fa-docker' },
+      { label: 'CI/CD', sub: 'Pipelines', icon: 'fas fa-infinity' },
+      { label: 'IaC', sub: 'Terraform', icon: 'fas fa-code-branch' },
+      { label: 'Networking', sub: 'CCNA', icon: 'fas fa-network-wired' },
     ],
     skillCards: [
       {
@@ -94,10 +94,10 @@ const en = {
         count: '4 Tools',
         icon: 'fab fa-aws',
         metrics: [
-          { label: 'EC2 & VPC', percent: 90 },
-          { label: 'IAM & Security', percent: 85 },
-          { label: 'S3 Storage', percent: 88 },
-          { label: 'Load Balancer', percent: 82 },
+          { label: 'EC2 & VPC' },
+          { label: 'IAM & Security' },
+          { label: 'S3 Storage' },
+          { label: 'Load Balancer' },
         ],
       },
       {
@@ -105,10 +105,10 @@ const en = {
         count: '4 Tools',
         icon: 'fas fa-infinity',
         metrics: [
-          { label: 'Jenkins', percent: 88 },
-          { label: 'GitHub Actions', percent: 85 },
-          { label: 'CI/CD Pipelines', percent: 90 },
-          { label: 'Automation', percent: 87 },
+          { label: 'Jenkins' },
+          { label: 'GitHub Actions' },
+          { label: 'CI/CD Pipelines' },
+          { label: 'Automation' },
         ],
       },
       {
@@ -116,10 +116,10 @@ const en = {
         count: '4 Tools',
         icon: 'fab fa-docker',
         metrics: [
-          { label: 'Docker', percent: 92 },
-          { label: 'Docker Compose', percent: 88 },
-          { label: 'Kubernetes', percent: 85 },
-          { label: 'Container Security', percent: 80 },
+          { label: 'Docker' },
+          { label: 'Docker Compose' },
+          { label: 'Kubernetes' },
+          { label: 'Container Security' },
         ],
       },
       {
@@ -127,9 +127,9 @@ const en = {
         count: '3 Tools',
         icon: 'fas fa-code-branch',
         metrics: [
-          { label: 'Terraform', percent: 87 },
-          { label: 'Infrastructure Automation', percent: 85 },
-          { label: 'Provisioning', percent: 83 },
+          { label: 'Terraform' },
+          { label: 'Infrastructure Automation' },
+          { label: 'Provisioning' },
         ],
       },
       {
@@ -137,10 +137,10 @@ const en = {
         count: '4 Tools',
         icon: 'fas fa-network-wired',
         metrics: [
-          { label: 'Routing & Switching', percent: 92 },
-          { label: 'TCP/IP', percent: 90 },
-          { label: 'Network Security', percent: 85 },
-          { label: 'Load Balancing', percent: 84 },
+          { label: 'Routing & Switching' },
+          { label: 'TCP/IP' },
+          { label: 'Network Security' },
+          { label: 'Load Balancing' },
         ],
       },
       {
@@ -148,9 +148,9 @@ const en = {
         count: '3 Tools',
         icon: 'fas fa-terminal',
         metrics: [
-          { label: 'Python', percent: 85 },
-          { label: 'Bash', percent: 82 },
-          { label: 'Shell Scripting', percent: 80 },
+          { label: 'Python' },
+          { label: 'Bash' },
+          { label: 'Shell Scripting' },
         ],
       },
       {
@@ -158,10 +158,10 @@ const en = {
         count: '4 Tools',
         icon: 'fab fa-linux',
         metrics: [
-          { label: 'Linux Administration', percent: 92 },
-          { label: 'Windows Server', percent: 85 },
-          { label: 'System Hardening', percent: 83 },
-          { label: 'Process Management', percent: 86 },
+          { label: 'Linux Administration' },
+          { label: 'Windows Server' },
+          { label: 'System Hardening' },
+          { label: 'Process Management' },
         ],
       },
       {
@@ -169,10 +169,10 @@ const en = {
         count: '4 Tools',
         icon: 'fas fa-chart-line',
         metrics: [
-          { label: 'Prometheus', percent: 88 },
-          { label: 'Grafana', percent: 87 },
-          { label: 'Logging (ELK / Loki)', percent: 85 },
-          { label: 'Metrics & Alerting', percent: 86 },
+          { label: 'Prometheus' },
+          { label: 'Grafana' },
+          { label: 'Logging (ELK / Loki)' },
+          { label: 'Metrics & Alerting' },
         ],
       },
     ],
