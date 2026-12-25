@@ -50,24 +50,24 @@ const Hero = () => {
 
     return (
         <section id="hero" className="relative flex items-center min-h-screen overflow-hidden bg-transparent">
-            <div className="container px-8 mx-auto">
-                <div className="grid items-center grid-cols-1 gap-16 pt-20 hero-grid md:grid-cols-2">
+            <div className="container px-5 sm:px-8 mx-auto w-full">
+                <div className="grid items-center grid-cols-1 gap-10 md:gap-16 pt-20 hero-grid md:grid-cols-2 min-w-0">
                     
                     {/* Left Side: Content */}
-                    <div className="hero-left animate-up">
+                    <div className="hero-left animate-up min-w-0 max-w-full">
                         <div className="hero-badge-wrapper mb-3 pt-10">
                             <div className="hero-badge">
                                 <i className="fas fa-wand-magic-sparkles sparkle-icon"></i>
                                 <span>{t.hero.badge}</span>
                             </div>
                         </div>
-                        <h1 className="hero-name text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] tracking-[-2px] whitespace-nowrap">
+                        <h1 className="hero-name font-black mb-6 leading-[1.1] tracking-[-1px] md:tracking-[-2px]">
                             {t.hero.firstName} <span className="highlight-surname text-[var(--clr-accent)]">{t.hero.lastName}</span>
                         </h1>
-                        <h2 className="hero-subtitle text-xl font-semibold mb-6 h-10 text-[var(--clr-accent-3)] whitespace-nowrap">
+                        <h2 className="hero-subtitle font-semibold mb-6 min-h-10 text-[var(--clr-accent-3)]">
                             <span>{typedText}</span><span className="typing-cursor ms-1 animate-[blink-cursor_0.8s_infinite]">|</span>
                         </h2>
-                        <p className="hero-description text-[var(--clr-text-dim)] text-lg leading-relaxed max-w-[600px] mb-10 line-clamp-5">
+                        <p className="hero-description text-[var(--clr-text-dim)] text-base sm:text-lg leading-relaxed max-w-[600px] mb-10">
                             {t.hero.description}
                         </p>
 
@@ -154,7 +154,18 @@ const Hero = () => {
                 }
 
                 .hero-name {
-                    font-size: clamp(3rem, 8vw, 5rem);
+                    font-size: clamp(2.35rem, 11vw, 5rem);
+                    overflow-wrap: break-word;
+                }
+                .hero-subtitle {
+                    font-size: clamp(1.15rem, 5.5vw, 1.5rem) !important;
+                    line-height: 1.35;
+                    overflow-wrap: break-word;
+                }
+                @media (max-width: 768px) {
+                    .tech-slider {
+                        mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+                    }
                 }
 
                 .tech-slider {
