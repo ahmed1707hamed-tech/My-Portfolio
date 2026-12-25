@@ -28,7 +28,7 @@ const ar = {
       'أتمتة CI/CD',
     ],
     description:
-      'متخصص في تصميم وأتمتة وتوسيع البنية التحتية السحابية عالية التوافر. خبير في الربط بين الشبكات التقليدية وممارسات DevOps الحديثة باستخدام AWS و Kubernetes و Infrastructure as Code. شغوف ببناء أنظمة مرنة وموثوقة تمكّن الأعمال عبر الأتمتة السلسة والابتكار المستمر.',
+      'متخصص في تصميم وأتمتة وتوسيع البنية التحتية السحابية عالية التوافر. أركز على الربط بين الشبكات التقليدية وممارسات DevOps الحديثة باستخدام AWS و Kubernetes و Infrastructure as Code. شغوف ببناء أنظمة مرنة وموثوقة تمكّن الأعمال عبر الأتمتة السلسة والابتكار المستمر.',
     downloadCv: 'تحميل السيرة الذاتية',
     portraitAlt: 'أحمد حامد',
     techItems: [
@@ -46,13 +46,13 @@ const ar = {
     terminalTitle: '~/ahmed-hamed — devops-bash',
     terminalItems: [
       { key: 'role', value: 'DevOps & Cloud Engineer' },
-      { key: 'cloud', value: 'AWS (Solutions Architect)' },
+      { key: 'cloud', value: 'AWS (EC2, VPC, IAM, S3)' },
       { key: 'containers', value: 'Docker, Kubernetes (EKS/AKS)' },
       { key: 'iac', value: 'Terraform, Ansible, CloudFormation' },
       { key: 'cicd', value: 'Jenkins, GitHub Actions, GitLab CI' },
       { key: 'monitoring', value: 'Prometheus, Grafana, ELK' },
       { key: 'os', value: 'Linux (Admin), Windows Server' },
-      { key: 'networking', value: 'CCNA, CCNP Level Expertise' },
+      { key: 'networking', value: 'CCNA (Routing & Switching)' },
       { key: 'status', value: 'Available for New Challenges' },
     ],
     lead: 'من شبكات المؤسسات إلى تنسيق الأنظمة السحابية.',
@@ -60,7 +60,7 @@ const ar = {
       'أحمد حامد مهندس Cloud & DevOps يمتلك أساساً تقنياً قوياً يرتكز على ',
     paragraph1Strong: 'شبكات المؤسسات وإدارة الأنظمة (System Administration)',
     paragraph1Suffix:
-      '. بدأت رحلتي بالتعمق في CCNA و CCNP و MCSA، مما منحني فهماً جوهرياً لهندسة الشبكات والبنية التحتية للخوادم قبل الانتقال إلى عالم الحوسبة السحابية و DevOps الحديث.',
+      '. بدأت رحلتي بالتعمق في CCNA و MCSA، مما منحني فهماً جوهرياً لهندسة الشبكات والبنية التحتية للخوادم قبل الانتقال إلى عالم الحوسبة السحابية و DevOps الحديث.',
     paragraph2Prefix:
       'أتخصص في سد الفجوة بين الدقة على مستوى العتاد والأتمتة على نطاق السحابة. ينصب تركيزي على بناء بيئات عالية الأداء وآمنة وموثوقة من خلال ',
     paragraph2Accent: 'Infrastructure as Code (IaC)',
@@ -68,7 +68,7 @@ const ar = {
     badges: [
       { icon: 'fas fa-shield-alt', label: 'عقلية الشبكات' },
       { icon: 'fas fa-bolt', label: 'حل المشكلات' },
-      { icon: 'fas fa-microchip', label: 'خبير بنية تحتية' },
+      { icon: 'fas fa-microchip', label: 'البنية التحتية' },
     ],
   },
   toolchain: {
@@ -82,11 +82,11 @@ const ar = {
     prevAria: 'المهارات السابقة',
     nextAria: 'المهارات التالية',
     circularSkills: [
-      { label: 'السحابة', sub: 'AWS Expert', percent: 90, icon: 'fab fa-aws' },
+      { label: 'السحابة', sub: 'AWS', percent: 90, icon: 'fab fa-aws' },
       { label: 'الحاويات', sub: 'Docker + K8s', percent: 88, icon: 'fab fa-docker' },
       { label: 'CI/CD', sub: 'خطوط النشر', percent: 92, icon: 'fas fa-infinity' },
       { label: 'IaC', sub: 'Terraform', percent: 85, icon: 'fas fa-code-branch' },
-      { label: 'الشبكات', sub: 'CCNA / CCNP', percent: 80, icon: 'fas fa-network-wired' },
+      { label: 'الشبكات', sub: 'CCNA', percent: 80, icon: 'fas fa-network-wired' },
     ],
     skillCards: [
       {
@@ -288,6 +288,13 @@ const ar = {
       },
     ],
   },
+  education: {
+    subtitle: 'الخلفية الأكاديمية',
+    title: 'التعليم',
+    degree: 'بكالوريوس الحاسبات والمعلومات (تكنولوجيا المعلومات)',
+    university: 'جامعة المنصورة',
+    year: '2026',
+  },
   journey: {
     subtitle: 'خارطة الطريق',
     title: 'رحلة هندسة DevOps',
@@ -348,8 +355,8 @@ const ar = {
       {
         icon: 'fas fa-phone',
         label: 'الهاتف',
-        value: '01062425594',
-        link: 'tel:01062425594',
+        value: '+20 106 242 5594',
+        link: 'tel:+201062425594',
         ltr: true,
       },
       {
