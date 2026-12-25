@@ -155,6 +155,44 @@ const Journey = () => {
                 </div>
             </section>
 
+            {/* EDUCATION */}
+            <section
+                id="education"
+                className="section bg-transparent"
+            >
+                <div className="container mx-auto px-4 sm:px-8">
+                    <div className="section-header animate-up text-center mb-16">
+                        <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
+                            {t.education.subtitle}
+                        </span>
+
+                        <h2 className="section-title text-2xl sm:text-3xl md:text-5xl font-black mb-4">
+                            {t.education.title}
+                        </h2>
+                    </div>
+
+                    <div className="max-w-3xl mx-auto">
+                        <article className="experience-card card p-6 sm:p-8 border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] rounded-3xl group relative overflow-hidden">
+                            <div className="relative flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                    <span className="text-[var(--clr-accent)] font-mono font-bold text-xs uppercase tracking-widest">
+                                        {t.education.university}
+                                    </span>
+
+                                    <h3 className="text-2xl sm:text-3xl font-black mt-2 group-hover:text-white transition-colors">
+                                        {t.education.degree}
+                                    </h3>
+                                </div>
+
+                                <span className="text-sm text-[var(--clr-text-dim)]">
+                                    {t.education.year}
+                                </span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
             {/* DEVOPS ENGINEERING JOURNEY */}
             <section
                 id="journey"
