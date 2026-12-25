@@ -3,6 +3,7 @@ import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
 import { getLocalizedProjectDescription } from '../../utils/projectLocalization';
 import { useLanguage } from '../../hooks/useLanguage';
 import TechTags from './TechTags';
+import { getCaseStudy, caseStudyLabels } from '../../data/caseStudies';
 
 const FALLBACK_IMAGE = '/portfolio-preview.png';
 
@@ -54,6 +55,9 @@ const ProjectModal = ({ project, onClose }) => {
     [project, language, t]
   );
 
+  const caseStudy = useMemo(() => getCaseStudy(project, language), [project, language]);
+  const labels = caseStudyLabels[language] || caseStudyLabels.en;
+
   const repoLink = useMemo(() => {
     if (typeof project?.repo === 'string' && project.repo.trim().length > 0) {
       return project.repo.trim();
@@ -90,7 +94,7 @@ const ProjectModal = ({ project, onClose }) => {
     >
       <div
         ref={modalRef}
-        className={`relative w-full max-w-4xl overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#020617]/95 shadow-[0_30px_100px_-40px_rgba(6,182,212,0.45)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        className={`relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-cyan-400/20 bg-[#020617]/95 shadow-[0_30px_100px_-40px_rgba(6,182,212,0.45)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
         <div className="relative h-64 overflow-hidden bg-slate-950 sm:h-[250px]">
           <img
@@ -130,9 +134,24 @@ const ProjectModal = ({ project, onClose }) => {
             <div dir="ltr" className={`mb-4 font-mono text-xs text-cyan-300 opacity-90 ${isRTL ? 'text-right' : 'uppercase tracking-[0.35em]'}`}>
               {t.projects.descriptionHeader}
             </div>
-            <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
-              {localizedDescription}
-            </p>
+            {caseStudy ? (
+              <div className="space-y-5">
+                {[
+                  [labels.problem, caseStudy.problem],
+                  [labels.solution, caseStudy.solution],
+                  [labels.result, caseStudy.result],
+                ].map(([heading, text]) => (
+                  <div key={heading}>
+                    <h3 className="mb-1 text-sm font-bold uppercase tracking-wider text-cyan-300">{heading}</h3>
+                    <p className="text-sm leading-7 text-slate-300">{text}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
+                {localizedDescription}
+              </p>
+            )}
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
