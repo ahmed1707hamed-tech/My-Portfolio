@@ -252,7 +252,7 @@ const ar = {
         id: '02',
         company: 'Progree',
         role: 'متدرب DevOps',
-        period: 'تدريب عملي',
+        period: 'أغسطس 2026',
         description:
           'العمل على الحاويات وأتمتة CI/CD و Infrastructure as Code وعمليات النشر على Kubernetes.',
         responsibilities: [
@@ -267,7 +267,7 @@ const ar = {
         id: '03',
         company: 'CodeAlpha',
         role: 'متدرب Cloud & DevOps',
-        period: 'تدريب عملي',
+        period: 'أبريل 2026',
         description:
           'تطوير حلول سحابية وحلول DevOps مع التركيز على الأتمتة والأمان والموثوقية.',
         responsibilities: [
