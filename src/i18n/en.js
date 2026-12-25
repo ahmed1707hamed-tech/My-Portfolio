@@ -226,7 +226,7 @@ const en = {
         id: '02',
         company: 'Progree',
         role: 'DevOps Intern',
-        period: 'Internship',
+        period: 'Aug 2026',
         description:
           'Working with containerization, CI/CD automation, Infrastructure as Code, and Kubernetes deployments.',
         responsibilities: [
@@ -241,7 +241,7 @@ const en = {
         id: '03',
         company: 'CodeAlpha',
         role: 'Cloud & DevOps Intern',
-        period: 'Internship',
+        period: 'Apr 2026',
         description:
           'Developed cloud and DevOps solutions with an emphasis on automation, security, and reliability.',
         responsibilities: [
