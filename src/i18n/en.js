@@ -28,7 +28,7 @@ const en = {
       'CI/CD Automation',
     ],
     description:
-      'Specialist in designing, automating, and scaling high-availability cloud infrastructure. Expert in bridging the gap between legacy networking and modern DevOps practices using AWS, Kubernetes, and Infrastructure as Code. Passionate about building resilient systems that empower businesses through seamless automation and continuous innovation.',
+      'Specialist in designing, automating, and scaling high-availability cloud infrastructure. Focused on bridging the gap between legacy networking and modern DevOps practices using AWS, Kubernetes, and Infrastructure as Code. Passionate about building resilient systems that empower businesses through seamless automation and continuous innovation.',
     downloadCv: 'Download CV',
     portraitAlt: 'Ahmed Hamed',
     techItems: [
@@ -46,13 +46,13 @@ const en = {
     terminalTitle: '~/ahmed-hamed — devops-bash',
     terminalItems: [
       { key: 'role', value: 'DevOps & Cloud Engineer' },
-      { key: 'cloud', value: 'AWS (Solutions Architect)' },
+      { key: 'cloud', value: 'AWS (EC2, VPC, IAM, S3)' },
       { key: 'containers', value: 'Docker, Kubernetes (EKS/AKS)' },
       { key: 'iac', value: 'Terraform, Ansible, CloudFormation' },
       { key: 'cicd', value: 'Jenkins, GitHub Actions, GitLab CI' },
       { key: 'monitoring', value: 'Prometheus, Grafana, ELK' },
       { key: 'os', value: 'Linux (Admin), Windows Server' },
-      { key: 'networking', value: 'CCNA, CCNP Level Expertise' },
+      { key: 'networking', value: 'CCNA (Routing & Switching)' },
       { key: 'status', value: 'Available for New Challenges' },
     ],
     lead: 'From Enterprise Networking to Cloud Orchestration.',
@@ -60,7 +60,7 @@ const en = {
       'Ahmed Hamed is a Cloud & DevOps Engineer with a robust technical foundation rooted in ',
     paragraph1Strong: 'Enterprise Networking and System Administration',
     paragraph1Suffix:
-      '. My journey began with deep-dives into CCNA, CCNP, and MCSA, which instilled in me a fundamental understanding of networking architecture and server infrastructure before transitioning into the modern world of Cloud Computing and DevOps.',
+      '. My journey began with deep-dives into CCNA and MCSA, which instilled in me a fundamental understanding of networking architecture and server infrastructure before transitioning into the modern world of Cloud Computing and DevOps.',
     paragraph2Prefix:
       'I specialize in bridging the gap between hardware-level precision and cloud-scale automation. My focus is on creating high-performance, secure, and reliable environments through ',
     paragraph2Accent: 'Infrastructure as Code (IaC)',
@@ -68,7 +68,7 @@ const en = {
     badges: [
       { icon: 'fas fa-shield-alt', label: 'Networking Mindset' },
       { icon: 'fas fa-bolt', label: 'Problem Solver' },
-      { icon: 'fas fa-microchip', label: 'Infrastructure Expert' },
+      { icon: 'fas fa-microchip', label: 'Infrastructure' },
     ],
   },
   toolchain: {
@@ -82,11 +82,11 @@ const en = {
     prevAria: 'Previous skills',
     nextAria: 'Next skills',
     circularSkills: [
-      { label: 'Cloud', sub: 'AWS Expert', percent: 90, icon: 'fab fa-aws' },
+      { label: 'Cloud', sub: 'AWS', percent: 90, icon: 'fab fa-aws' },
       { label: 'Containers', sub: 'Docker + K8s', percent: 88, icon: 'fab fa-docker' },
       { label: 'CI/CD', sub: 'Pipelines', percent: 92, icon: 'fas fa-infinity' },
       { label: 'IaC', sub: 'Terraform', percent: 85, icon: 'fas fa-code-branch' },
-      { label: 'Networking', sub: 'CCNA / CCNP', percent: 80, icon: 'fas fa-network-wired' },
+      { label: 'Networking', sub: 'CCNA', percent: 80, icon: 'fas fa-network-wired' },
     ],
     skillCards: [
       {
@@ -262,6 +262,13 @@ const en = {
       },
     ],
   },
+  education: {
+    subtitle: 'Academic Background',
+    title: 'Education',
+    degree: 'Bachelor of Computer & Information Sciences (Information Technology)',
+    university: 'Mansoura University',
+    year: '2026',
+  },
   journey: {
     subtitle: 'Roadmap',
     title: 'DevOps Engineering Journey',
@@ -322,8 +329,8 @@ const en = {
       {
         icon: 'fas fa-phone',
         label: 'Phone',
-        value: '01062425594',
-        link: 'tel:01062425594',
+        value: '+20 106 242 5594',
+        link: 'tel:+201062425594',
         ltr: true,
       },
       {
