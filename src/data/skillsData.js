@@ -1,9 +1,9 @@
 export const circularSkills = [
-  { icon: 'fab fa-aws', percent: 90, title: 'Cloud', subtitle: 'AWS Expert' },
+  { icon: 'fab fa-aws', percent: 90, title: 'Cloud', subtitle: 'AWS' },
   { icon: 'fab fa-docker', percent: 88, title: 'Containers', subtitle: 'Docker + K8s' },
   { icon: 'fas fa-infinity', percent: 92, title: 'CI/CD', subtitle: 'Pipelines' },
   { icon: 'fas fa-code-branch', percent: 85, title: 'IaC', subtitle: 'Terraform' },
-  { icon: 'fas fa-network-wired', percent: 80, title: 'Networking', subtitle: 'CCNA / CCNP' },
+  { icon: 'fas fa-network-wired', percent: 80, title: 'Networking', subtitle: 'CCNA' },
 ];
 
 export const skillCategories = [
