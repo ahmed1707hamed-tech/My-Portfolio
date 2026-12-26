@@ -10,9 +10,9 @@ const Contact = () => {
     const formRef = useRef();
     const { t, isRTL } = useLanguage();
 
-    const SERVICE_ID = "service_sb56fzn";
-    const TEMPLATE_ID = "template_0fafhc9";
-    const PUBLIC_KEY = "5ARUwkGWcGbfTxqeO";
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_sb56fzn";
+    const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_0fafhc9";
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "5ARUwkGWcGbfTxqeO";
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -37,14 +37,17 @@ const Contact = () => {
             }, currentDelay);
         });
 
-        emailjs.sendForm(
-            SERVICE_ID,
-            TEMPLATE_ID,
-            formRef.current,
-            {
-                publicKey: PUBLIC_KEY
-            }
-        )
+        const formData = new FormData(formRef.current);
+        const params = {
+            from_name: formData.get("from_name"),
+            from_email: formData.get("from_email"),
+            reply_to: formData.get("from_email"),
+            subject: formData.get("subject"),
+            message: formData.get("message"),
+            to_name: "Ahmed Hamed",
+        };
+
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY })
             .then(() => {
                 setTimeout(() => {
                     setLogLines(prev => [
@@ -68,6 +71,12 @@ const Contact = () => {
                     message: error?.message,
                     error: error
                 });
+
+                // Fallback: open the visitor's mail app prefilled to Ahmed,
+                // so the message can still be sent if EmailJS rejects
+                // (e.g. domain not whitelisted in EmailJS security settings).
+                const mailto = `mailto:ahmed.1707.hamed@gmail.com?subject=${encodeURIComponent(params.subject || "Portfolio contact")}&body=${encodeURIComponent(`${params.message}\n\n— ${params.from_name} (${params.from_email})`)}`;
+                window.location.href = mailto;
 
                 setTimeout(() => {
                     setLogLines(prev => [
