@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const ExperienceCard = ({ experience, index, isRTL }) => (
@@ -70,9 +70,38 @@ const ExperienceCard = ({ experience, index, isRTL }) => (
 
 const Journey = () => {
     const sectionRef = useRef(null);
+    const rowRef = useRef(null);
+    const [canPrev, setCanPrev] = useState(false);
+    const [canNext, setCanNext] = useState(true);
     const { t, isRTL } = useLanguage();
     const experiences = t.experience.items;
     const journeyPhases = t.journey.phases;
+
+    const updateArrows = useCallback(() => {
+        const row = rowRef.current;
+        if (!row) return;
+        const max = row.scrollWidth - row.clientWidth;
+        const pos = Math.abs(row.scrollLeft);
+        setCanPrev(pos > 4);
+        setCanNext(pos < max - 4);
+    }, []);
+
+    useEffect(() => {
+        updateArrows();
+        window.addEventListener('resize', updateArrows);
+        return () => window.removeEventListener('resize', updateArrows);
+    }, [updateArrows, isRTL]);
+
+    const scrollJourney = (direction) => {
+        const row = rowRef.current;
+        if (!row) return;
+        const card = row.querySelector('.journey-card');
+        const step = card ? card.offsetWidth + 16 : row.clientWidth * 0.8;
+        // direction: 1 = next phase, -1 = previous phase.
+        // In RTL the row scrolls toward negative scrollLeft.
+        const sign = (isRTL ? -1 : 1) * direction;
+        row.scrollBy({ left: sign * step, behavior: 'smooth' });
+    };
 
     useEffect(() => {
         const element = sectionRef.current;
@@ -197,7 +226,7 @@ const Journey = () => {
 
                     <div className="journey-roadmap relative max-w-6xl mx-auto" dir={isRTL ? 'rtl' : 'ltr'}>
                         <div className="journey-track" aria-hidden="true" />
-                        <ol className="journey-row">
+                        <ol className="journey-row" ref={rowRef} onScroll={updateArrows}>
                             {journeyPhases.map((phase, idx) => (
                                 <li key={phase.phase} className="journey-card card border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] rounded-3xl group relative overflow-hidden" style={{ transitionDelay: `${idx * 70}ms` }}>
                                     <span className="journey-node" aria-hidden="true">{phase.phase}</span>
@@ -220,6 +249,30 @@ const Journey = () => {
                                 </li>
                             ))}
                         </ol>
+                        <div className="journey-arrows">
+                            <button
+                                type="button"
+                                className="journey-arrow"
+                                onClick={() => scrollJourney(-1)}
+                                disabled={!canPrev}
+                                aria-label={isRTL ? 'المرحلة السابقة' : 'Previous phase'}
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isRTL ? 'scaleX(-1)' : undefined }}>
+                                    <path d="m15 18-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                className="journey-arrow"
+                                onClick={() => scrollJourney(1)}
+                                disabled={!canNext}
+                                aria-label={isRTL ? 'المرحلة التالية' : 'Next phase'}
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isRTL ? 'scaleX(-1)' : undefined }}>
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -296,8 +349,37 @@ const Journey = () => {
                         box-shadow: 0 20px 50px rgba(0, 210, 255, 0.1);
                     }
 
+                    /* Mobile arrows (hidden on desktop) */
+                    .journey-arrows { display: none; }
+
                     /* Mobile: swipeable horizontal row, no long vertical timeline */
                     @media (max-width: 767px) {
+                        .journey-arrows {
+                            display: flex;
+                            justify-content: center;
+                            gap: 1rem;
+                            margin-top: 0.5rem;
+                        }
+                        .journey-arrow {
+                            width: 48px;
+                            height: 48px;
+                            border-radius: 9999px;
+                            display: grid;
+                            place-items: center;
+                            color: var(--clr-accent);
+                            background: var(--clr-card-bg);
+                            border: 1px solid var(--clr-card-border);
+                            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+                            cursor: pointer;
+                            transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+                            -webkit-tap-highlight-color: transparent;
+                        }
+                        .journey-arrow:active:not(:disabled) { transform: scale(0.92); }
+                        .journey-arrow:not(:disabled) { border-color: rgba(0, 210, 255, 0.45); }
+                        .journey-arrow:disabled {
+                            opacity: 0.3;
+                            cursor: default;
+                        }
                         .journey-track { inset-inline: 0; }
                         .journey-row {
                             display: flex;
