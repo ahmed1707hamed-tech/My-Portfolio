@@ -1,5 +1,5 @@
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
 import ProjectModal from '../ui/ProjectModal';
 import ProjectCard from '../ui/ProjectCard';
@@ -59,7 +59,28 @@ const devSecOpsProject = normalizeProject({
 }, 'devsecops-project');
 
 const Projects = () => {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
+  const rowRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = useCallback(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const max = row.scrollWidth - row.clientWidth;
+    const pos = Math.abs(row.scrollLeft);
+    setCanPrev(pos > 4);
+    setCanNext(pos < max - 4);
+  }, []);
+
+  const scrollProjects = (direction) => {
+    const row = rowRef.current;
+    if (!row) return;
+    const card = row.querySelector('article');
+    const step = card ? card.offsetWidth + 16 : row.clientWidth * 0.85;
+    const sign = (isRTL ? -1 : 1) * direction;
+    row.scrollBy({ left: sign * step, behavior: 'smooth' });
+  };
   const [selectedProject, setSelectedProject] = useState(null);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -146,6 +167,12 @@ const Projects = () => {
       : [...updatedProjects, devSecOpsProject];
   }, [loading, projects]);
 
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener('resize', updateArrows);
+    return () => window.removeEventListener('resize', updateArrows);
+  }, [updateArrows, isRTL, visibleProjects.length]);
+
   const handleOpenProject = useCallback((project) => {
     setSelectedProject(project);
   }, []);
@@ -181,7 +208,8 @@ const Projects = () => {
           </h2>
         </div>
 
-        <div className="projects-grid grid grid-cols-1 gap-8 animate-up md:grid-cols-2 lg:grid-cols-3">
+        <div dir={isRTL ? 'rtl' : 'ltr'}>
+        <div ref={rowRef} onScroll={updateArrows} className="projects-grid grid grid-cols-1 gap-8 animate-up md:grid-cols-2 lg:grid-cols-3">
           {loading ? (
             <div className="col-span-full flex flex-col items-center justify-center py-20 opacity-70">
               <span className="mb-4 animate-pulse text-4xl text-cyan-500">
@@ -208,7 +236,55 @@ const Projects = () => {
             ))
           )}
         </div>
+
+        <div className="projects-arrows">
+          <button type="button" className="projects-arrow" onClick={() => scrollProjects(-1)} disabled={!canPrev} aria-label={isRTL ? 'المشاريع السابقة' : 'Previous projects'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isRTL ? 'scaleX(-1)' : undefined }}><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button type="button" className="projects-arrow" onClick={() => scrollProjects(1)} disabled={!canNext} aria-label={isRTL ? 'المشاريع التالية' : 'Next projects'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isRTL ? 'scaleX(-1)' : undefined }}><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+        </div>
       </div>
+
+      <style>{`
+        .projects-arrows { display: none; }
+        @media (max-width: 767px) {
+          .projects-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 1rem;
+            padding-bottom: 0.75rem;
+            scrollbar-width: none;
+          }
+          .projects-grid::-webkit-scrollbar { display: none; }
+          .projects-grid > article {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+          }
+          .projects-arrows {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+          }
+          .projects-arrow {
+            width: 48px; height: 48px; border-radius: 9999px;
+            display: grid; place-items: center;
+            color: #22d3ee; background: rgba(2,6,23,0.8);
+            border: 1px solid rgba(34,211,238,0.45);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+            cursor: pointer;
+            transition: opacity 0.25s ease, transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .projects-arrow:active:not(:disabled) { transform: scale(0.92); }
+          .projects-arrow:disabled { opacity: 0.3; cursor: default; }
+        }
+      `}</style>
 
       <ProjectModal
         project={activeProject}
