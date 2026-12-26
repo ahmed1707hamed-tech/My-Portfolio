@@ -10,40 +10,45 @@ const Certifications = () => {
     const c = t.certifications;
     const certs = PORTFOLIO_CERTIFICATES;
     const flips = certs.length + 1; // cover + each certificate sheet
-    const sectionRef = useRef(null);
     const rafRef = useRef(null);
     const [progress, setProgress] = useState(0);
+    const [target, setTarget] = useState(0);
+    const progressRef = useRef(0);
+    const touchRef = useRef(null);
+
+    const goTo = useCallback((state) => {
+        setTarget(clamp(Math.round(state), 0, flips));
+    }, [flips]);
 
     useEffect(() => {
-        const update = () => {
-            rafRef.current = null;
-            const el = sectionRef.current;
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            const total = el.offsetHeight - window.innerHeight;
-            const p = total > 0 ? clamp(-rect.top / total, 0, 1) * flips : 0;
-            setProgress((prev) => (Math.abs(prev - p) > 0.001 ? p : prev));
+        cancelAnimationFrame(rafRef.current);
+        const from = progressRef.current;
+        const dist = Math.abs(target - from);
+        if (dist < 0.001) { progressRef.current = target; setProgress(target); return; }
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const duration = reduced ? 0 : Math.min(1600, 650 * dist);
+        const start = performance.now();
+        const tick = (now) => {
+            const t = duration === 0 ? 1 : clamp((now - start) / duration, 0, 1);
+            const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const value = from + (target - from) * eased;
+            progressRef.current = value;
+            setProgress(value);
+            if (t < 1) rafRef.current = requestAnimationFrame(tick);
         };
-        const onScroll = () => { if (!rafRef.current) rafRef.current = requestAnimationFrame(update); };
-        update();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-        return () => {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-            if (rafRef.current) cancelAnimationFrame(rafRef.current);
-        };
-    }, [flips]);
+        rafRef.current = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(rafRef.current);
+    }, [target]);
 
-    const scrollToState = useCallback((state) => {
-        const el = sectionRef.current;
-        if (!el) return;
-        const total = el.offsetHeight - window.innerHeight;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top + (clamp(state, 0, flips) / flips) * total, behavior: 'smooth' });
-    }, [flips]);
+    const onTouchStart = (e) => { touchRef.current = e.touches[0].clientX; };
+    const onTouchEnd = (e) => {
+        if (touchRef.current == null) return;
+        const dx = e.changedTouches[0].clientX - touchRef.current;
+        touchRef.current = null;
+        if (Math.abs(dx) > 45) goTo(target + (dx < 0 ? 1 : -1));
+    };
 
-    const state = Math.round(progress);
+    const state = target;
     const counter = state === 0 ? c.coverLabel : state >= flips ? c.archiveEnd : `${pad(state)} / ${pad(certs.length)}`;
 
     const sheetStyle = (i) => {
@@ -62,7 +67,7 @@ const Certifications = () => {
                 <h3>{c.coverTitle}</h3>
                 <p>{c.coverSubtitle}</p>
             </div>
-            <div className="cb-cover-bottom"><span>{certs.length} {c.credentialsWord}</span><span>{c.scrollOpen} ↓</span></div>
+            <div className="cb-cover-bottom"><span>{certs.length} {c.credentialsWord}</span><span>{c.scrollOpen} →</span></div>
         </div>
     );
 
@@ -71,7 +76,7 @@ const Certifications = () => {
             <div className="cb-page-head"><span>{c.indexTitle}</span><span>{pad(certs.length)}</span></div>
             <div className="cb-index">
                 {certs.map((cert, i) => (
-                    <button key={cert.id} type="button" className="cb-index-row" onClick={() => scrollToState(i + 1)}>
+                    <button key={cert.id} type="button" className="cb-index-row" onClick={() => goTo(i + 1)}>
                         <span className="cb-index-num">{pad(i + 1)}</span>
                         <span className="cb-index-title">{cert.title}</span>
                         <span className="cb-index-date">{cert.date || ''}</span>
@@ -116,20 +121,20 @@ const Certifications = () => {
     );
 
     return (
-        <section id="certifications" ref={sectionRef} className="cb-section">
-            <div className="cb-sticky">
+        <section id="certifications" className="cb-section">
+            <div className="cb-wrap">
                 <div className="section-header text-center cb-header">
                     <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">{c.subtitle}</span>
                     <h2 className="section-title text-4xl md:text-5xl font-black">{c.title}</h2>
                 </div>
 
-                <div className="cb-book" dir="ltr">
+                <div className="cb-book" dir="ltr" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
                     <div className="cb-base cb-base-left" />
                     <div className="cb-base cb-base-right cb-end">
                         <span className="cb-end-mark">✦</span>
                         <h3>{c.endTitle}</h3>
                         <p>{certs.length} {c.credentialsWord}</p>
-                        <button type="button" className="cb-pill cb-pill-solid" onClick={() => scrollToState(0)}>{c.returnCover}</button>
+                        <button type="button" className="cb-pill cb-pill-solid" onClick={() => goTo(0)}>{c.returnCover}</button>
                     </div>
                     {Array.from({ length: flips }).map((_, i) => (
                         <div key={i} className="cb-sheet" style={sheetStyle(i)}>
@@ -145,18 +150,25 @@ const Certifications = () => {
 
                 <div className="cb-controls" dir="ltr">
                     <button type="button" className="cb-ctrl cb-ctrl-outline" disabled={state === 0}
-                        onClick={() => scrollToState(state - 1)} aria-label={c.prevAria}>← {c.prevWord}</button>
+                        onClick={() => goTo(state - 1)} aria-label={c.prevAria}>← {c.prevWord}</button>
                     <span className="cb-counter">{counter}</span>
                     <button type="button" className="cb-ctrl cb-ctrl-solid" disabled={state >= flips}
-                        onClick={() => scrollToState(state + 1)} aria-label={c.nextAria}>{c.nextWord} →</button>
+                        onClick={() => goTo(state + 1)} aria-label={c.nextAria}>{c.nextWord} →</button>
+                </div>
+                <div className="cb-dots" dir="ltr">
+                    {Array.from({ length: flips + 1 }).map((_, i) => (
+                        <button key={i} type="button" aria-label={`${i + 1}`}
+                            className={i === state ? 'cb-dot cb-dot-active' : 'cb-dot'}
+                            onClick={() => goTo(i)} />
+                    ))}
                 </div>
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
-                .cb-section{position:relative;height:560vh}
-                .cb-sticky{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 12px 24px;box-sizing:border-box;overflow:hidden}
+                .cb-section{position:relative;padding:90px 0 24px}
+                .cb-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 12px;box-sizing:border-box}
                 .cb-header{margin-bottom:2px}
-                .cb-book{position:relative;width:min(940px,96vw);height:min(528px,53vw);min-height:340px;perspective:2200px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
+                .cb-book{position:relative;width:min(1120px,96vw);height:min(470px,42vw);min-height:330px;perspective:2400px;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55));touch-action:pan-y}
                 .cb-base{position:absolute;top:0;width:50%;height:100%;background:#f7f5f0}
                 .cb-base-left{left:0;border-radius:10px 2px 2px 10px;box-shadow:inset -18px 0 28px rgba(0,0,0,.10),-3px 3px 0 #e8e4da,-6px 6px 0 #dcd7cb}
                 .cb-base-right{right:0;border-radius:2px 10px 10px 2px;box-shadow:inset 18px 0 28px rgba(0,0,0,.10),3px 3px 0 #e8e4da,6px 6px 0 #dcd7cb}
@@ -197,44 +209,44 @@ const Certifications = () => {
                 .cb-end h3{font-size:clamp(18px,3vw,34px);font-weight:800;margin:0}
                 .cb-end p{color:#7a7e87;margin:0 0 8px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
                 .cb-end .cb-pill{align-self:center}
-                .cb-progress{width:min(940px,96vw);height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
-                .cb-progress div{height:100%;background:var(--clr-accent);transition:width .08s linear}
-                .cb-controls{width:min(940px,96vw);display:flex;align-items:center;justify-content:space-between;gap:12px}
+                .cb-progress{width:min(1120px,96vw);height:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+                .cb-progress div{height:100%;background:var(--clr-accent)} .cb-dots{display:flex;gap:8px;justify-content:center} .cb-dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.25);cursor:pointer;padding:0} .cb-dot-active{background:var(--clr-accent);transform:scale(1.25)}
+                .cb-controls{width:min(1120px,96vw);display:flex;align-items:center;justify-content:space-between;gap:12px}
                 .cb-ctrl{padding:10px 22px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid rgba(255,255,255,.35)}
                 .cb-ctrl-outline{background:transparent;color:#fff}
                 .cb-ctrl-solid{background:#fff;color:#111;border-color:#fff}
                 .cb-ctrl:disabled{opacity:.3;cursor:not-allowed}
                 .cb-counter{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--clr-text-dim)}
                 @media(max-width:767px){
-                    .cb-section{height:520vh}
-                    .cb-sticky{gap:12px;padding:52px 10px 16px}
+                    .cb-section{padding:64px 0 16px}
+                    .cb-wrap{gap:12px;padding:0 10px}
                     .cb-header h2{font-size:30px}
                     /* Single full-width page on phones (no tiny two-page spread) */
-                    .cb-book{width:min(92vw,430px);height:min(560px,calc(100dvh - 235px));min-height:460px;perspective:1600px}
+                    .cb-book{width:min(94vw,520px);height:clamp(330px,96vw,430px);min-height:330px;perspective:1600px}
                     .cb-base-left{display:none}
                     .cb-base-right{left:0;right:auto;width:100%;border-radius:12px;box-shadow:3px 3px 0 #e8e4da,6px 6px 0 #dcd7cb}
                     .cb-gutter{display:none}
                     .cb-sheet{left:0;width:100%}
                     .cb-cover{border-radius:12px;padding:28px 24px;box-shadow:inset 10px 0 0 -6px #e9e5da,inset 18px 0 22px rgba(0,0,0,.55)}
                     .cb-cover-top,.cb-cover-bottom{font-size:10px}
-                    .cb-cover-mid h3{font-size:40px}
+                    .cb-cover-mid h3{font-size:34px}
                     .cb-cover-mid p{font-size:15px}
                     .cb-page,.cb-backface{border-radius:12px;padding:24px 22px;background:linear-gradient(100deg,#f0eee8,#fbfaf7 14%,#f7f5f0);box-shadow:inset 12px 0 20px rgba(0,0,0,.08)}
                     .cb-page-head{font-size:10px;margin-bottom:16px}
                     .cb-imgcard{padding:10px;margin-bottom:16px}
-                    .cb-cert-title{font-size:22px}
+                    .cb-cert-title{font-size:20px}
                     .cb-cert-issuer{font-size:14px;margin-bottom:16px}
                     .cb-pill{font-size:14px;padding:10px 20px}
                     .cb-index-row{padding:15px 2px}
                     .cb-index-num{font-size:11px}
                     .cb-index-title{font-size:16px}
                     .cb-index-date{font-size:10px}
-                    .cb-notes-title{font-size:30px}
+                    .cb-notes-title{font-size:26px}
                     .cb-notes-issuer{font-size:15px}
                     .cb-notes-label{font-size:10px}
                     .cb-date-pill{font-size:11px}
                     .cb-end h3{font-size:30px}
-                    .cb-progress,.cb-controls{width:min(92vw,430px)}
+                    .cb-progress,.cb-controls{width:min(94vw,520px)}
                     .cb-ctrl{padding:10px 20px;font-size:14px}
                 }
                 @media(prefers-reduced-motion:reduce){.cb-progress div{transition:none}}

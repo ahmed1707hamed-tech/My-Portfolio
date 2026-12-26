@@ -230,7 +230,7 @@ const ar = {
     coverTitle: 'الشهادات والاعتمادات',
     coverSubtitle: 'شهادات معتمدة في DevOps والسحابة والشبكات وإدارة الأنظمة.',
     credentialsWord: 'شهادات',
-    scrollOpen: 'مرّر للفتح',
+    scrollOpen: 'دوس التالي للفتح',
     indexTitle: 'الفهرس',
     notesTitle: 'ملاحظات الشهادة',
     issuedBy: 'صادرة عن',

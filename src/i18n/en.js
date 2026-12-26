@@ -204,7 +204,7 @@ const en = {
     coverTitle: 'Certificates & Credentials',
     coverSubtitle: 'Verified DevOps, cloud, networking and systems administration credentials.',
     credentialsWord: 'Credentials',
-    scrollOpen: 'Scroll to open',
+    scrollOpen: 'Press Next to open',
     indexTitle: 'Index',
     notesTitle: 'Credential Notes',
     issuedBy: 'Issued By',
