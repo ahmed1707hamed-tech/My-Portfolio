@@ -205,7 +205,38 @@ const Certifications = () => {
                 .cb-ctrl-solid{background:#fff;color:#111;border-color:#fff}
                 .cb-ctrl:disabled{opacity:.3;cursor:not-allowed}
                 .cb-counter{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--clr-text-dim)}
-                @media(max-width:640px){.cb-section{height:520vh}.cb-book{height:min(430px,112vw);min-height:360px}.cb-header h2{font-size:30px}.cb-sticky{gap:12px;padding-top:56px}.cb-ctrl{padding:8px 16px;font-size:13px}}
+                @media(max-width:767px){
+                    .cb-section{height:520vh}
+                    .cb-sticky{gap:12px;padding:52px 10px 16px}
+                    .cb-header h2{font-size:30px}
+                    /* Single full-width page on phones (no tiny two-page spread) */
+                    .cb-book{width:min(92vw,430px);height:min(560px,calc(100dvh - 235px));min-height:460px;perspective:1600px}
+                    .cb-base-left{display:none}
+                    .cb-base-right{left:0;right:auto;width:100%;border-radius:12px;box-shadow:3px 3px 0 #e8e4da,6px 6px 0 #dcd7cb}
+                    .cb-gutter{display:none}
+                    .cb-sheet{left:0;width:100%}
+                    .cb-cover{border-radius:12px;padding:28px 24px;box-shadow:inset 10px 0 0 -6px #e9e5da,inset 18px 0 22px rgba(0,0,0,.55)}
+                    .cb-cover-top,.cb-cover-bottom{font-size:10px}
+                    .cb-cover-mid h3{font-size:40px}
+                    .cb-cover-mid p{font-size:15px}
+                    .cb-page,.cb-backface{border-radius:12px;padding:24px 22px;background:linear-gradient(100deg,#f0eee8,#fbfaf7 14%,#f7f5f0);box-shadow:inset 12px 0 20px rgba(0,0,0,.08)}
+                    .cb-page-head{font-size:10px;margin-bottom:16px}
+                    .cb-imgcard{padding:10px;margin-bottom:16px}
+                    .cb-cert-title{font-size:22px}
+                    .cb-cert-issuer{font-size:14px;margin-bottom:16px}
+                    .cb-pill{font-size:14px;padding:10px 20px}
+                    .cb-index-row{padding:15px 2px}
+                    .cb-index-num{font-size:11px}
+                    .cb-index-title{font-size:16px}
+                    .cb-index-date{font-size:10px}
+                    .cb-notes-title{font-size:30px}
+                    .cb-notes-issuer{font-size:15px}
+                    .cb-notes-label{font-size:10px}
+                    .cb-date-pill{font-size:11px}
+                    .cb-end h3{font-size:30px}
+                    .cb-progress,.cb-controls{width:min(92vw,430px)}
+                    .cb-ctrl{padding:10px 20px;font-size:14px}
+                }
                 @media(prefers-reduced-motion:reduce){.cb-progress div{transition:none}}
             ` }} />
         </section>
