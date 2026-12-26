@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const ExperienceCard = ({ experience, index, isRTL }) => (
@@ -70,7 +70,6 @@ const ExperienceCard = ({ experience, index, isRTL }) => (
 
 const Journey = () => {
     const sectionRef = useRef(null);
-    const [scrollProgress, setScrollProgress] = useState(0);
     const { t, isRTL } = useLanguage();
     const experiences = t.experience.items;
     const journeyPhases = t.journey.phases;
@@ -78,18 +77,6 @@ const Journey = () => {
     useEffect(() => {
         const element = sectionRef.current;
         if (!element) return;
-
-        const handleScroll = () => {
-            const rect = element.getBoundingClientRect();
-            const viewportHeight = window.innerHeight;
-            const start = viewportHeight;
-            const end = -rect.height;
-
-            let progress = (start - rect.top) / (start - end);
-            progress = Math.max(0, Math.min(1, progress));
-
-            setScrollProgress(progress);
-        };
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -106,16 +93,12 @@ const Journey = () => {
         );
 
         const items = element.querySelectorAll(
-            '.timeline-item, .experience-card'
+            '.journey-card, .experience-card'
         );
 
         items.forEach((item) => observer.observe(item));
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
-
         return () => {
-            window.removeEventListener('scroll', handleScroll);
             observer.disconnect();
         };
     }, []);
@@ -193,102 +176,50 @@ const Journey = () => {
                 </div>
             </section>
 
-            {/* DEVOPS ENGINEERING JOURNEY */}
+            {/* DEVOPS JOURNEY — compact horizontal roadmap */}
             <section
                 id="journey"
                 className="section bg-transparent"
                 ref={sectionRef}
             >
                 <div className="container mx-auto px-4 sm:px-8">
-                    <div className="section-header animate-up text-center mb-20">
+                    <div className="section-header animate-up text-center mb-10">
                         <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
                             {t.journey.subtitle}
                         </span>
-
                         <h2 className="section-title text-2xl sm:text-3xl md:text-5xl font-black mb-4">
                             {t.journey.title}
                         </h2>
-
                         <p className="text-[var(--clr-text-dim)] max-w-xl mx-auto">
                             {t.journey.description}
                         </p>
                     </div>
 
-                    <div className="timeline relative max-w-5xl mx-auto px-0 sm:px-4">
-                        <div className={`timeline-track absolute top-0 bottom-0 w-[2px] bg-[rgba(255,255,255,0.05)] ${isRTL ? 'right-[20px] md:right-1/2 md:translate-x-1/2' : 'left-[20px] md:left-1/2 md:-translate-x-1/2'}`}>
-                            <div
-                                className="timeline-track-progress absolute top-0 left-0 w-full bg-gradient-to-b from-[var(--clr-accent)] to-[var(--clr-accent-2)] shadow-[0_0_15px_var(--clr-accent)] transition-all duration-300 ease-out"
-                                style={{
-                                    height: `${scrollProgress * 100}%`,
-                                }}
-                            />
-                        </div>
-
-                        <div className="timeline-items space-y-24 md:space-y-32">
+                    <div className="journey-roadmap relative max-w-6xl mx-auto" dir={isRTL ? 'rtl' : 'ltr'}>
+                        <div className="journey-track" aria-hidden="true" />
+                        <ol className="journey-row">
                             {journeyPhases.map((phase, idx) => (
-                                <div
-                                    key={phase.phase}
-                                    className={`timeline-item relative flex items-start md:items-center gap-12 md:gap-0 ${
-                                        idx % 2 === 0
-                                            ? 'md:flex-row'
-                                            : 'md:flex-row-reverse'
-                                    }`}
-                                >
-                                    <div
-                                        className={`timeline-node absolute top-1/2 -translate-y-1/2 w-5 h-5 rounded-full z-10 transition-all duration-700 ${
-                                            isRTL
-                                                ? 'right-[20px] md:right-1/2 translate-x-1/2'
-                                                : 'left-[20px] md:left-1/2 -translate-x-1/2'
-                                        } ${
-                                            scrollProgress * 100 > idx * 16
-                                                ? 'bg-[var(--clr-accent)] shadow-[0_0_20px_var(--clr-accent)] scale-125'
-                                                : 'bg-[#1a1c23] border-2 border-[rgba(255,255,255,0.1)]'
-                                        }`}
-                                    >
-                                        {scrollProgress * 100 > idx * 16 && (
-                                            <div className="absolute inset-0 rounded-full animate-ping bg-[var(--clr-accent)] opacity-40" />
-                                        )}
-                                    </div>
-
-                                    <div
-                                        className={`timeline-card-wrapper w-full md:w-[45%] ${isRTL ? 'pr-10 md:pr-0' : 'pl-10 md:pl-0'} ${
-                                            idx % 2 === 0
-                                                ? 'timeline-reveal-left'
-                                                : 'timeline-reveal-right'
-                                        }`}
-                                    >
-                                        <div className="timeline-card card p-6 sm:p-8 border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] hover:border-[var(--clr-accent)] transition-all duration-500 rounded-3xl group relative overflow-hidden h-full">
-                                            <div className={`absolute top-0 end-0 w-32 h-32 bg-[var(--clr-accent)] opacity-[0.02] rounded-full -translate-y-1/2 ${isRTL ? '-translate-x-1/2' : 'translate-x-1/2'} group-hover:opacity-10 transition-opacity`} />
-
-                                            <span className="timeline-phase-label text-[var(--clr-accent)] font-black text-[10px] uppercase tracking-[0.2em] mb-3 block">
-                                                {t.journey.phaseLabel} {phase.phase}
+                                <li key={phase.phase} className="journey-card card border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] rounded-3xl group relative overflow-hidden" style={{ transitionDelay: `${idx * 70}ms` }}>
+                                    <span className="journey-node" aria-hidden="true">{phase.phase}</span>
+                                    <span className="text-[var(--clr-accent)] font-black text-[10px] uppercase tracking-[0.2em] mb-2 block">
+                                        {t.journey.phaseLabel} {phase.phase}
+                                    </span>
+                                    <h3 className="text-lg font-black mb-2 group-hover:text-white transition-colors leading-snug">
+                                        {phase.title}
+                                    </h3>
+                                    <p className="text-[13px] text-[var(--clr-text-dim)] leading-relaxed mb-4">
+                                        {phase.desc}
+                                    </p>
+                                    <div className="flex flex-wrap gap-1.5 mt-auto">
+                                        {phase.tags.map((tag) => (
+                                            <span key={tag} className="px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[var(--clr-text-dim)] group-hover:border-[rgba(0,210,255,0.2)] group-hover:text-white transition-all">
+                                                {tag}
                                             </span>
-
-                                            <h3 className="timeline-title text-2xl font-black mb-4 group-hover:text-white transition-colors">
-                                                {phase.title}
-                                            </h3>
-
-                                            <p className="timeline-description text-sm text-[var(--clr-text-dim)] leading-relaxed mb-8">
-                                                {phase.desc}
-                                            </p>
-
-                                            <div className="timeline-tags flex flex-wrap gap-2">
-                                                {phase.tags.map((tag) => (
-                                                    <span
-                                                        key={tag}
-                                                        className="tag px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[var(--clr-text-dim)] group-hover:border-[rgba(0,210,255,0.2)] group-hover:text-white transition-all"
-                                                    >
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
+                                        ))}
                                     </div>
-
-                                    <div className="hidden md:block md:w-[45%]" />
-                                </div>
+                                </li>
                             ))}
-                        </div>
+                        </ol>
                     </div>
                 </div>
             </section>
@@ -296,8 +227,7 @@ const Journey = () => {
             <style>
                 {`
                     .experience-card,
-                    .timeline-reveal-left,
-                    .timeline-reveal-right {
+                    .journey-card {
                         opacity: 0;
                         transform: translateY(20px);
                         transition:
@@ -308,37 +238,84 @@ const Journey = () => {
                     }
 
                     @media (min-width: 768px) {
-                        .experience-reveal-left {
-                            transform: translateX(-35px);
-                        }
-
-                        .experience-reveal-right {
-                            transform: translateX(35px);
-                        }
-
-                        .timeline-reveal-left {
-                            transform: translateX(-60px);
-                        }
-
-                        .timeline-reveal-right {
-                            transform: translateX(60px);
-                        }
+                        .experience-reveal-left { transform: translateX(-35px); }
+                        .experience-reveal-right { transform: translateX(35px); }
                     }
 
                     .experience-card.animate-in,
-                    .timeline-item.animate-in .timeline-reveal-left,
-                    .timeline-item.animate-in .timeline-reveal-right {
+                    .journey-card.animate-in {
                         opacity: 1;
                         transform: translate(0, 0);
                     }
 
-                    .experience-card:hover,
-                    .timeline-card {
+                    /* Horizontal roadmap */
+                    .journey-track {
+                        position: absolute;
+                        top: 22px;
+                        inset-inline: 4%;
+                        height: 2px;
+                        background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+                        opacity: 0.45;
+                        box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
+                    }
+                    .journey-row {
+                        position: relative;
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 1.25rem;
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                    }
+                    .journey-card {
+                        display: flex;
+                        flex-direction: column;
+                        padding: 3.4rem 1.25rem 1.25rem;
+                        min-height: 100%;
                         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
                     }
+                    .journey-node {
+                        position: absolute;
+                        top: 0;
+                        inset-inline-start: 1.25rem;
+                        width: 44px;
+                        height: 44px;
+                        border-radius: 9999px;
+                        display: grid;
+                        place-items: center;
+                        font-family: monospace;
+                        font-weight: 900;
+                        font-size: 13px;
+                        color: #04121a;
+                        background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2));
+                        box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+                        border: 3px solid var(--clr-bg, #0b0d12);
+                    }
+                    .journey-card:hover {
+                        border-color: var(--clr-accent);
+                        box-shadow: 0 20px 50px rgba(0, 210, 255, 0.1);
+                    }
 
-                    .experience-card:hover,
-                    .timeline-card:hover {
+                    /* Mobile: swipeable horizontal row, no long vertical timeline */
+                    @media (max-width: 767px) {
+                        .journey-track { inset-inline: 0; }
+                        .journey-row {
+                            display: flex;
+                            overflow-x: auto;
+                            scroll-snap-type: x mandatory;
+                            -webkit-overflow-scrolling: touch;
+                            gap: 1rem;
+                            padding-bottom: 0.75rem;
+                            scrollbar-width: none;
+                        }
+                        .journey-row::-webkit-scrollbar { display: none; }
+                        .journey-card {
+                            flex: 0 0 78%;
+                            scroll-snap-align: start;
+                        }
+                    }
+
+                    .experience-card:hover {
                         border-color: var(--clr-accent);
                         box-shadow: 0 20px 50px rgba(0, 210, 255, 0.1);
                         transform: translateY(-5px);
@@ -346,8 +323,7 @@ const Journey = () => {
 
                     @media (prefers-reduced-motion: reduce) {
                         .experience-card,
-                        .timeline-reveal-left,
-                        .timeline-reveal-right {
+                        .journey-card {
                             opacity: 1;
                             transform: none;
                             transition: none;
