@@ -225,6 +225,7 @@ const ar = {
     nextAria: 'الشهادة التالية',
     verifyBadge: 'معتمدة',
     viewCertificate: 'عرض الشهادة',
+    flipHint: 'قلّب الصفحات عشان تشوف شهاداتي',
   },
   experience: {
     subtitle: 'المسيرة والخبرات',

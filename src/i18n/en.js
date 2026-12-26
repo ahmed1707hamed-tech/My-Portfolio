@@ -199,6 +199,7 @@ const en = {
     nextAria: 'Next certificate',
     verifyBadge: 'Verify',
     viewCertificate: 'View Certificate',
+    flipHint: 'Flip through the pages to explore my certificates',
   },
   experience: {
     subtitle: 'Career & Experience',
