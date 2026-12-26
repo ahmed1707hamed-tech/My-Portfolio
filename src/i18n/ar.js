@@ -314,7 +314,7 @@ const ar = {
   },
   journey: {
     subtitle: 'خارطة الطريق',
-    title: 'رحلة هندسة DevOps',
+    title: 'رحلة DevOps',
     description:
       'تتبع التطور من حزم الشبكات إلى الأنظمة السحابية المؤتمتة.',
     phaseLabel: 'المرحلة',

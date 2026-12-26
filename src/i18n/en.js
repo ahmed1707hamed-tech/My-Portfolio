@@ -288,7 +288,7 @@ const en = {
   },
   journey: {
     subtitle: 'Roadmap',
-    title: 'DevOps Engineering Journey',
+    title: 'DevOps Journey',
     description:
       'Tracing the evolution from network packets to automated cloud ecosystems.',
     phaseLabel: 'PHASE',

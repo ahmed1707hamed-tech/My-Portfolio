@@ -91,7 +91,7 @@ const Certifications = () => {
             <div className="cb-imgcard">
                 <img src={cert.image} alt={cert.title} loading="lazy" draggable="false" />
             </div>
-            <h3 className="cb-cert-title">{cert.title}</h3>
+            <h3 className="cb-cert-title" title={cert.title}>{cert.title}</h3>
             <p className="cb-cert-issuer">{cert.issuer}</p>
             <a className="cb-pill cb-pill-solid" href={getCertificateOpenUrl(cert)} target="_blank" rel="noopener noreferrer">
                 {c.viewCertificate} ↗
@@ -105,7 +105,7 @@ const Certifications = () => {
             <div className="cb-notes">
                 <span className="cb-notes-label">{c.issuedBy}</span>
                 <p className="cb-notes-issuer">{cert.issuer}</p>
-                <h3 className="cb-notes-title">{cert.title}</h3>
+                <h3 className="cb-notes-title" title={cert.title}>{cert.title}</h3>
                 {cert.date && <span className="cb-date-pill">{cert.date}</span>}
                 <a className="cb-pill cb-pill-outline" href={getCertificateOpenUrl(cert)} target="_blank" rel="noopener noreferrer">
                     {c.fullPreview} ↗
@@ -175,7 +175,7 @@ const Certifications = () => {
                 .cb-verified{background:#e7f6ec;color:#177245;border:1px solid #bfe6cd;padding:3px 10px;border-radius:999px;font-weight:700}
                 .cb-imgcard{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e3e0d7;border-radius:10px;box-shadow:0 10px 24px rgba(20,22,28,.10);padding:8px;margin-bottom:clamp(10px,2vw,18px)}
                 .cb-imgcard img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
-                .cb-cert-title{font-size:clamp(14px,2.4vw,26px);font-weight:800;line-height:1.15;margin:0 0 5px}
+                .cb-cert-title{font-size:clamp(13px,2.4vw,26px);font-weight:800;line-height:1.15;margin:0 0 5px;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
                 .cb-cert-issuer{color:#6d717a;font-size:clamp(10px,1.5vw,15px);margin:0 0 14px}
                 .cb-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-size:clamp(10px,1.4vw,14px);font-weight:700;text-decoration:none;cursor:pointer;border:1px solid #16181c}
                 .cb-pill-solid{background:#16181c;color:#fff}
@@ -184,13 +184,13 @@ const Certifications = () => {
                 .cb-index-row{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #e0dcd1;padding:clamp(9px,1.8vw,16px) 2px;cursor:pointer;color:#16181c}
                 .cb-index-row:hover{background:rgba(0,0,0,.035)}
                 .cb-index-num{font-family:ui-monospace,monospace;font-size:clamp(9px,1.2vw,12px);color:#9a9ea7}
-                .cb-index-title{flex:1;font-weight:700;font-size:clamp(11px,1.8vw,18px);line-height:1.25}
+                .cb-index-title{flex:1;min-width:0;font-weight:700;font-size:clamp(11px,1.8vw,18px);line-height:1.25;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
                 .cb-index-date{font-family:ui-monospace,monospace;font-size:clamp(8px,1.1vw,11px);color:#9a9ea7;white-space:nowrap}
                 .cb-page-foot{margin-top:auto;padding-top:14px;font-family:ui-monospace,monospace;font-size:clamp(8px,1.1vw,11px);letter-spacing:.16em;text-transform:uppercase;color:#a2a6ae}
                 .cb-notes{margin:auto 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
                 .cb-notes-label{font-family:ui-monospace,monospace;font-size:clamp(8px,1.15vw,11px);letter-spacing:.18em;color:#9a9ea7}
                 .cb-notes-issuer{color:#6d717a;font-size:clamp(11px,1.6vw,16px);margin:0}
-                .cb-notes-title{font-size:clamp(18px,3.2vw,36px);font-weight:800;line-height:1.12;margin:0}
+                .cb-notes-title{font-size:clamp(16px,3.2vw,36px);font-weight:800;line-height:1.12;margin:0;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
                 .cb-date-pill{border:1px solid #d8d3c6;border-radius:999px;padding:4px 12px;font-family:ui-monospace,monospace;font-size:clamp(9px,1.2vw,12px);color:#6d717a}
                 .cb-end{align-items:center;justify-content:center;text-align:center;color:#16181c;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
                 .cb-end-mark{font-size:26px;color:#b6b0a0}
