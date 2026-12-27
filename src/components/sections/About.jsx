@@ -44,7 +44,7 @@ const About = () => {
                         <p className="lead text-2xl font-bold text-[var(--clr-text)] border-s-4 border-[var(--clr-accent)] ps-6 py-2 bg-[var(--clr-accent-soft)]">{t.about.lead}</p>
                         <p className="text-[var(--clr-text-dim)] leading-relaxed text-lg">
                             {t.about.paragraph1Prefix}
-                            <strong className="text-white">{t.about.paragraph1Strong}</strong>
+                            <strong className="text-[#5a3421]">{t.about.paragraph1Strong}</strong>
                             {t.about.paragraph1Suffix}
                         </p>
                         <p className="text-[var(--clr-text-dim)] leading-relaxed text-lg">

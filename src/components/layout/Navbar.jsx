@@ -127,7 +127,7 @@ const Navbar = () => {
             </header>
 
             {/* Mobile Menu Overlay */}
-            <div className={`fixed inset-0 z-[999] bg-[#211d19]/98 backdrop-blur-xl transition-all duration-700 lg:hidden ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
+            <div className={`fixed inset-0 z-[999] bg-[#f4efe6] transition-all duration-700 lg:hidden ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
                 <div className="mobile-menu-content h-full flex flex-col justify-between p-12 py-32 relative z-10">
                     <ul className="flex flex-col gap-6">
                         {[...navLinks, { name: t.nav.contact, href: '#contact', id: 'contact', icon: 'fas fa-paper-plane' }].map((link, idx) => (
@@ -135,7 +135,7 @@ const Navbar = () => {
                                 <a 
                                     href={link.href}
                                     onClick={() => handleNavClick(link.id)}
-                                    className={`flex items-center gap-5 text-3xl font-black transition-all duration-500 ${isRTL ? '' : 'uppercase tracking-tighter'} ${activeSection === link.id ? 'text-[#c97852]' : 'text-[#f4efe6]'}`}
+                                    className={`flex items-center gap-5 text-3xl font-black transition-all duration-500 ${isRTL ? '' : 'uppercase tracking-tighter'} ${activeSection === link.id ? 'text-[#a95132]' : 'text-[#5a3421]'}`}
                                 >
                                     <i className={`${link.icon} text-2xl opacity-70`}></i>
                                     {link.name}
@@ -144,16 +144,16 @@ const Navbar = () => {
                         ))}
                     </ul>
                     
-                    <a href="https://drive.google.com/file/d/1ggVtPGgkRmijiQto141_aOWbL9u7JgX7/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-2xl font-black text-[#f4efe6] hover:text-[#c97852] transition-all">
+                    <a href="https://drive.google.com/file/d/1ggVtPGgkRmijiQto141_aOWbL9u7JgX7/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-2xl font-black text-[#5a3421] hover:text-[#a95132] transition-all">
                         <i className="fas fa-file-download text-xl opacity-70"></i>
                         {t.hero.downloadCv}
                     </a>
-                    <div className="mobile-menu-footer border-t border-[rgba(244,239,230,0.16)] pt-12">
-                        <p className={`text-[#c9beb0] font-black mb-6 ${isRTL ? 'text-xs' : 'uppercase text-[10px] tracking-[0.2em]'}`}>{t.nav.letsConnect}</p>
+                    <div className="mobile-menu-footer border-t border-[rgba(90,52,33,0.25)] pt-12">
+                        <p className={`text-[#5a3421] font-black mb-6 ${isRTL ? 'text-xs' : 'uppercase text-[10px] tracking-[0.2em]'}`}>{t.nav.letsConnect}</p>
                         <div className="flex gap-8">
-                            <a href="https://github.com/ahmed1707hamed-tech" target="_blank" rel="noreferrer" className="text-3xl text-[#f4efe6] hover:text-[#c97852] transition-all"><i className="fab fa-github"></i></a>
-                            <a href="https://www.linkedin.com/in/ahmed-hamed-340570364" target="_blank" rel="noreferrer" className="text-3xl text-[#f4efe6] hover:text-[#c97852] transition-all"><i className="fab fa-linkedin"></i></a>
-                            <a href="https://t.me/Eng_Ahmed_7amed" target="_blank" rel="noreferrer" className="text-3xl text-[#f4efe6] hover:text-[#c97852] transition-all"><i className="fab fa-telegram"></i></a>
+                            <a href="https://github.com/ahmed1707hamed-tech" target="_blank" rel="noreferrer" className="text-3xl text-[#5a3421] hover:text-[#a95132] transition-all"><i className="fab fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/ahmed-hamed-340570364" target="_blank" rel="noreferrer" className="text-3xl text-[#5a3421] hover:text-[#a95132] transition-all"><i className="fab fa-linkedin"></i></a>
+                            <a href="https://t.me/Eng_Ahmed_7amed" target="_blank" rel="noreferrer" className="text-3xl text-[#5a3421] hover:text-[#a95132] transition-all"><i className="fab fa-telegram"></i></a>
                         </div>
                     </div>
                 </div>
