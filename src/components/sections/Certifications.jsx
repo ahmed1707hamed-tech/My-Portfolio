@@ -90,7 +90,7 @@ const Certifications = () => {
     const certFront = (cert, i) => (
         <div className="cb-face cb-page">
             <div className="cb-page-head">
-                <span className="cb-verified">✓ {c.verifiedWord}</span>
+                <span className="cb-verified">{c.verifyBadge}</span>
                 <span>{pad(i + 1)} / {pad(certs.length)}</span>
             </div>
             <div className="cb-imgcard">

@@ -28,7 +28,7 @@ const normalizeProject = (project, index) => ({
   id: getProjectKey(project, index),
   title: project.title || 'Untitled Project',
   description: project.description || project.desc || 'No description available.',
-  image: typeof project.image === 'string' ? project.image.trim() : '',
+  image: (() => { const raw = typeof project.image === 'string' ? project.image.trim() : ''; const map = {'telemedicine': 'https://drive.google.com/thumbnail?id=1fxiYpNCtv_DUPd5BXkBkGW62mEqCXuu5&sz=w1000', 'smart_inventory_devops': 'https://drive.google.com/thumbnail?id=1U0rh2lDPonW0dkxwnob3GNnMHt6AGR5-&sz=w1000', 'intelligent-traffic-dashboard': 'https://drive.google.com/thumbnail?id=11FywlcQoNFjjyZIA1NQg8xWKWisqXvkT&sz=w1000', 'cicd_pipeline': 'https://drive.google.com/thumbnail?id=10rvsZQKo6_ApNrpHIHzL4xrgQHvqxDwC&sz=w1000', 'serverless_api': 'https://drive.google.com/thumbnail?id=1YIWC1HOIR9zfJ4TTG6Hm-5RyDTKOwP-d&sz=w1000', 'neon-devsecops-kubernetes-pipeline': 'https://drive.google.com/thumbnail?id=1uEkk3uSMWEfMmN4Zn0eqMoxyV55EHIHj&sz=w1000'}; const key = raw.split('/').pop()?.replace(/\.(png|webp)$/,'').replace(/%20/g,'-').toLowerCase(); return map[key] || raw; })(),
   repo: getProjectRepo(project),
   technologies: normalizeProjectTechnologies(project),
 });
@@ -39,7 +39,7 @@ const devSecOpsProject = normalizeProject({
   title: 'End-to-End DevSecOps Pipeline',
   description:
     'Implemented an end-to-end DevSecOps pipeline integrating CI/CD automation, security scanning, Docker containerization, Kubernetes deployment, GitOps with Argo CD, and monitoring using Prometheus and Grafana.',
-  image: '/assets/projects/Neon%20DevSecOps%20Kubernetes%20Pipeline.png',
+  image: 'https://drive.google.com/thumbnail?id=1uEkk3uSMWEfMmN4Zn0eqMoxyV55EHIHj&sz=w1000',
   repo: 'https://github.com/ahmed1707hamed-tech/devsecOps_project',
   technologies: [
     'Python',
@@ -237,6 +237,7 @@ const Projects = () => {
           )}
         </div>
 
+        <p className="swipe-hint">{t.common.swipeHint}</p>
         <div className="projects-arrows">
           <button type="button" className="projects-arrow" onClick={() => scrollProjects(-1)} disabled={!canPrev} aria-label={isRTL ? 'المشاريع السابقة' : 'Previous projects'}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isRTL ? 'scaleX(-1)' : undefined }}><path d="m15 18-6-6 6-6" /></svg>

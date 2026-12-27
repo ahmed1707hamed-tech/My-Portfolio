@@ -317,3 +317,10 @@ main section > .container {
 .project-modal-image {
   filter: grayscale(0.22) sepia(0.24) saturate(0.98) hue-rotate(-8deg) contrast(0.99) brightness(1.12);
 }
+
+/* Yellow-items polish: swipe hints + harmonized surfaces */
+.swipe-hint{display:none}
+@media(max-width:767px){.swipe-hint{display:block;text-align:center;font-size:.82rem;font-weight:600;color:var(--clr-accent);margin:.25rem 0 .5rem;letter-spacing:.02em}}
+#certifications .cb-cover{background:#211d19!important}
+#certifications .cb-page,#certifications .cb-sheet-front,#certifications .cb-sheet-back{background:#fbf8f1!important}
+.hero-portrait .portrait-frame{border-color:rgba(169,81,50,.35)!important;background:#211d19}

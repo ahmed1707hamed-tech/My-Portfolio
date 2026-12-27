@@ -85,7 +85,8 @@ const Skills = () => {
                         ))}
                     </div>
 
-                    <div className="skills-arrows">
+                    <p className="swipe-hint">{t.common.swipeHint}</p>
+        <div className="skills-arrows">
                         <button
                             type="button"
                             className="skills-arrow"

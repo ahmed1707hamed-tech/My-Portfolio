@@ -81,7 +81,7 @@ export const skillCategories = [
     skills: [
       { name: 'Prometheus' },
       { name: 'Grafana' },
-      { name: 'Logging (ELK / Loki)' },
+      { name: 'Logging & Alerting' },
       { name: 'Metrics & Alerting' },
     ],
   },

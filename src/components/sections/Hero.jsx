@@ -1,7 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, FreeMode } from 'swiper/modules';
-import 'swiper/css';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const Hero = () => {
@@ -72,30 +69,15 @@ const Hero = () => {
                         </p>
 
                         {/* Tech Slider */}
-                        <div className="mb-8 overflow-hidden tech-slider-container">
-                            <Swiper
-                                dir="ltr"
-                                modules={[Autoplay, FreeMode]}
-                                slidesPerView="auto"
-                                spaceBetween={20}
-                                loop={true}
-                                speed={5000}
-                                autoplay={{
-                                    delay: 0,
-                                    disableOnInteraction: false,
-                                }}
-                                freeMode={true}
-                                className="tech-slider"
-                            >
-                                {techItems.map((item, idx) => (
-                                    <SwiperSlide key={idx} style={{ width: 'auto' }}>
-                                        <span className="tech-badge flex items-center gap-2 px-5 py-2 rounded-full border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-text-dim)] hover:text-[var(--clr-accent)] transition-all duration-300">
-                                            <i className={item.icon}></i>
-                                            {item.label}
-                                        </span>
-                                    </SwiperSlide>
+                        <div className="mb-8 overflow-hidden tech-slider-container" dir="ltr">
+                            <div className="tech-marquee">
+                                {[...techItems, ...techItems].map((item, idx) => (
+                                    <span key={idx} className="tech-badge flex items-center gap-2 px-5 py-2 rounded-full border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-text-dim)] hover:text-[var(--clr-accent)] transition-all duration-300">
+                                        <i className={item.icon}></i>
+                                        {item.label}
+                                    </span>
                                 ))}
-                            </Swiper>
+                            </div>
                         </div>
 
                         <div className="flex gap-6 hero-cta-group">
@@ -133,6 +115,10 @@ const Hero = () => {
 
             <style dangerouslySetInnerHTML={{ __html: `
                 .hero-portrait { max-width: 520px; margin-inline: auto; }
+                .tech-marquee { display:flex; gap:20px; width:max-content; animation: tech-scroll 22s linear infinite; }
+                .tech-marquee:hover { animation-play-state: paused; }
+                @keyframes tech-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+                @media (prefers-reduced-motion: reduce) { .tech-marquee { animation: none; flex-wrap: wrap; } }
                 .portrait-frame {
                     border: 1px solid rgba(33, 29, 25, 0.18);
                     border-radius: 24px;

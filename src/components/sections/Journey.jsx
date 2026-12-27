@@ -249,7 +249,8 @@ const Journey = () => {
                                 </li>
                             ))}
                         </ol>
-                        <div className="journey-arrows">
+                        <p className="swipe-hint">{t.common.swipeHint}</p>
+        <div className="journey-arrows">
                             <button
                                 type="button"
                                 className="journey-arrow"
