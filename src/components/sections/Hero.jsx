@@ -109,9 +109,10 @@ const Hero = () => {
                     {/* Right Side: Portrait */}
                     <div className="hero-right animate-up delay-1">
                         <div className="relative w-full hero-portrait group">
-                            <div className="portrait-frame relative aspect-[4/5] rounded-[30px] overflow-hidden">
+                            <div className="portrait-backdrop" aria-hidden="true"></div>
+                            <div className="portrait-frame relative aspect-[4/5] overflow-hidden">
                                 <img
-                                    src="/assets/ahmed.jpeg"
+                                    src="https://drive.google.com/thumbnail?id=1-BNyBcycHFEvOiSuHCzl2fbCPt6MlPqx&sz=w1200"
                                     alt={t.hero.portraitAlt}
                                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                                     loading="eager"
@@ -132,11 +133,20 @@ const Hero = () => {
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
-                .portrait-frame {
-                    border: 1px solid var(--clr-card-border);
-                    box-shadow: 0 24px 48px rgba(33, 29, 25, 0.14);
-                    background: var(--clr-off-white);
+                .hero-portrait { max-width: 520px; margin-inline: auto; }
+                .portrait-backdrop {
+                    position: absolute; inset: 18px -14px -14px 18px;
+                    border-radius: 999px 999px 24px 24px;
+                    background: rgba(169, 81, 50, 0.16);
+                    border: 1px solid rgba(169, 81, 50, 0.35);
                 }
+                .portrait-frame {
+                    border: 1px solid rgba(33, 29, 25, 0.18);
+                    border-radius: 999px 999px 24px 24px;
+                    box-shadow: 0 24px 48px rgba(33, 29, 25, 0.14);
+                    background: #f4efe6;
+                }
+                .portrait-frame img { filter: sepia(0.08) saturate(0.96); }
 
                 @keyframes scroll-wheel {
                     0% { transform: translate(-50%, 0); opacity: 1; }
