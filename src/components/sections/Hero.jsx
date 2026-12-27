@@ -111,7 +111,7 @@ const Hero = () => {
                         <div className="relative w-full hero-portrait group">
                             <div className="portrait-frame relative aspect-[4/5] overflow-hidden">
                                 <img
-                                    src="/assets/ahmed.jpeg"
+                                    src="https://drive.google.com/thumbnail?id=157Sn1V-fj42X5jyhQqPjR-DdnP0ZsrcO&sz=w1200"
                                     alt={t.hero.portraitAlt}
                                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                                     loading="eager"
