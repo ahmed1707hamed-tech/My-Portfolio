@@ -1,6 +1,6 @@
 const en = {
   meta: {
-    title: 'Ahmed Hamed | Cloud & DevOps Engineer Portfolio',
+    title: 'Ahmed Hamed | Junior DevOps Engineer & IT Engineer',
   },
   common: {
     switchLanguageLabel: 'العربية',
@@ -18,17 +18,17 @@ const en = {
     letsConnect: "Let's Connect",
   },
   hero: {
-    badge: 'Cloud & DevOps Engineer',
+    badge: 'Junior DevOps Engineer | IT Engineer',
     firstName: 'Ahmed',
     lastName: 'Hamed',
     roles: [
-      'Cloud Engineer',
-      'DevOps Engineer',
+      'Junior DevOps Engineer',
+      'IT Engineer',
       'AWS & Kubernetes',
       'CI/CD Automation',
     ],
     description:
-      'Specialist in designing, automating, and scaling high-availability cloud infrastructure. Focused on bridging the gap between legacy networking and modern DevOps practices using AWS, Kubernetes, and Infrastructure as Code. Passionate about building resilient systems that empower businesses through seamless automation and continuous innovation.',
+      'IT Engineer at Chemical Seed and a 2026 IT graduate building hands-on DevOps experience with Docker, Kubernetes, AWS, Terraform, and CI/CD through projects and internships. I enjoy automating deployments and solving infrastructure and support problems.',
     downloadCv: 'Download CV',
     portraitAlt: 'Ahmed Hamed',
     techItems: [
@@ -45,7 +45,7 @@ const en = {
     title: 'Beyond the Console',
     terminalTitle: '~/ahmed-hamed — devops-bash',
     terminalItems: [
-      { key: 'role', value: 'DevOps & Cloud Engineer' },
+      { key: 'role', value: 'Junior DevOps & IT Engineer' },
       { key: 'cloud', value: 'AWS (EC2, VPC, IAM, S3)' },
       { key: 'containers', value: 'Docker, Kubernetes (EKS/AKS)' },
       { key: 'iac', value: 'Terraform, Ansible, CloudFormation' },
@@ -55,14 +55,14 @@ const en = {
       { key: 'networking', value: 'CCNA (Routing & Switching)' },
       { key: 'status', value: 'Available for New Challenges' },
     ],
-    lead: 'From Enterprise Networking to Cloud Orchestration.',
+    lead: 'From IT Support and Networking to DevOps.',
     paragraph1Prefix:
-      'Ahmed Hamed is a Cloud & DevOps Engineer with a robust technical foundation rooted in ',
-    paragraph1Strong: 'Enterprise Networking and System Administration',
+      'Ahmed Hamed is a Junior DevOps Engineer and IT Engineer with a technical foundation in ',
+    paragraph1Strong: 'IT support, networking, and system administration',
     paragraph1Suffix:
-      '. My journey began with deep-dives into CCNA and MCSA, which instilled in me a fundamental understanding of networking architecture and server infrastructure before transitioning into the modern world of Cloud Computing and DevOps.',
+      '. My journey began with CCNA studies and hands-on IT support, which gave me a practical understanding of networking and server infrastructure before moving into cloud and DevOps.',
     paragraph2Prefix:
-      'I specialize in bridging the gap between hardware-level precision and cloud-scale automation. My focus is on creating high-performance, secure, and reliable environments through ',
+      'I focus on practical automation and reliable day-to-day operations through ',
     paragraph2Accent: 'Infrastructure as Code (IaC)',
     paragraph2Suffix: ', containerization, and automated CI/CD pipelines.',
     badges: [
@@ -227,7 +227,7 @@ const en = {
         id: '01',
         company: 'Chemical Seed',
         role: 'IT Engineer',
-        period: '2026 – Present',
+        period: 'July 2026 – Present',
         status: 'Currently Working',
         description:
           'Providing IT support and maintaining the company’s IT infrastructure.',
@@ -263,7 +263,6 @@ const en = {
           'Developed cloud and DevOps solutions with an emphasis on automation, security, and reliability.',
         responsibilities: [
           'Designed and implemented cloud-based systems focusing on scalability, security, and performance.',
-          'Developed secure systems against SQL Injection using AES-256 encryption.',
           'Built CI/CD pipelines using Jenkins and GitHub Actions.',
           'Deployed containerized applications using Docker on Linux environments.',
           'Improved system reliability and reduced manual deployment through automation.',
@@ -425,8 +424,8 @@ const en = {
       },
       {
         icon: 'fab fa-aws',
-        title: 'Cloud Engineering',
-        desc: 'AWS infrastructure roles',
+        title: 'IT Support Roles',
+        desc: 'Help desk and service desk roles',
       },
     ],
   },

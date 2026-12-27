@@ -1,6 +1,6 @@
 const ar = {
   meta: {
-    title: 'أحمد حامد | معرض أعمال مهندس Cloud & DevOps',
+    title: 'أحمد حامد | Junior DevOps Engineer ومهندس IT',
   },
   common: {
     switchLanguageLabel: 'English',
@@ -18,17 +18,17 @@ const ar = {
     letsConnect: 'تواصل معي',
   },
   hero: {
-    badge: 'مهندس Cloud & DevOps',
+    badge: 'Junior DevOps Engineer | مهندس IT',
     firstName: 'أحمد',
     lastName: 'حامد',
     roles: [
-      'مهندس سحابة (Cloud Engineer)',
-      'مهندس DevOps',
+      'Junior DevOps Engineer',
+      'مهندس IT',
       'AWS & Kubernetes',
       'أتمتة CI/CD',
     ],
     description:
-      'متخصص في تصميم وأتمتة وتوسيع البنية التحتية السحابية عالية التوافر. أركز على الربط بين الشبكات التقليدية وممارسات DevOps الحديثة باستخدام AWS و Kubernetes و Infrastructure as Code. شغوف ببناء أنظمة مرنة وموثوقة تمكّن الأعمال عبر الأتمتة السلسة والابتكار المستمر.',
+      'مهندس IT في Chemical Seed وخريج IT دفعة 2026، وببني خبرة عملية في DevOps باستخدام Docker وKubernetes وAWS وTerraform وCI/CD من خلال المشاريع والتدريب. بحب أتمتة النشر وحل مشكلات البنية التحتية والدعم الفني.',
     downloadCv: 'تحميل السيرة الذاتية',
     portraitAlt: 'أحمد حامد',
     techItems: [
@@ -45,7 +45,7 @@ const ar = {
     title: 'ما وراء سطر الأوامر',
     terminalTitle: '~/ahmed-hamed — devops-bash',
     terminalItems: [
-      { key: 'role', value: 'DevOps & Cloud Engineer' },
+      { key: 'role', value: 'Junior DevOps & IT Engineer' },
       { key: 'cloud', value: 'AWS (EC2, VPC, IAM, S3)' },
       { key: 'containers', value: 'Docker, Kubernetes (EKS/AKS)' },
       { key: 'iac', value: 'Terraform, Ansible, CloudFormation' },
@@ -55,14 +55,14 @@ const ar = {
       { key: 'networking', value: 'CCNA (Routing & Switching)' },
       { key: 'status', value: 'Available for New Challenges' },
     ],
-    lead: 'من شبكات المؤسسات إلى تنسيق الأنظمة السحابية.',
+    lead: 'من الدعم الفني والشبكات إلى DevOps.',
     paragraph1Prefix:
-      'أحمد حامد مهندس Cloud & DevOps يمتلك أساساً تقنياً قوياً يرتكز على ',
-    paragraph1Strong: 'شبكات المؤسسات وإدارة الأنظمة (System Administration)',
+      'أحمد حامد Junior DevOps Engineer ومهندس IT، وعنده أساس تقني في ',
+    paragraph1Strong: 'الدعم الفني والشبكات وإدارة الأنظمة',
     paragraph1Suffix:
-      '. بدأت رحلتي بالتعمق في CCNA و MCSA، مما منحني فهماً جوهرياً لهندسة الشبكات والبنية التحتية للخوادم قبل الانتقال إلى عالم الحوسبة السحابية و DevOps الحديث.',
+      '. بدأت رحلتي بدراسة CCNA والدعم الفني العملي، وده اداني فهم عملي للشبكات والخوادم قبل الانتقال إلى السحابة وDevOps.',
     paragraph2Prefix:
-      'أتخصص في سد الفجوة بين الدقة على مستوى العتاد والأتمتة على نطاق السحابة. ينصب تركيزي على بناء بيئات عالية الأداء وآمنة وموثوقة من خلال ',
+      'تركيزي على الأتمتة العملية وتشغيل الأنظمة بشكل موثوق من خلال ',
     paragraph2Accent: 'Infrastructure as Code (IaC)',
     paragraph2Suffix: ' والحاويات وخطوط CI/CD المؤتمتة.',
     badges: [
@@ -253,7 +253,7 @@ const ar = {
         id: '01',
         company: 'Chemical Seed',
         role: 'مهندس تكنولوجيا معلومات (IT Engineer)',
-        period: '2026 – الحاضر',
+        period: 'يوليو 2026 – الحاضر',
         status: 'يعمل حالياً',
         description:
           'تقديم الدعم التقني وصيانة البنية التحتية لتكنولوجيا المعلومات في الشركة.',
@@ -289,7 +289,6 @@ const ar = {
           'تطوير حلول سحابية وحلول DevOps مع التركيز على الأتمتة والأمان والموثوقية.',
         responsibilities: [
           'تصميم وتنفيذ أنظمة سحابية تركز على قابلية التوسع والأمان والأداء.',
-          'تطوير أنظمة محمية ضد هجمات SQL Injection باستخدام تشفير AES-256.',
           'بناء خطوط CI/CD باستخدام Jenkins و GitHub Actions.',
           'نشر التطبيقات المعتمدة على الحاويات باستخدام Docker في بيئات Linux.',
           'رفع موثوقية النظام وتقليل النشر اليدوي عبر الأتمتة.',
@@ -451,8 +450,8 @@ const ar = {
       },
       {
         icon: 'fab fa-aws',
-        title: 'هندسة السحابة',
-        desc: 'أدوار البنية التحتية على AWS',
+        title: 'وظائف IT Support',
+        desc: 'أدوار Help Desk وService Desk',
       },
     ],
   },
