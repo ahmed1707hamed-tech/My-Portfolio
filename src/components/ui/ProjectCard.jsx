@@ -37,7 +37,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] shadow-[0_16px_36px_rgba(0,0,0,0.20)] transition duration-300 hover:-translate-y-1 hover:border-[var(--clr-accent)] hover:shadow-[0_20px_42px_rgba(0,0,0,0.26)]">
-      <div className="relative h-56 overflow-hidden bg-[var(--clr-charcoal)]">
+      <div className="project-image-wrap relative h-56 overflow-hidden">
         <img
           src={imageSrc}
           alt={project?.title || t.projects.untitled}
@@ -45,7 +45,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
           decoding="async"
           referrerPolicy="no-referrer"
           onError={handleImageError}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          className="project-image h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
       </div>
 

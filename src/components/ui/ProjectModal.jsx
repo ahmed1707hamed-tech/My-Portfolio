@@ -97,7 +97,7 @@ const ProjectModal = ({ project, onClose }) => {
         style={{ '--clr-accent': '#a95132', '--clr-accent-2': '#8f4429', '--clr-accent-soft': 'rgba(169,81,50,0.10)' }}
         className={`relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-ink)] shadow-[0_28px_70px_rgba(33,29,25,0.28)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
-        <div className="relative h-64 overflow-hidden bg-[var(--clr-charcoal)] sm:h-[250px]">
+        <div className="project-image-wrap relative h-64 overflow-hidden sm:h-[250px]">
           <img
             src={imageSrc}
             alt={project.title}
@@ -105,7 +105,7 @@ const ProjectModal = ({ project, onClose }) => {
             decoding="async"
             referrerPolicy="no-referrer"
             onError={handleImageError}
-            className="h-full w-full object-cover"
+            className="project-modal-image h-full w-full object-cover"
           />
           <div dir="ltr" className="absolute left-4 top-4 z-10 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-[#a33b2e]" />
