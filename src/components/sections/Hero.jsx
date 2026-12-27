@@ -64,8 +64,12 @@ const Hero = () => {
                         <h2 className="hero-subtitle font-semibold mb-6 min-h-10 text-[var(--clr-accent-3)]">
                             <span>{typedText}</span><span className="typing-cursor ms-1 animate-[blink-cursor_0.8s_infinite]">|</span>
                         </h2>
-                        <p className="hero-description text-[var(--clr-text-dim)] text-base sm:text-lg leading-relaxed max-w-[600px] mb-10">
+                        <p className="hero-description text-[var(--clr-text-dim)] text-base sm:text-lg leading-relaxed max-w-[600px] mb-4">
                             {t.hero.description}
+                        </p>
+                        <p className="flex items-center gap-2 font-bold text-[var(--clr-accent)] mb-10">
+                            <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>{t.hero.location}</span>
                         </p>
 
                         {/* Tech Slider */}

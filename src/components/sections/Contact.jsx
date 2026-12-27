@@ -142,6 +142,7 @@ const Contact = () => {
                                                 {channel.link ? (
                                                     <a
                                                         href={channel.link}
+                                                        {...(channel.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                                         dir={channel.ltr ? 'ltr' : undefined}
                                                         className={`channel-link font-bold text-[var(--clr-text)] hover:text-[var(--clr-accent)] transition-colors break-all text-sm sm:text-base leading-tight block ${channel.ltr && isRTL ? 'text-right' : ''}`}
                                                     >

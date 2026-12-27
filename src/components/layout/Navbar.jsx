@@ -97,6 +97,10 @@ const Navbar = () => {
 
                         {/* Action Buttons */}
                         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                            <a href="https://drive.google.com/file/d/1ggVtPGgkRmijiQto141_aOWbL9u7JgX7/view?usp=sharing" target="_blank" rel="noopener noreferrer" className={`hidden xl:flex items-center gap-2 px-4 py-2.5 font-black rounded-full border border-[var(--clr-accent)] text-[var(--clr-accent)] hover:bg-[var(--clr-accent)] hover:text-white transition-all ${isRTL ? 'text-xs' : 'text-[11px] uppercase tracking-widest'}`}>
+                                <i className="fas fa-file-download text-xs"></i>
+                                <span>{t.hero.downloadCv}</span>
+                            </a>
                             <LanguageSwitcher />
 
                             <button 
@@ -140,6 +144,10 @@ const Navbar = () => {
                         ))}
                     </ul>
                     
+                    <a href="https://drive.google.com/file/d/1ggVtPGgkRmijiQto141_aOWbL9u7JgX7/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-2xl font-black text-[#f4efe6] hover:text-[#c97852] transition-all">
+                        <i className="fas fa-file-download text-xl opacity-70"></i>
+                        {t.hero.downloadCv}
+                    </a>
                     <div className="mobile-menu-footer border-t border-[rgba(244,239,230,0.16)] pt-12">
                         <p className={`text-[#c9beb0] font-black mb-6 ${isRTL ? 'text-xs' : 'uppercase text-[10px] tracking-[0.2em]'}`}>{t.nav.letsConnect}</p>
                         <div className="flex gap-8">

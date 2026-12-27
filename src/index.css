@@ -24,10 +24,10 @@ body {
     --clr-card-bg: var(--clr-off-white);
     --clr-card-border: rgba(33, 29, 25, 0.14);
     --clr-text: var(--clr-ink);
-    --clr-text-dim: #6f655b;
-    --clr-accent: #a95132;
+    --clr-text-dim: #5d534a;
+    --clr-accent: #96482c;
     --clr-accent-2: #8f4429;
-    --clr-accent-3: #a95132;
+    --clr-accent-3: #96482c;
     --clr-accent-soft: rgba(169, 81, 50, 0.10);
     --clr-nav-bg: rgba(244, 239, 230, 0.94);
     --clr-terminal-bg: #fffdf8;
@@ -71,10 +71,10 @@ body {
     --clr-card-bg: var(--clr-off-white);
     --clr-card-border: rgba(33, 29, 25, 0.14);
     --clr-text: var(--clr-ink);
-    --clr-text-dim: #6f655b;
-    --clr-accent: #a95132;
+    --clr-text-dim: #5d534a;
+    --clr-accent: #96482c;
     --clr-accent-2: #8f4429;
-    --clr-accent-3: #a95132;
+    --clr-accent-3: #96482c;
     --clr-nav-bg: rgba(244, 239, 230, 0.94);
     --clr-terminal-bg: #fffdf8;
     --clr-terminal-header: #ece3d5;
@@ -324,3 +324,11 @@ main section > .container {
 #certifications .cb-cover{background:#211d19!important}
 #certifications .cb-page,#certifications .cb-sheet-front,#certifications .cb-sheet-back{background:#fbf8f1!important}
 .hero-portrait .portrait-frame{border-color:rgba(169,81,50,.35)!important;background:#211d19}
+
+/* Accessibility: visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}

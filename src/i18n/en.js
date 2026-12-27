@@ -31,6 +31,7 @@ const en = {
     description:
       'IT Engineer at Chemical Seed and a 2026 IT graduate building hands-on DevOps experience with Docker, Kubernetes, AWS, Terraform, and CI/CD through projects and internships. I enjoy automating deployments and solving infrastructure and support problems.',
     downloadCv: 'Download CV',
+    location: 'Based in Mansoura, open to relocating to Cairo',
     portraitAlt: 'Ahmed Hamed',
     techItems: [
       { icon: 'fab fa-aws', label: 'AWS (Cloud)' },
@@ -355,6 +356,13 @@ const en = {
         label: 'Phone',
         value: '+20 106 242 5594',
         link: 'tel:+201062425594',
+        ltr: true,
+      },
+      {
+        icon: 'fab fa-whatsapp',
+        label: 'WhatsApp',
+        value: '+20 106 242 5594',
+        link: 'https://wa.me/201062425594',
         ltr: true,
       },
       {

@@ -31,6 +31,7 @@ const ar = {
     description:
       'مهندس IT في Chemical Seed وخريج IT دفعة 2026، وببني خبرة عملية في DevOps باستخدام Docker وKubernetes وAWS وTerraform وCI/CD من خلال المشاريع والتدريب. بحب أتمتة النشر وحل مشكلات البنية التحتية والدعم الفني.',
     downloadCv: 'تحميل السيرة الذاتية',
+    location: 'مقيم في المنصورة، ومستعد للانتقال إلى القاهرة',
     portraitAlt: 'أحمد حامد',
     techItems: [
       { icon: 'fab fa-aws', label: 'AWS (Cloud)' },
@@ -374,6 +375,13 @@ const ar = {
         label: 'الهاتف',
         value: '+20 106 242 5594',
         link: 'tel:+201062425594',
+        ltr: true,
+      },
+      {
+        icon: 'fab fa-whatsapp',
+        label: 'واتساب',
+        value: '+20 106 242 5594',
+        link: 'https://wa.me/201062425594',
         ltr: true,
       },
       {
