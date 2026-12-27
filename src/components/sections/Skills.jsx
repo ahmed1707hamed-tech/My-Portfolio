@@ -58,10 +58,10 @@ const Skills = () => {
                         {skillCards.map((card, idx) => (
                             <div
                                 key={idx}
-                                className="skill-card card border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] backdrop-blur-md p-6 rounded-xl hover:border-[var(--clr-accent)] transition-all duration-300"
+                                className="skill-card card border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] p-6 rounded-xl hover:border-[var(--clr-accent)] transition-all duration-300"
                             >
                                 <div className="skill-card-header flex items-center gap-4 mb-5">
-                                    <div className="skill-card-icon w-12 h-12 flex items-center justify-center bg-[rgba(0,210,255,0.1)] rounded-lg text-2xl text-[var(--clr-accent)]">
+                                    <div className="skill-card-icon w-12 h-12 flex items-center justify-center bg-[var(--clr-accent-soft)] rounded-lg text-2xl text-[var(--clr-accent)]">
                                         <i className={card.icon}></i>
                                     </div>
                                     <div>
@@ -148,13 +148,13 @@ const Skills = () => {
                             color: var(--clr-accent);
                             background: var(--clr-card-bg);
                             border: 1px solid var(--clr-card-border);
-                            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+                            box-shadow: 0 8px 20px rgba(33, 29, 25, 0.12);
                             cursor: pointer;
                             transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
                             -webkit-tap-highlight-color: transparent;
                         }
                         .skills-arrow:active:not(:disabled) { transform: scale(0.92); }
-                        .skills-arrow:not(:disabled) { border-color: rgba(0, 210, 255, 0.45); }
+                        .skills-arrow:not(:disabled) { border-color: rgba(169, 81, 50, 0.45); }
                         .skills-arrow:disabled {
                             opacity: 0.3;
                             cursor: default;

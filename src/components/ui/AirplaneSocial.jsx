@@ -27,11 +27,11 @@ const AirplaneSocial = () => {
     }, []);
 
     const socialLinks = [
-        { href: 'https://www.linkedin.com/in/ahmed-hamed-340570364', icon: 'fab fa-linkedin-in', label: t.social.labels.linkedin, color: '#0077b5' },
-        { href: 'https://github.com/ahmed1707hamed-tech', icon: 'fab fa-github', label: t.social.labels.github, color: '#171515' },
-        { href: 'https://wa.me/201062425594', icon: 'fab fa-whatsapp', label: t.social.labels.whatsapp, color: '#25D366' },
-        { href: 'https://x.com/AhmedHa23091122', icon: 'fab fa-x-twitter', label: t.social.labels.twitter, color: '#000000' },
-        { href: 'mailto:ahmed.1707.hamed@gmail.com', icon: 'fas fa-envelope', label: t.social.labels.email, color: '#EA4335' },
+        { href: 'https://www.linkedin.com/in/ahmed-hamed-340570364', icon: 'fab fa-linkedin-in', label: t.social.labels.linkedin, color: '#211d19' },
+        { href: 'https://github.com/ahmed1707hamed-tech', icon: 'fab fa-github', label: t.social.labels.github, color: '#211d19' },
+        { href: 'https://wa.me/201062425594', icon: 'fab fa-whatsapp', label: t.social.labels.whatsapp, color: '#a95132' },
+        { href: 'https://x.com/AhmedHa23091122', icon: 'fab fa-x-twitter', label: t.social.labels.twitter, color: '#211d19' },
+        { href: 'mailto:ahmed.1707.hamed@gmail.com', icon: 'fas fa-envelope', label: t.social.labels.email, color: '#a95132' },
     ];
 
     return (
@@ -53,7 +53,7 @@ const AirplaneSocial = () => {
                     >
                         {/* Tooltip Label */}
                         <div className={`absolute opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none ${isRTL ? 'right-16 group-hover:right-14' : 'left-16 group-hover:left-14'}`}>
-                            <span className="px-3 py-1.5 rounded-lg bg-[rgba(10,10,10,0.9)] border border-white/10 text-white text-[10px] font-bold tracking-widest uppercase whitespace-nowrap shadow-2xl backdrop-blur-md">
+                            <span className="px-3 py-1.5 rounded-lg bg-[#211d19] border border-[rgba(244,239,230,0.16)] text-[#f4efe6] text-[10px] font-bold tracking-widest uppercase whitespace-nowrap shadow-2xl backdrop-blur-md">
                                 {social.label}
                             </span>
                         </div>
@@ -63,7 +63,7 @@ const AirplaneSocial = () => {
                             className="w-12 h-12 rounded-full flex items-center justify-center text-white text-lg transition-all duration-300 group-hover:scale-110 shadow-lg"
                             style={{ 
                                 backgroundColor: social.color,
-                                border: '2px solid rgba(255, 255, 255, 0.15)'
+                                border: '2px solid rgba(244, 239, 230, 0.22)'
                             }}
                         >
                             <i className={`${social.icon} transition-transform duration-300 group-hover:rotate-[15deg]`}></i>
@@ -77,17 +77,12 @@ const AirplaneSocial = () => {
                 ref={triggerRef}
                 onClick={toggleMenu}
                 className={`group relative w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 overflow-hidden shadow-2xl ${
-                    isActive ? 'bg-[var(--clr-accent)] rotate-45 shadow-[0_0_30px_rgba(0,210,255,0.4)]' : 'bg-[var(--clr-accent)] hover:bg-[var(--clr-accent-2)]'
+                    isActive ? 'bg-[var(--clr-accent)] rotate-45 shadow-[0_12px_28px_rgba(33,29,25,0.20)]' : 'bg-[var(--clr-accent)] hover:bg-[var(--clr-accent-2)] shadow-[0_12px_28px_rgba(33,29,25,0.20)]'
                 }`}
                 aria-label={isActive ? t.social.closeMenuAria : t.social.openMenuAria}
             >
-                <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <i className={`fas ${isActive ? 'fa-times' : 'fa-paper-plane'} text-white text-xl transition-all duration-500 ${!isActive && 'group-hover:-translate-y-1 group-hover:translate-x-1'}`}></i>
                 
-                {/* Glow Effect */}
-                {!isActive && (
-                    <div className="absolute -inset-1 bg-[var(--clr-accent)] rounded-full opacity-20 group-hover:opacity-40 animate-pulse blur-md"></div>
-                )}
             </button>
 
             <style dangerouslySetInnerHTML={{ __html: `

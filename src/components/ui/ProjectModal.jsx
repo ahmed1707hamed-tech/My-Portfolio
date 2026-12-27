@@ -86,7 +86,7 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-lg sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(33,29,25,0.72)] p-4 sm:p-6"
       onClick={handleOutsideClick}
       aria-modal="true"
       role="dialog"
@@ -94,9 +94,10 @@ const ProjectModal = ({ project, onClose }) => {
     >
       <div
         ref={modalRef}
-        className={`relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-cyan-400/20 bg-[#020617]/95 shadow-[0_30px_100px_-40px_rgba(6,182,212,0.45)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        style={{ '--clr-accent': '#a95132', '--clr-accent-2': '#8f4429', '--clr-accent-soft': 'rgba(169,81,50,0.10)' }}
+        className={`relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-ink)] shadow-[0_28px_70px_rgba(33,29,25,0.28)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
-        <div className="relative h-64 overflow-hidden bg-slate-950 sm:h-[250px]">
+        <div className="relative h-64 overflow-hidden bg-[var(--clr-charcoal)] sm:h-[250px]">
           <img
             src={imageSrc}
             alt={project.title}
@@ -106,16 +107,15 @@ const ProjectModal = ({ project, onClose }) => {
             onError={handleImageError}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/95 via-[#020617]/60 to-transparent" />
           <div dir="ltr" className="absolute left-4 top-4 z-10 flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.45)]" />
-            <span className="h-3 w-3 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(245,158,11,0.35)]" />
-            <span className="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
+            <span className="h-3 w-3 rounded-full bg-[#a33b2e]" />
+            <span className="h-3 w-3 rounded-full bg-[#c49a4a]" />
+            <span className="h-3 w-3 rounded-full bg-[#5f7355]" />
           </div>
           <button
             onClick={onClose}
             aria-label={t.projects.closeModalAria}
-            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 transition hover:bg-white/10"
+            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(244,239,230,0.35)] bg-[rgba(33,29,25,0.72)] text-[#f4efe6] transition hover:bg-[rgba(33,29,25,0.88)]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -124,14 +124,14 @@ const ProjectModal = ({ project, onClose }) => {
         </div>
 
         <div className="px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
-          <h2 id="project-modal-title" dir="ltr" className="text-3xl font-black tracking-tight text-white sm:text-4xl text-start">
+          <h2 id="project-modal-title" dir="ltr" className="text-3xl font-black tracking-tight text-[var(--clr-ink)] sm:text-4xl text-start">
             {project.title}
           </h2>
 
           <TechTags technologies={technologies} className="mt-4" />
 
-          <div className="mt-8 rounded-[28px] border-s-2 border-cyan-400/70 bg-[#020617] p-6 shadow-inner shadow-cyan-500/10">
-            <div dir="ltr" className={`mb-4 font-mono text-xs text-cyan-300 opacity-90 ${isRTL ? 'text-right' : 'uppercase tracking-[0.35em]'}`}>
+          <div className="mt-8 rounded-[28px] border-s-2 border-[var(--clr-accent)] bg-[var(--clr-paper)] p-6">
+            <div dir="ltr" className={`mb-4 font-mono text-xs text-[var(--clr-accent)] opacity-90 ${isRTL ? 'text-right' : 'uppercase tracking-[0.35em]'}`}>
               {t.projects.descriptionHeader}
             </div>
             {caseStudy ? (
@@ -142,13 +142,13 @@ const ProjectModal = ({ project, onClose }) => {
                   [labels.result, caseStudy.result],
                 ].map(([heading, text]) => (
                   <div key={heading}>
-                    <h3 className="mb-1 text-sm font-bold uppercase tracking-wider text-cyan-300">{heading}</h3>
-                    <p className="text-sm leading-7 text-slate-300">{text}</p>
+                    <h3 className="mb-1 text-sm font-bold uppercase tracking-wider text-[var(--clr-accent)]">{heading}</h3>
+                    <p className="text-sm leading-7 text-[#6f655b]">{text}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="whitespace-pre-line text-sm leading-7 text-slate-300">
+              <p className="whitespace-pre-line text-sm leading-7 text-[#6f655b]">
                 {localizedDescription}
               </p>
             )}
@@ -160,7 +160,7 @@ const ProjectModal = ({ project, onClose }) => {
                 href={repoLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_30px_-10px_rgba(6,182,212,0.65)] transition hover:shadow-[0_0_30px_0_rgba(6,182,212,0.85)]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--clr-accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(33,29,25,0.16)] transition hover:bg-[var(--clr-accent-2)]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
@@ -171,7 +171,7 @@ const ProjectModal = ({ project, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-transparent px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-white"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--clr-card-border)] bg-transparent px-5 py-3 text-sm font-semibold text-[var(--clr-ink)] transition hover:border-[var(--clr-accent)] hover:text-[var(--clr-accent)]"
             >
               {t.projects.close}
             </button>

@@ -25,7 +25,7 @@ const CircularSkill = ({ icon, percent, title, subtitle, isVisible, delay }) => 
             cy="60"
             r={radius}
             fill="transparent"
-            stroke="rgba(255,255,255,0.05)"
+            stroke="rgba(33,29,25,0.10)"
             strokeWidth="8"
           />
           {/* Progress Ring */}
@@ -50,7 +50,7 @@ const CircularSkill = ({ icon, percent, title, subtitle, isVisible, delay }) => 
       </div>
       <div className="skill-info-circular">
         <h4 className="text-white font-bold text-lg mb-1">{title}</h4>
-        <p className="text-gray-500 text-sm">{subtitle}</p>
+        <p className="text-[var(--clr-text-dim)] text-sm">{subtitle}</p>
       </div>
     </div>
   );

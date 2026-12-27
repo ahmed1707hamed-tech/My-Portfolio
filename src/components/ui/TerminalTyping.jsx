@@ -38,7 +38,7 @@ const TerminalTyping = ({ lines, typingSpeed = 70, lineDelay = 400 }) => {
   return (
     <div className="font-mono text-sm space-y-1">
       {displayedLines.map((line, idx) => (
-        <div key={idx} className="text-gray-300">
+        <div key={idx} className="text-[var(--clr-text-dim)]">
           {line}
           {idx === currentLineIndex && currentCharIndex <= lines[currentLineIndex]?.length && (
             <span className="inline-block w-2 h-4 bg-primary ml-0.5 animate-pulse"></span>

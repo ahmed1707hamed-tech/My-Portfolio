@@ -13,30 +13,36 @@ body {
 }
 
 :root {
-    /* Theme Variables - Dark Mode (Default) */
-    --clr-bg: #0a0c10;
-    --clr-bg-alt: transparent;
-    --clr-card-bg: rgba(15, 23, 42, 0.6);
-    --clr-card-border: rgba(255, 255, 255, 0.1);
-    --clr-text: #e0e6ed;
-    --clr-text-dim: #94a3b8;
-    --clr-accent: #00d2ff;
-    --clr-accent-2: #3a7bd5;
-    --clr-accent-3: #5ffbf1;
-    --clr-nav-bg: rgba(10, 12, 16, 0.95);
-    --clr-terminal-bg: #0d1117;
-    --clr-terminal-header: #161b22;
-    --clr-f-ln: #0077b5;
-    --clr-f-gh: #333;
-    --clr-f-wa: #25d366;
-    --clr-f-tw: #1da1f2;
-    --clr-f-ml: #ea4335;
+    /* Warm paper, deep ink, and one muted terracotta accent */
+    --clr-paper: #f4efe6;
+    --clr-paper-alt: #ece3d5;
+    --clr-off-white: #fbf8f1;
+    --clr-ink: #211d19;
+    --clr-charcoal: #2d2823;
+    --clr-bg: var(--clr-paper);
+    --clr-bg-alt: var(--clr-paper-alt);
+    --clr-card-bg: var(--clr-off-white);
+    --clr-card-border: rgba(33, 29, 25, 0.14);
+    --clr-text: var(--clr-ink);
+    --clr-text-dim: #6f655b;
+    --clr-accent: #a95132;
+    --clr-accent-2: #8f4429;
+    --clr-accent-3: #a95132;
+    --clr-accent-soft: rgba(169, 81, 50, 0.10);
+    --clr-nav-bg: rgba(244, 239, 230, 0.94);
+    --clr-terminal-bg: #fffdf8;
+    --clr-terminal-header: #ece3d5;
+    --clr-f-ln: #a95132;
+    --clr-f-gh: #211d19;
+    --clr-f-wa: #a95132;
+    --clr-f-tw: #211d19;
+    --clr-f-ml: #a95132;
 
-    /* Constants */
-    --clr-yellow: #ffbd2e;
-    --clr-red: #ff5f56;
-    --clr-green: #27c93f;
-    --clr-glass-overlay: rgba(255, 255, 255, 0.05);
+    /* Muted window/status colors */
+    --clr-yellow: #c49a4a;
+    --clr-red: #a33b2e;
+    --clr-green: #5f7355;
+    --clr-glass-overlay: rgba(33, 29, 25, 0.04);
 
     /* Typography */
     --ff-primary: 'Outfit', 'Inter', sans-serif;
@@ -54,25 +60,71 @@ body {
     --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 
-    /* Shadows */
-    --shadow-accent: 0 4px 20px rgba(0, 210, 255, 0.2);
-    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.3);
+    /* Plain, soft shadows — no colored glow */
+    --shadow-accent: 0 8px 24px rgba(33, 29, 25, 0.12);
+    --shadow-card: 0 12px 32px rgba(33, 29, 25, 0.08);
 }
 
 .light-theme {
-    --clr-bg: #f8fafc;
-    --clr-bg-alt: #f1f5f9;
-    --clr-card-bg: #ffffff;
-    --clr-card-border: rgba(0, 0, 0, 0.1);
-    --clr-text: #1f2937;
-    --clr-text-dim: #4b5563;
-    --clr-accent: #00c8ff;
-    --clr-accent-2: #3a7bd5;
-    --clr-accent-3: #00c8ff;
-    --clr-nav-bg: rgba(248, 250, 252, 0.95);
-    --clr-terminal-bg: #ffffff;
-    --clr-terminal-header: #f1f5f9;
-    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.05);
+    --clr-bg: var(--clr-paper);
+    --clr-bg-alt: var(--clr-paper-alt);
+    --clr-card-bg: var(--clr-off-white);
+    --clr-card-border: rgba(33, 29, 25, 0.14);
+    --clr-text: var(--clr-ink);
+    --clr-text-dim: #6f655b;
+    --clr-accent: #a95132;
+    --clr-accent-2: #8f4429;
+    --clr-accent-3: #a95132;
+    --clr-nav-bg: rgba(244, 239, 230, 0.94);
+    --clr-terminal-bg: #fffdf8;
+    --clr-terminal-header: #ece3d5;
+    --shadow-card: 0 12px 32px rgba(33, 29, 25, 0.08);
+}
+
+/* Alternating editorial sections: warm paper / deep ink */
+main > .page-container {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+main section > .container {
+    max-width: var(--container-width);
+}
+
+#hero,
+#certifications,
+#contact {
+    background-color: var(--clr-paper);
+    color: var(--clr-ink);
+}
+
+#skills,
+#education {
+    background-color: var(--clr-paper-alt);
+    color: var(--clr-ink);
+}
+
+#about,
+#projects,
+#experience,
+#journey,
+#footer {
+    --clr-bg: var(--clr-ink);
+    --clr-bg-alt: var(--clr-charcoal);
+    --clr-card-bg: var(--clr-charcoal);
+    --clr-card-border: rgba(244, 239, 230, 0.16);
+    --clr-text: var(--clr-paper);
+    --clr-text-dim: #c9beb0;
+    --clr-accent: #c97852;
+    --clr-accent-2: #b65c38;
+    --clr-accent-3: #c97852;
+    --clr-accent-soft: rgba(201, 120, 82, 0.14);
+    --clr-terminal-bg: #1d1916;
+    --clr-terminal-header: #2d2823;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.22);
+    background-color: var(--clr-ink);
+    color: var(--clr-paper);
 }
 
 @layer base {
@@ -143,7 +195,7 @@ body {
     justify-content: center;
     gap: 0.8rem;
     transition: all 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(33, 29, 25, 0.12);
     border: 1px solid var(--clr-accent);
     cursor: pointer;
     text-decoration: none;
@@ -151,7 +203,7 @@ body {
 
   .btn-premium:hover {
     transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+    box-shadow: 0 12px 28px rgba(33, 29, 25, 0.16);
   }
 
   .btn-cv {
@@ -163,53 +215,27 @@ body {
     gap: 1rem;
     border-radius: 12px;
     background: var(--clr-accent);
-    color: #fffefe !important;
+    color: #fff !important;
     transition: all var(--transition-smooth);
     text-transform: uppercase;
     letter-spacing: 1px;
-    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    box-shadow: 0 8px 24px rgba(33, 29, 25, 0.14);
     text-decoration: none;
   }
 
   .btn-cv:hover {
     transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 0 30px rgba(0, 210, 255, 0.6);
+    box-shadow: 0 12px 28px rgba(33, 29, 25, 0.18);
   }
 }
 
 @layer utilities {
-  .hero-background {
-    @apply fixed inset-0 z-[-1] pointer-events-none;
-  }
-
-  .grid-overlay {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
-    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
-  }
-
-  .glow-sphere {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) translateZ(0); /* GPU acceleration */
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(0, 210, 255, 0.12) 0%, transparent 70%);
-    filter: blur(60px); /* Reduced blur for performance */
-    will-change: transform;
-  }
-
   .section {
-    @apply py-24 relative overflow-hidden bg-transparent;
+    @apply py-24 relative overflow-hidden;
   }
 
   .section-alt {
-    @apply bg-transparent;
+    background-color: var(--clr-bg-alt);
   }
 
   .animate-up {

@@ -30,7 +30,7 @@ const Toolchain = () => {
         <section id="toolchain" className="section   relative overflow-hidden bg-[rgba(10,10,10,0.3)]">
             <div className="container mx-auto px-8 mb-12">
                 <div className="section-header animate-up text-center">
-                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-[rgba(0,210,255,0.05)] border border-[rgba(0,210,255,0.1)]">
+                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full bg-[var(--clr-accent-soft)] border border-[rgba(169,81,50,0.24)]">
                         <i className="fas fa-briefcase text-[var(--clr-accent)]"></i>
                         <span className="text-sm font-bold tracking-wider uppercase text-[var(--clr-accent)]">{t.toolchain.badge}</span>
                     </div>
@@ -42,7 +42,7 @@ const Toolchain = () => {
                 <div className="scroll-container overflow-hidden whitespace-nowrap mask-edges py-2">
                     <div className="scroll-content animate-scroll-left flex gap-6 w-max">
                         {[...row1, ...row1, ...row1].map((tool, idx) => (
-                            <div key={`r1-${idx}`} className="tool-card flex items-center gap-3 px-6 py-3 rounded-2xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] backdrop-blur-sm hover:border-[var(--clr-accent)] hover:bg-[rgba(0,210,255,0.05)] transition-all duration-300 group">
+                            <div key={`r1-${idx}`} className="tool-card flex items-center gap-3 px-6 py-3 rounded-2xl bg-[var(--clr-off-white)] border border-[var(--clr-card-border)] backdrop-blur-sm hover:border-[var(--clr-accent)] hover:bg-[var(--clr-accent-soft)] transition-all duration-300 group">
                                 <i className={`${tool.icon} text-xl text-[var(--clr-accent)] group-hover:scale-110 transition-transform`}></i>
                                 <span className="text-sm font-medium tracking-tight whitespace-nowrap">{tool.name}</span>
                             </div>
@@ -54,7 +54,7 @@ const Toolchain = () => {
                 <div className="scroll-container overflow-hidden whitespace-nowrap mask-edges py-2">
                     <div className="scroll-content animate-scroll-right flex gap-6 w-max">
                         {[...row2, ...row2, ...row2].map((tool, idx) => (
-                            <div key={`r2-${idx}`} className="tool-card flex items-center gap-3 px-6 py-3 rounded-2xl bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.05)] backdrop-blur-sm hover:border-[var(--clr-accent)] hover:bg-[rgba(0,210,255,0.05)] transition-all duration-300 group">
+                            <div key={`r2-${idx}`} className="tool-card flex items-center gap-3 px-6 py-3 rounded-2xl bg-[var(--clr-off-white)] border border-[var(--clr-card-border)] backdrop-blur-sm hover:border-[var(--clr-accent)] hover:bg-[var(--clr-accent-soft)] transition-all duration-300 group">
                                 <i className={`${tool.icon} text-xl text-[var(--clr-accent)] group-hover:scale-110 transition-transform`}></i>
                                 <span className="text-sm font-medium tracking-tight whitespace-nowrap">{tool.name}</span>
                             </div>
@@ -86,7 +86,7 @@ const Toolchain = () => {
                     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
                 }
                 .tool-card:hover {
-                    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+                    box-shadow: 0 0 20px rgba(33, 29, 25, 0.12);
                     transform: translateY(-5px);
                 }
                 .light-theme .tool-card {

@@ -24,14 +24,14 @@ const TechTags = ({ technologies = [], maxVisible, className = '' }) => {
       {visibleTech.map((technology) => (
         <span
           key={technology}
-          className="rounded-md border border-cyan-400 bg-transparent px-3 py-1 text-xs font-semibold uppercase text-cyan-300"
+          className="rounded-md border border-[rgba(201,120,82,0.45)] bg-[var(--clr-accent-soft)] px-3 py-1 text-xs font-semibold uppercase text-[var(--clr-accent)]"
         >
           {technology}
         </span>
       ))}
 
       {remaining > 0 ? (
-        <span className="rounded-md border border-cyan-400 bg-transparent px-3 py-1 text-xs font-semibold uppercase text-cyan-300">
+        <span className="rounded-md border border-[rgba(201,120,82,0.45)] bg-[var(--clr-accent-soft)] px-3 py-1 text-xs font-semibold uppercase text-[var(--clr-accent)]">
           +{remaining}
         </span>
       ) : null}

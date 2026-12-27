@@ -195,15 +195,15 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="section relative bg-[#020617] py-20 text-white"
+      className="section relative py-20"
     >
       <div className="container relative z-10 mx-auto px-8">
         <div className="section-header animate-up mb-16 text-center">
-          <span className="section-subtitle mb-2 block font-mono text-sm font-bold uppercase tracking-widest text-cyan-400">
+          <span className="section-subtitle mb-2 block font-mono text-sm font-bold uppercase tracking-widest text-[var(--clr-accent)]">
             {t.projects.subtitle}
           </span>
 
-          <h2 className="section-title mb-4 text-4xl font-black tracking-tight text-white drop-shadow-md md:text-5xl">
+          <h2 className="section-title mb-4 text-4xl font-black tracking-tight text-[var(--clr-text)] md:text-5xl">
             {t.projects.title}
           </h2>
         </div>
@@ -212,17 +212,17 @@ const Projects = () => {
         <div ref={rowRef} onScroll={updateArrows} className="projects-grid grid grid-cols-1 gap-8 animate-up md:grid-cols-2 lg:grid-cols-3">
           {loading ? (
             <div className="col-span-full flex flex-col items-center justify-center py-20 opacity-70">
-              <span className="mb-4 animate-pulse text-4xl text-cyan-500">
+              <span className="mb-4 animate-pulse text-4xl text-[var(--clr-accent)]">
                 ...
               </span>
 
-              <p className="font-mono text-sm uppercase tracking-widest text-cyan-400">
+              <p className="font-mono text-sm uppercase tracking-widest text-[var(--clr-accent)]">
                 {t.projects.loadingText}
               </p>
             </div>
           ) : visibleProjects.length === 0 ? (
             <div className="col-span-full flex flex-col items-center justify-center py-20 opacity-70">
-              <p className="font-mono text-sm uppercase tracking-widest text-cyan-400">
+              <p className="font-mono text-sm uppercase tracking-widest text-[var(--clr-accent)]">
                 {t.projects.emptyText}
               </p>
             </div>
@@ -274,8 +274,8 @@ const Projects = () => {
           .projects-arrow {
             width: 48px; height: 48px; border-radius: 9999px;
             display: grid; place-items: center;
-            color: #22d3ee; background: rgba(2,6,23,0.8);
-            border: 1px solid rgba(34,211,238,0.45);
+            color: var(--clr-accent); background: var(--clr-charcoal);
+            border: 1px solid rgba(201,120,82,0.45);
             box-shadow: 0 8px 24px rgba(0,0,0,0.35);
             cursor: pointer;
             transition: opacity 0.25s ease, transform 0.15s ease;

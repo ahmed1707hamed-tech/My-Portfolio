@@ -8,7 +8,7 @@ const Hero = () => {
     const [typedText, setTypedText] = useState('');
     const { t } = useLanguage();
     const roles = t.hero.roles;
-    
+
     useEffect(() => {
         let roleIndex = 0;
         let charIndex = 0;
@@ -19,7 +19,7 @@ const Hero = () => {
 
         const type = () => {
             const currentRole = roles[roleIndex];
-            
+
             if (isDeleting) {
                 setTypedText(currentRole.substring(0, charIndex - 1));
                 charIndex--;
@@ -49,10 +49,10 @@ const Hero = () => {
     const techItems = t.hero.techItems;
 
     return (
-        <section id="hero" className="relative flex items-center min-h-screen overflow-hidden bg-transparent">
+        <section id="hero" className="relative flex items-center min-h-screen overflow-hidden">
             <div className="container px-5 sm:px-8 mx-auto w-full">
                 <div className="grid items-center grid-cols-1 gap-10 md:gap-16 pt-20 hero-grid md:grid-cols-2 min-w-0">
-                    
+
                     {/* Left Side: Content */}
                     <div className="hero-left animate-up min-w-0 max-w-full">
                         <div className="hero-badge-wrapper mb-3 pt-10">
@@ -89,7 +89,7 @@ const Hero = () => {
                             >
                                 {techItems.map((item, idx) => (
                                     <SwiperSlide key={idx} style={{ width: 'auto' }}>
-                                        <span className="tech-badge flex items-center gap-2 px-5 py-2 rounded-full border border-[rgba(0,210,255,0.1)] bg-[rgba(0,210,255,0.05)] text-[var(--clr-text-dim)] hover:text-[var(--clr-accent)] transition-all duration-300">
+                                        <span className="tech-badge flex items-center gap-2 px-5 py-2 rounded-full border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-text-dim)] hover:text-[var(--clr-accent)] transition-all duration-300">
                                             <i className={item.icon}></i>
                                             {item.label}
                                         </span>
@@ -110,9 +110,9 @@ const Hero = () => {
                     <div className="hero-right animate-up delay-1">
                         <div className="relative w-full hero-portrait group">
                             <div className="portrait-frame relative aspect-[4/5] rounded-[30px] overflow-hidden">
-                                <img 
-                                    src="/assets/ahmed.jpeg" 
-                                    alt={t.hero.portraitAlt} 
+                                <img
+                                    src="/assets/ahmed.jpeg"
+                                    alt={t.hero.portraitAlt}
                                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
                                     loading="eager"
                                 />
@@ -133,12 +133,9 @@ const Hero = () => {
 
             <style dangerouslySetInnerHTML={{ __html: `
                 .portrait-frame {
-                    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%),
-                                        linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
-                    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%),
-                                linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
-                    mask-composite: intersect;
-                    -webkit-mask-composite: source-in;
+                    border: 1px solid var(--clr-card-border);
+                    box-shadow: 0 24px 48px rgba(33, 29, 25, 0.14);
+                    background: var(--clr-off-white);
                 }
 
                 @keyframes scroll-wheel {
@@ -147,10 +144,7 @@ const Hero = () => {
                 }
 
                 .highlight-surname {
-                    background: linear-gradient(to right, var(--clr-accent), var(--clr-accent-3));
-                    -webkit-background-clip: text;
-                    background-clip: text;
-                    -webkit-text-fill-color: transparent;
+                    color: var(--clr-accent);
                 }
 
                 .hero-name {
@@ -162,43 +156,33 @@ const Hero = () => {
                     line-height: 1.35;
                     overflow-wrap: break-word;
                 }
-                @media (max-width: 768px) {
-                    .tech-slider {
-                        mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-                    }
-                }
-
-                .tech-slider {
-                    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-                }
-
                 .hero-badge {
                     display: inline-flex;
                     align-items: center;
                     gap: 10px;
                     padding: 6px 16px;
                     border-radius: 9999px;
-                    background: rgba(0, 210, 255, 0.05);
-                    border: 1px solid rgba(0, 210, 255, 0.2);
+                    background: var(--clr-accent-soft);
+                    border: 1px solid rgba(169, 81, 50, 0.28);
                     color: var(--clr-accent);
                     font-size: 0.9rem;
                     font-weight: 500;
                     font-style: italic;
                     letter-spacing: 0.5px;
                     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                    backdrop-filter: blur(10px);
+
                 }
 
                 .hero-badge:hover {
-                    background: rgba(0, 210, 255, 0.1);
+                    background: rgba(169, 81, 50, 0.16);
                     border-color: var(--clr-accent);
                     transform: translateY(-2px);
-                    box-shadow: 0 0 20px rgba(0, 210, 255, 0.15);
+                    box-shadow: 0 8px 20px rgba(33, 29, 25, 0.10);
                 }
 
                 .sparkle-icon {
                     color: var(--clr-accent-3);
-                    filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.3));
+
                     font-size: 0.8rem;
                 }
             ` }} />

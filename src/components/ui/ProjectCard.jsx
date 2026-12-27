@@ -36,8 +36,8 @@ const ProjectCard = ({ project, onClickDetails }) => {
   }, []);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cyan-400/15 bg-[#020617]/80 shadow-[0_20px_60px_-40px_rgba(6,182,212,0.45)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/35 hover:shadow-[0_30px_80px_-35px_rgba(6,182,212,0.5)]">
-      <div className="relative h-56 overflow-hidden bg-slate-950">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-card-bg)] shadow-[0_16px_36px_rgba(0,0,0,0.20)] transition duration-300 hover:-translate-y-1 hover:border-[var(--clr-accent)] hover:shadow-[0_20px_42px_rgba(0,0,0,0.26)]">
+      <div className="relative h-56 overflow-hidden bg-[var(--clr-charcoal)]">
         <img
           src={imageSrc}
           alt={project?.title || t.projects.untitled}
@@ -47,18 +47,17 @@ const ProjectCard = ({ project, onClickDetails }) => {
           onError={handleImageError}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/30 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex-1">
-          <h3 dir="ltr" className="text-xl font-black tracking-tight text-white text-start">
+          <h3 dir="ltr" className="text-xl font-black tracking-tight text-[var(--clr-text)] text-start">
             {project?.title || t.projects.untitled}
           </h3>
 
           <TechTags technologies={technologies} maxVisible={3} className="mt-4" />
 
-          <p className="mt-5 line-clamp-4 text-sm leading-7 text-slate-300">
+          <p className="mt-5 line-clamp-4 text-sm leading-7 text-[var(--clr-text-dim)]">
             {localizedDescription}
           </p>
         </div>
@@ -67,7 +66,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
           <button
             type="button"
             onClick={handleOpenDetails}
-            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+            className="inline-flex items-center justify-center rounded-xl bg-[var(--clr-accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--clr-accent-2)]"
           >
             {t.projects.viewDetails}
           </button>
@@ -77,7 +76,7 @@ const ProjectCard = ({ project, onClickDetails }) => {
               href={project.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-white"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--clr-card-border)] px-4 py-2.5 text-sm font-semibold text-[var(--clr-text)] transition hover:border-[var(--clr-accent)] hover:text-[var(--clr-accent)]"
             >
               {t.projects.repository}
             </a>

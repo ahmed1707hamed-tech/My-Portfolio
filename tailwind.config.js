@@ -9,13 +9,13 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#00d2ff',
-          dark: '#3a7bd5',
-          light: '#5ffbf1',
+          DEFAULT: '#a95132',
+          dark: '#8f4429',
+          light: '#c97852',
         },
         bg: {
-          dark: '#0a0c10',
-          alt: '#13171f',
+          dark: '#211d19',
+          alt: '#2d2823',
         }
       },
       fontFamily: {
@@ -34,9 +34,6 @@ export default {
           '50%': { transform: 'translateY(-20px)' },
         }
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      }
     },
   },
   plugins: [],

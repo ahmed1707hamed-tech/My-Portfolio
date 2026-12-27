@@ -15,7 +15,7 @@ const FloatingSocial = () => {
             href={social.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative w-10 h-10 rounded-full bg-[#161b22] border border-white/5 flex items-center justify-center text-gray-500 hover:text-primary hover:border-primary transition-all duration-300 hover:-translate-y-1 shadow-lg"
+            className="group relative w-10 h-10 rounded-full bg-[var(--clr-off-white)] border border-[var(--clr-card-border)] flex items-center justify-center text-[var(--clr-text-dim)] hover:text-primary hover:border-primary transition-all duration-300 hover:-translate-y-1 shadow-lg"
             title={social.label}
           >
             <i className={`${social.icon} text-lg`}></i>
@@ -25,7 +25,7 @@ const FloatingSocial = () => {
           </a>
         ))}
       </div>
-      <div className="w-px h-32 bg-gradient-to-t from-primary to-transparent opacity-50"></div>
+      <div className="w-px h-32 bg-[var(--clr-accent)] opacity-50"></div>
     </div>
   );
 };

@@ -4,7 +4,7 @@ const Footer = () => {
     const { t, isRTL } = useLanguage();
 
     return (
-        <footer id="footer" className="py-16 bg-transparent border-t border-[var(--clr-card-border)] animate-up">
+        <footer id="footer" className="py-16 border-t border-[var(--clr-card-border)] animate-up">
             <div className="page-container">
                 <div className="footer-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 px-8 md:px-0">
                     {/* Left Section: Branding */}
@@ -15,8 +15,8 @@ const Footer = () => {
                         <p className="footer-desc text-[var(--clr-text-dim)] max-w-xs leading-relaxed">
                             {t.footer.description}
                         </p>
-                        <div className={`status-badge inline-flex items-center gap-2 px-3 py-1 bg-[rgba(39,201,63,0.1)] border border-[rgba(39,201,63,0.2)] rounded-full font-bold text-[#27c93f] ${isRTL ? 'text-xs' : 'text-[10px] uppercase tracking-widest'}`}>
-                            <span className="status-dot w-2 h-2 rounded-full bg-[#27c93f] animate-pulse"></span>
+                        <div className={`status-badge inline-flex items-center gap-2 px-3 py-1 bg-[var(--clr-accent-soft)] border border-[rgba(201,120,82,0.35)] rounded-full font-bold text-[var(--clr-accent)] ${isRTL ? 'text-xs' : 'text-[10px] uppercase tracking-widest'}`}>
+                            <span className="status-dot w-2 h-2 rounded-full bg-[var(--clr-accent)] animate-pulse"></span>
                             {t.footer.statusBadge}
                         </div>
                     </div>
@@ -61,7 +61,7 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="footer-bottom mt-16 pt-8 border-t border-[rgba(255,255,255,0.05)] text-center text-[var(--clr-text-dim)] text-xs font-mono">
+                <div className="footer-bottom mt-16 pt-8 border-t border-[var(--clr-card-border)] text-center text-[var(--clr-text-dim)] text-xs font-mono">
                     <p>{t.footer.copyright}</p>
                 </div>
             </div>

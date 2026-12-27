@@ -129,7 +129,7 @@ const Contact = () => {
                                             key={i}
                                             className="channel-item flex items-center gap-4 group"
                                         >
-                                            <div className="icon-box w-12 h-12 flex-shrink-0 sm:w-14 sm:h-14 rounded-xl bg-[rgba(255,255,255,0.03)] flex items-center justify-center text-[var(--clr-accent)] text-lg sm:text-xl group-hover:scale-110 transition-all border border-[rgba(255,255,255,0.05)]">
+                                            <div className="icon-box w-12 h-12 flex-shrink-0 sm:w-14 sm:h-14 rounded-xl bg-[var(--clr-accent-soft)] flex items-center justify-center text-[var(--clr-accent)] text-lg sm:text-xl group-hover:scale-110 transition-all border border-[var(--clr-card-border)]">
                                                 <i className={channel.icon}></i>
                                             </div>
 
@@ -165,14 +165,14 @@ const Contact = () => {
                     {/* Right Column: Terminal Form */}
                     <div className="contact-right animate-right">
 
-                        <div className="terminal-form-window bg-[var(--clr-terminal-bg)] rounded-2xl border border-[var(--clr-card-border)] overflow-hidden shadow-2xl">
+                        <div className="terminal-form-window bg-[var(--clr-terminal-bg)] rounded-2xl border border-[var(--clr-card-border)] overflow-hidden shadow-[0_18px_42px_rgba(33,29,25,0.12)]">
 
-                            <div dir="ltr" className="terminal-header py-4 px-6 bg-[var(--clr-terminal-header)] flex items-center justify-between border-b border-[rgba(255,255,255,0.05)]">
+                            <div dir="ltr" className="terminal-header py-4 px-6 bg-[var(--clr-terminal-header)] flex items-center justify-between border-b border-[var(--clr-card-border)]">
 
                                 <div className="terminal-buttons flex gap-2">
-                                    <span className="dot w-3 h-3 rounded-full bg-[#ff5f56]"></span>
-                                    <span className="dot w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
-                                    <span className="dot w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                                    <span className="dot w-3 h-3 rounded-full bg-[#a33b2e]"></span>
+                                    <span className="dot w-3 h-3 rounded-full bg-[#c49a4a]"></span>
+                                    <span className="dot w-3 h-3 rounded-full bg-[#5f7355]"></span>
                                 </div>
 
                                 <div className="terminal-title font-mono text-xs text-[var(--clr-text-dim)]">
@@ -182,7 +182,7 @@ const Contact = () => {
                                 <div className="terminal-status font-mono text-[10px] text-[var(--clr-text-dim)]">
                                     {t.contact.statusLabel}
 
-                                    <span className={`status-text ${status === 'DEPLOYED' ? 'text-[#27c93f]' : status === 'FAILED' ? 'text-[#ff5f56]' : 'text-inherit'}`}>
+                                    <span className={`status-text ${status === 'DEPLOYED' ? 'text-[#5f7355]' : status === 'FAILED' ? 'text-[#a33b2e]' : 'text-inherit'}`}>
                                         {t.contact.statuses[status]}
                                     </span>
                                 </div>
@@ -213,7 +213,7 @@ const Contact = () => {
                                                     <input
                                                         type="text"
                                                         name="from_name"
-                                                        className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none"
+                                                        className="w-full bg-[#fffdf8] border border-[var(--clr-card-border)] text-[var(--clr-ink)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none"
                                                         placeholder={t.contact.form.namePlaceholder}
                                                         required
                                                     />
@@ -231,7 +231,7 @@ const Contact = () => {
                                                         type="email"
                                                         name="from_email"
                                                         dir="ltr"
-                                                        className={`w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none ${isRTL ? 'text-right' : ''}`}
+                                                        className={`w-full bg-[#fffdf8] border border-[var(--clr-card-border)] text-[var(--clr-ink)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none ${isRTL ? 'text-right' : ''}`}
                                                         placeholder={t.contact.form.emailPlaceholder}
                                                         required
                                                     />
@@ -250,7 +250,7 @@ const Contact = () => {
                                                 <select
                                                     name="subject"
                                                     defaultValue=""
-                                                    className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none"
+                                                    className="w-full bg-[#fffdf8] border border-[var(--clr-card-border)] text-[var(--clr-ink)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none"
                                                     required
                                                 >
                                                     <option value="" disabled>
@@ -261,7 +261,7 @@ const Contact = () => {
                                                         <option
                                                             key={subjectOption.value}
                                                             value={subjectOption.value}
-                                                            className="bg-[#0d1117] text-white"
+                                                            className="bg-[#fbf8f1] text-[#211d19]"
                                                         >
                                                             {subjectOption.label}
                                                         </option>
@@ -281,7 +281,7 @@ const Contact = () => {
                                                 <textarea
                                                     name="message"
                                                     rows="4"
-                                                    className="w-full bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none resize-none"
+                                                    className="w-full bg-[#fffdf8] border border-[var(--clr-card-border)] text-[var(--clr-ink)] rounded-lg p-3 text-sm focus:border-[var(--clr-accent)] outline-none resize-none"
                                                     placeholder={t.contact.form.messagePlaceholder}
                                                     required
                                                 ></textarea>
@@ -290,7 +290,7 @@ const Contact = () => {
 
                                             <button
                                                 type="submit"
-                                                className="terminal-submit-btn w-full py-4 bg-[var(--clr-accent)] text-black font-black uppercase text-sm rounded-xl flex items-center justify-center gap-3 hover:shadow-[0_0_20px_rgba(0,210,255,0.4)] transition-all"
+                                                className="terminal-submit-btn w-full py-4 bg-[var(--clr-accent)] text-white font-black uppercase text-sm rounded-xl flex items-center justify-center gap-3 hover:bg-[var(--clr-accent-2)] hover:shadow-[0_10px_24px_rgba(33,29,25,0.16)] transition-all"
                                             >
                                                 {t.contact.form.submitBtn}
                                                 <i className="fas fa-paper-plane"></i>
@@ -305,7 +305,7 @@ const Contact = () => {
                                             {logLines.map((line, i) => (
                                                 <div
                                                     key={i}
-                                                    className={`log-line ${line.class === 'success' ? 'text-[#27c93f]' : line.class === 'error' ? 'text-[#ff5f56]' : 'text-[var(--clr-text)]'}`}
+                                                    className={`log-line ${line.class === 'success' ? 'text-[#5f7355]' : line.class === 'error' ? 'text-[#a33b2e]' : 'text-[var(--clr-text)]'}`}
                                                 >
                                                     {line.text}
                                                 </div>
@@ -323,7 +323,7 @@ const Contact = () => {
 
                                     <div className="success-message text-center py-12 animate-in">
 
-                                        <i className="fas fa-check-circle text-6xl text-[#27c93f] mb-6"></i>
+                                        <i className="fas fa-check-circle text-6xl text-[var(--clr-accent)] mb-6"></i>
 
                                         <h3 className="text-2xl font-bold mb-2">
                                             {t.contact.successTitle}
@@ -355,7 +355,7 @@ const Contact = () => {
                 </div>
 
                 {/* Bottom Section: Available For */}
-                <div className="opportunity-section-full mt-24 pt-24 border-t border-[rgba(255,255,255,0.05)] text-center animate-up">
+                <div className="opportunity-section-full mt-24 pt-24 border-t border-[var(--clr-card-border)] text-center animate-up">
 
                     <h3 className="contact-sub-title text-[var(--clr-accent)] font-bold flex items-center justify-center gap-3 mb-12">
                         <i className="fas fa-briefcase"></i>
@@ -367,7 +367,7 @@ const Contact = () => {
                         {t.contact.opportunities.map((opp, i) => (
                             <div
                                 key={i}
-                                className="opp-card p-6 sm:p-8 bg-[rgba(255,255,255,0.02)] border border-[rgba(255,255,255,0.05)] rounded-2xl hover:border-[var(--clr-accent)] transition-all group"
+                                className="opp-card p-6 sm:p-8 bg-[var(--clr-off-white)] border border-[var(--clr-card-border)] rounded-2xl hover:border-[var(--clr-accent)] transition-all group"
                             >
 
                                 <div className="opp-icon text-3xl text-[var(--clr-accent)] mb-4 group-hover:scale-110 transition-transform">

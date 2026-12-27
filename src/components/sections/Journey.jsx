@@ -19,14 +19,14 @@ const ExperienceCard = ({ experience, index, isRTL }) => (
                         {experience.role}
                     </span>
 
-                    <h3 dir="ltr" className={`text-2xl sm:text-3xl font-black mt-2 group-hover:text-white transition-colors ${isRTL ? 'text-right' : 'text-left'}`}>
+                    <h3 dir="ltr" className={`text-2xl sm:text-3xl font-black mt-2 group-hover:text-[var(--clr-text)] transition-colors ${isRTL ? 'text-right' : 'text-left'}`}>
                         {experience.company}
                     </h3>
                 </div>
 
                 {experience.current && (
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border border-[rgba(201,120,82,0.35)] bg-[var(--clr-accent-soft)] text-[var(--clr-accent)]">
+                        <span className="w-2 h-2 rounded-full bg-[var(--clr-accent)] animate-pulse" />
                         {experience.status}
                     </span>
                 )}
@@ -58,7 +58,7 @@ const ExperienceCard = ({ experience, index, isRTL }) => (
                 {experience.tags.map((tag) => (
                     <span
                         key={tag}
-                        className="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[var(--clr-text-dim)] group-hover:border-[rgba(0,210,255,0.2)] transition-all"
+                        className="px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider bg-[rgba(244,239,230,0.04)] border border-[var(--clr-card-border)] text-[var(--clr-text-dim)] group-hover:border-[rgba(201,120,82,0.45)] transition-all"
                     >
                         {tag}
                     </span>
@@ -137,7 +137,7 @@ const Journey = () => {
             {/* PROFESSIONAL EXPERIENCE */}
             <section
                 id="experience"
-                className="section bg-transparent"
+                className="section"
             >
                 <div className="container mx-auto px-4 sm:px-8">
                     <div className="section-header animate-up text-center mb-16">
@@ -170,7 +170,7 @@ const Journey = () => {
             {/* EDUCATION */}
             <section
                 id="education"
-                className="section bg-transparent"
+                className="section"
             >
                 <div className="container mx-auto px-4 sm:px-8">
                     <div className="section-header animate-up text-center mb-16">
@@ -191,7 +191,7 @@ const Journey = () => {
                                         {t.education.university}
                                     </span>
 
-                                    <h3 className="text-2xl sm:text-3xl font-black mt-2 group-hover:text-white transition-colors">
+                                    <h3 className="text-2xl sm:text-3xl font-black mt-2 group-hover:text-[var(--clr-text)] transition-colors">
                                         {t.education.degree}
                                     </h3>
                                 </div>
@@ -208,7 +208,7 @@ const Journey = () => {
             {/* DEVOPS JOURNEY — compact horizontal roadmap */}
             <section
                 id="journey"
-                className="section bg-transparent"
+                className="section"
                 ref={sectionRef}
             >
                 <div className="container mx-auto px-4 sm:px-8">
@@ -233,7 +233,7 @@ const Journey = () => {
                                     <span className="text-[var(--clr-accent)] font-black text-[10px] uppercase tracking-[0.2em] mb-2 block">
                                         {t.journey.phaseLabel} {phase.phase}
                                     </span>
-                                    <h3 className="text-lg font-black mb-2 group-hover:text-white transition-colors leading-snug">
+                                    <h3 className="text-lg font-black mb-2 group-hover:text-[var(--clr-text)] transition-colors leading-snug">
                                         {phase.title}
                                     </h3>
                                     <p className="text-[13px] text-[var(--clr-text-dim)] leading-relaxed mb-4">
@@ -241,7 +241,7 @@ const Journey = () => {
                                     </p>
                                     <div className="flex flex-wrap gap-1.5 mt-auto">
                                         {phase.tags.map((tag) => (
-                                            <span key={tag} className="px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-[var(--clr-text-dim)] group-hover:border-[rgba(0,210,255,0.2)] group-hover:text-white transition-all">
+                                            <span key={tag} className="px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-wider bg-[rgba(244,239,230,0.04)] border border-[var(--clr-card-border)] text-[var(--clr-text-dim)] group-hover:border-[rgba(201,120,82,0.45)] group-hover:text-[var(--clr-text)] transition-all">
                                                 {tag}
                                             </span>
                                         ))}
@@ -307,9 +307,9 @@ const Journey = () => {
                         top: 22px;
                         inset-inline: 4%;
                         height: 2px;
-                        background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+                        background: var(--clr-accent);
                         opacity: 0.45;
-                        box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
+
                     }
                     .journey-row {
                         position: relative;
@@ -339,14 +339,14 @@ const Journey = () => {
                         font-family: monospace;
                         font-weight: 900;
                         font-size: 13px;
-                        color: #04121a;
-                        background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2));
-                        box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
-                        border: 3px solid var(--clr-bg, #0b0d12);
+                        color: #fff;
+                        background: var(--clr-accent);
+                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+                        border: 3px solid var(--clr-ink);
                     }
                     .journey-card:hover {
                         border-color: var(--clr-accent);
-                        box-shadow: 0 20px 50px rgba(0, 210, 255, 0.1);
+                        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
                     }
 
                     /* Mobile arrows (hidden on desktop) */
@@ -375,7 +375,7 @@ const Journey = () => {
                             -webkit-tap-highlight-color: transparent;
                         }
                         .journey-arrow:active:not(:disabled) { transform: scale(0.92); }
-                        .journey-arrow:not(:disabled) { border-color: rgba(0, 210, 255, 0.45); }
+                        .journey-arrow:not(:disabled) { border-color: rgba(201, 120, 82, 0.5); }
                         .journey-arrow:disabled {
                             opacity: 0.3;
                             cursor: default;
@@ -399,7 +399,7 @@ const Journey = () => {
 
                     .experience-card:hover {
                         border-color: var(--clr-accent);
-                        box-shadow: 0 20px 50px rgba(0, 210, 255, 0.1);
+                        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
                         transform: translateY(-5px);
                     }
 
