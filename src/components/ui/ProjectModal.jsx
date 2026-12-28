@@ -86,7 +86,7 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(33,29,25,0.72)] p-4 sm:p-6"
+      className="fixed inset-0 z-[1100] flex items-center justify-center bg-[rgba(33,29,25,0.72)] p-4 sm:p-6"
       onClick={handleOutsideClick}
       aria-modal="true"
       role="dialog"
@@ -95,7 +95,7 @@ const ProjectModal = ({ project, onClose }) => {
       <div
         ref={modalRef}
         style={{ '--clr-accent': '#a95132', '--clr-accent-2': '#8f4429', '--clr-accent-soft': 'rgba(169,81,50,0.10)' }}
-        className={`relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-ink)] shadow-[0_28px_70px_rgba(33,29,25,0.28)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        className={`relative max-h-[calc(100dvh-2rem)] w-full max-w-4xl overflow-y-auto overscroll-contain sm:max-h-[calc(100dvh-3rem)] rounded-2xl border border-[var(--clr-card-border)] bg-[var(--clr-off-white)] text-[var(--clr-ink)] shadow-[0_28px_70px_rgba(33,29,25,0.28)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
       >
         <div className="project-image-wrap relative h-64 overflow-hidden sm:h-[250px]">
           <img

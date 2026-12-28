@@ -14,6 +14,7 @@ const Navbar = () => {
         { name: t.nav.skills, href: '#skills', id: 'skills', icon: 'fas fa-tools' },
         { name: t.nav.projects, href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
         { name: t.nav.certifications, href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
+        { name: t.nav.experience, href: '#experience', id: 'experience', icon: 'fas fa-briefcase' },
     ];
 
     const handleNavClick = (id) => {
@@ -23,19 +24,15 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY % 2 === 0) { // Throttled check
-                setIsScrolled(window.scrollY > 50);
-                
-                // Fallback for Home if scrolled to Top
-                if (window.scrollY < 100) {
-                    setActiveSection('hero');
-                }
+            setIsScrolled(window.scrollY > 50);
+            if (window.scrollY < 100) {
+                setActiveSection('hero');
             }
         };
 
         const observerOptions = {
-            threshold: [0.3], // Single threshold for better performance
-            rootMargin: '-15% 0px -65% 0px'
+            threshold: 0,
+            rootMargin: '-40% 0px -55% 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
@@ -86,7 +83,7 @@ const Navbar = () => {
                                     <a 
                                         href={link.href} 
                                         onClick={() => handleNavClick(link.id)}
-                                        className={`flex items-center gap-2.5 px-4 py-2 rounded-full font-black transition-all duration-300 ${isRTL ? 'text-xs' : 'text-[11px] uppercase tracking-[0.12em]'} ${activeSection === link.id ? 'bg-[var(--clr-accent)] text-white shadow-[0_8px_20px_rgba(33,29,25,0.14)]' : 'text-[#6f655b] hover:text-[var(--clr-ink)] hover:bg-[rgba(33,29,25,0.06)]'}`}
+                                        className={`flex items-center gap-2 px-3 xl:px-4 py-2 rounded-full font-black transition-all duration-300 ${isRTL ? 'text-xs' : 'text-[11px] uppercase tracking-[0.12em]'} ${activeSection === link.id ? 'bg-[var(--clr-accent)] text-white shadow-[0_8px_20px_rgba(33,29,25,0.14)]' : 'text-[#6f655b] hover:text-[var(--clr-ink)] hover:bg-[rgba(33,29,25,0.06)]'}`}
                                     >
                                         <i className={`${link.icon} ${activeSection === link.id ? 'opacity-100 scale-110' : 'opacity-70'}`}></i>
                                         <span>{link.name}</span>

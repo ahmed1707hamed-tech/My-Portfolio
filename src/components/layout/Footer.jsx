@@ -39,8 +39,6 @@ const Footer = () => {
                         <h4 dir="ltr" className={`text-lg font-bold mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t.footer.contactHeader}</h4>
                         <div className="footer-social-icons flex gap-4 mb-8">
                             {[
-                                { link: 'https://www.facebook.com/share/1b7PbLPBpH/', icon: 'fab fa-facebook', title: 'Facebook' },
-                                { link: 'https://www.instagram.com/_a7med_hamed?igsh=MTFtbHd6cTcxNzE3Yw==', icon: 'fab fa-instagram', title: 'Instagram' },
                                 { link: 'https://www.linkedin.com/in/ahmed-hamed-340570364', icon: 'fab fa-linkedin', title: 'LinkedIn' },
                                 { link: 'https://github.com/ahmed1707hamed-tech', icon: 'fab fa-github', title: 'GitHub' },
                                 { link: 'https://wa.me/201062425594', icon: 'fab fa-whatsapp', title: 'WhatsApp' },

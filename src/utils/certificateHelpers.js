@@ -82,7 +82,7 @@ export const formatBookCounter = (index, total) => {
 export const PORTFOLIO_CERTIFICATES = [
   {
     id: 'ccna-ccic',
-    title: 'CCNA (Routing & Switching)',
+    title: 'CCNA Course (Routing & Switching)',
     issuer: 'Consulting of Computers and Information Center (CCIC)',
     icon: 'fas fa-network-wired',
     type: 'image',
@@ -92,7 +92,7 @@ export const PORTFOLIO_CERTIFICATES = [
   },
   {
     id: 'cloud-architect-nti',
-    title: 'Cloud Architect',
+    title: 'Cloud Architect Course',
     issuer: 'NTI & ITIDA',
     icon: 'fas fa-cloud',
     type: 'image',

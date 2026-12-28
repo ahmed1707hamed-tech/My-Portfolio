@@ -170,10 +170,10 @@ const Journey = () => {
             {/* EDUCATION */}
             <section
                 id="education"
-                className="section"
+                className="section !py-12 sm:!py-16"
             >
                 <div className="container mx-auto px-4 sm:px-8">
-                    <div className="section-header animate-up text-center mb-16">
+                    <div className="section-header animate-up text-center !mb-8">
                         <span className="section-subtitle text-[var(--clr-accent)] font-mono uppercase tracking-widest text-sm mb-2 block">
                             {t.education.subtitle}
                         </span>

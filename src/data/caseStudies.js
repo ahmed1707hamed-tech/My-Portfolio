@@ -8,25 +8,25 @@ export const caseStudyLabels = {
 export const caseStudies = {
   'telemedicine-devops-project': {
     en: {
-      problem: 'A telemedicine service needs a frontend, backend, and database that can scale and stay observable in production, instead of a single manually managed deployment.',
+      problem: 'A telemedicine service needs a frontend, backend, and database that can be deployed, updated, and monitored consistently, instead of a single manually managed deployment.',
       solution: 'Built a full-stack telemedicine platform (frontend, backend, PostgreSQL) and applied DevOps practices end to end: containerized with Docker, orchestrated on Kubernetes, CI/CD with GitHub Actions, infrastructure provisioned with Terraform, configuration with Ansible, monitoring with Prometheus and Grafana, and Nginx as the entry point, all on AWS.',
-      result: 'A scalable telemedicine platform running on AWS with automated delivery, infrastructure as code, and monitoring in place.',
+      result: 'A telemedicine platform deployed on AWS with automated delivery, infrastructure as code, and monitoring in place.',
     },
     ar: {
-      problem: 'خدمة الطب عن بُعد تحتاج واجهة أمامية وخلفية وقاعدة بيانات قابلة للتوسع وقابلة للمراقبة في بيئة الإنتاج، بدل نشر يدوي واحد.',
+      problem: 'خدمة الطب عن بُعد تحتاج واجهة أمامية وخلفية وقاعدة بيانات يمكن نشرها وتحديثها ومراقبتها باستمرار، بدل نشر يدوي واحد.',
       solution: 'بنيت منصة طب عن بُعد متكاملة (واجهة أمامية وخلفية وPostgreSQL) وطبّقت ممارسات DevOps من البداية للنهاية: الحاويات بـ Docker، والتنسيق على Kubernetes، وCI/CD عبر GitHub Actions، والبنية التحتية بـ Terraform، والإعداد بـ Ansible، والمراقبة بـ Prometheus وGrafana، وNginx كنقطة دخول، وكل ذلك على AWS.',
-      result: 'منصة طب عن بُعد قابلة للتوسع تعمل على AWS مع تسليم آلي وبنية تحتية ككود ومراقبة جاهزة.',
+      result: 'منصة طب عن بُعد منشورة على AWS مع تسليم آلي وبنية تحتية ككود ومراقبة جاهزة.',
     },
   },
   'smart-inventory-devops': {
     en: {
       problem: 'Inventory management needs a reliable system that can be deployed and updated consistently, without manual server setup each time.',
-      solution: 'Built a cloud-native inventory management system (frontend, backend, PostgreSQL) and deployed it on AWS using Docker containers, Kubernetes orchestration, a Jenkins CI/CD pipeline, Terraform for infrastructure, and Nginx.',
+      solution: 'Built an inventory management system (frontend, backend, PostgreSQL) and deployed it on AWS using Docker containers, Kubernetes orchestration, a Jenkins CI/CD pipeline, Terraform for infrastructure, and Nginx.',
       result: 'An inventory platform deployed on AWS with containerized services, automated pipeline delivery, and infrastructure defined as code.',
     },
     ar: {
       problem: 'إدارة المخزون تحتاج نظامًا موثوقًا يمكن نشره وتحديثه باستمرار، من غير إعداد يدوي للخوادم في كل مرة.',
-      solution: 'بنيت نظامًا سحابيًا لإدارة المخزون (واجهة أمامية وخلفية وPostgreSQL) ونشرته على AWS باستخدام حاويات Docker وتنسيق Kubernetes وخط CI/CD عبر Jenkins وTerraform للبنية التحتية وNginx.',
+      solution: 'بنيت نظامًا لإدارة المخزون (واجهة أمامية وخلفية وPostgreSQL) ونشرته على AWS باستخدام حاويات Docker وتنسيق Kubernetes وخط CI/CD عبر Jenkins وTerraform للبنية التحتية وNginx.',
       result: 'منصة مخزون منشورة على AWS بخدمات داخل حاويات وتسليم آلي عبر خط أنابيب وبنية تحتية معرفة ككود.',
     },
   },
@@ -38,20 +38,20 @@ export const caseStudies = {
     },
     ar: {
       problem: 'مراقبة حركة المرور لا تفيد إلا إذا كانت البيانات لحظية والنظام نفسه قابلًا للمراقبة، حتى تظهر الأعطال بدل أن تمر بصمت.',
-      solution: 'بنيت نظام مراقبة حركة مرور لحظيًا (متكامل مع PostgreSQL) مزودًا بـ CI/CD ومراقبة شاملة: Docker وKubernetes للنشر، وJenkins لخط الأنابيب، وPrometheus وGrafana وNginx للمراقبة والوصول.',
+      solution: 'بنيت نظام مراقبة حركة مرور لحظيًا (متكامل مع PostgreSQL) مزودًا بـ CI/CD ومراقبة: Docker وKubernetes للنشر، وJenkins لخط الأنابيب، وPrometheus وGrafana وNginx للمراقبة والوصول.',
       result: 'لوحة متابعة حركة مرور لحظية مع تسليم آلي ومراقبة عبر Prometheus وGrafana للنظام أثناء التشغيل.',
     },
   },
   'migration-app-aws': {
     en: {
-      problem: 'A Node.js application running on on-premise infrastructure is limited in scalability and availability compared with cloud hosting.',
+      problem: 'A Node.js application running on on-premise infrastructure is set up manually, so recreating the environment is slow and error-prone.',
       solution: 'Migrated the Node.js application from on-premise infrastructure to AWS, using Terraform to define and provision the cloud infrastructure.',
-      result: 'The application running on AWS with improved scalability and availability, and its infrastructure reproducible through Terraform.',
+      result: 'The application running on AWS, with its infrastructure defined in Terraform so the setup can be recreated.',
     },
     ar: {
-      problem: 'تطبيق Node.js يعمل على بنية تحتية محلية محدود في قابلية التوسع والتوافر مقارنة بالاستضافة السحابية.',
+      problem: 'تطبيق Node.js يعمل على بنية تحتية محلية يتم إعدادها يدويًا، فإعادة إنشاء البيئة بطيئة ومعرضة للأخطاء.',
       solution: 'رحّلت تطبيق Node.js من البنية التحتية المحلية إلى AWS، باستخدام Terraform لتعريف البنية التحتية السحابية وتجهيزها.',
-      result: 'التطبيق يعمل على AWS بقابلية توسع وتوافر أفضل، وبنيته التحتية قابلة لإعادة الإنشاء عبر Terraform.',
+      result: 'التطبيق يعمل على AWS، وبنيته التحتية معرفة في Terraform بحيث يمكن إعادة إنشاء الإعداد.',
     },
   },
   'student-serverless-api': {

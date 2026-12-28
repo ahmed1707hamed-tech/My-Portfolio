@@ -14,6 +14,7 @@ const ar = {
     skills: 'المهارات',
     projects: 'المشاريع',
     certifications: 'الشهادات',
+    experience: 'الخبرات',
     contact: 'تواصل معي',
     toggleMenu: 'فتح أو إغلاق القائمة',
     letsConnect: 'تواصل معي',
@@ -54,7 +55,7 @@ const ar = {
       { key: 'cicd', value: 'Jenkins, GitHub Actions' },
       { key: 'monitoring', value: 'Prometheus, Grafana' },
       { key: 'os', value: 'Linux (Admin), Windows Server' },
-      { key: 'networking', value: 'CCNA (Routing & Switching)' },
+      { key: 'networking', value: 'كورس CCNA (Routing & Switching)' },
       { key: 'status', value: 'متاح لفرص جديدة' },
     ],
     lead: 'من الدعم الفني والشبكات إلى DevOps.',
@@ -80,7 +81,7 @@ const ar = {
     subtitle: 'الخبرات',
     title: 'المهارات والتقنيات',
     description:
-      'مجموعة أدوات متكاملة لبناء وإدارة البنية التحتية السحابية الحديثة.',
+      'أدوات بستخدمها في المشاريع والتدريب وشغل الـIT.',
     prevAria: 'المهارات السابقة',
     nextAria: 'المهارات التالية',
     circularSkills: [
@@ -195,13 +196,13 @@ const ar = {
       'https://github.com/ahmed1707hamed-tech/devsecops_project':
         'تنفيذ خط DevSecOps متكامل يجمع بين أتمتة CI/CD وفحص الأمان، وبناء الحاويات باستخدام Docker، والنشر على Kubernetes، وتطبيق GitOps عبر Argo CD، والمراقبة باستخدام Prometheus و Grafana.',
       'https://github.com/ahmed1707hamed-tech/telemedicine-devops-project':
-        'منصة طب عن بُعد متكاملة وقابلة للتوسع مبنية بواجهة أمامية وخلفية وقاعدة بيانات PostgreSQL، مع تطبيق ممارسات DevOps عبر Docker و Kubernetes و GitHub Actions و Terraform و Ansible و Prometheus و Grafana و Nginx على AWS.',
+        'منصة طب عن بُعد مبنية بواجهة أمامية وخلفية وقاعدة بيانات PostgreSQL، مع تطبيق ممارسات DevOps عبر Docker و Kubernetes و GitHub Actions و Terraform و Ansible و Prometheus و Grafana و Nginx على AWS.',
       'https://github.com/ahmed1707hamed-tech/smart-inventory-devops':
-        'نظام سحابي لإدارة المخزون (واجهة أمامية وخلفية و PostgreSQL) منشور على AWS باستخدام Docker و Kubernetes و Jenkins و Terraform و Nginx.',
+        'نظام لإدارة المخزون (واجهة أمامية وخلفية و PostgreSQL) منشور على AWS باستخدام Docker و Kubernetes و Jenkins و Terraform و Nginx.',
       'https://github.com/ahmed1707hamed-tech/intelligent-traffic-devops':
-        'نظام مراقبة حركة مرور لحظي (متكامل مع PostgreSQL) مزود بـ CI/CD ومراقبة شاملة باستخدام Docker و Kubernetes و Jenkins و Prometheus و Grafana و Nginx.',
+        'نظام مراقبة حركة مرور لحظي (متكامل مع PostgreSQL) مزود بـ CI/CD ومراقبة باستخدام Docker و Kubernetes و Jenkins و Prometheus و Grafana و Nginx.',
       'https://github.com/ahmed1707hamed-tech/migration-app-aws':
-        'ترحيل تطبيق Node.js من البنية التحتية المحلية (On-Premise) إلى AWS، مما حسّن قابلية التوسع والتوافر باستخدام Terraform.',
+        'ترحيل تطبيق Node.js من البنية التحتية المحلية (On-Premise) إلى AWS، مع تعريف البنية التحتية باستخدام Terraform.',
       'https://github.com/ahmed1707hamed-tech/student-serverless-api':
         'بناء واجهة برمجة تطبيقات Serverless REST API باستخدام AWS Lambda و API Gateway لإدارة بيانات الطلاب.',
     },
@@ -209,27 +210,27 @@ const ar = {
       'End-to-End DevSecOps Pipeline':
         'تنفيذ خط DevSecOps متكامل يجمع بين أتمتة CI/CD وفحص الأمان، وبناء الحاويات باستخدام Docker، والنشر على Kubernetes، وتطبيق GitOps عبر Argo CD، والمراقبة باستخدام Prometheus و Grafana.',
       'Scalable Telemedicine Platform':
-        'منصة طب عن بُعد متكاملة وقابلة للتوسع مبنية بواجهة أمامية وخلفية وقاعدة بيانات PostgreSQL، مع تطبيق ممارسات DevOps عبر Docker و Kubernetes و GitHub Actions و Terraform و Ansible و Prometheus و Grafana و Nginx على AWS.',
+        'منصة طب عن بُعد مبنية بواجهة أمامية وخلفية وقاعدة بيانات PostgreSQL، مع تطبيق ممارسات DevOps عبر Docker و Kubernetes و GitHub Actions و Terraform و Ansible و Prometheus و Grafana و Nginx على AWS.',
       'Smart Inventory DevOps Platform':
-        'نظام سحابي لإدارة المخزون (واجهة أمامية وخلفية و PostgreSQL) منشور على AWS باستخدام Docker و Kubernetes و Jenkins و Terraform و Nginx.',
+        'نظام لإدارة المخزون (واجهة أمامية وخلفية و PostgreSQL) منشور على AWS باستخدام Docker و Kubernetes و Jenkins و Terraform و Nginx.',
       'Intelligent Traffic Dashboard':
-        'نظام مراقبة حركة مرور لحظي (متكامل مع PostgreSQL) مزود بـ CI/CD ومراقبة شاملة باستخدام Docker و Kubernetes و Jenkins و Prometheus و Grafana و Nginx.',
+        'نظام مراقبة حركة مرور لحظي (متكامل مع PostgreSQL) مزود بـ CI/CD ومراقبة باستخدام Docker و Kubernetes و Jenkins و Prometheus و Grafana و Nginx.',
       'On-Prem to AWS Migration':
-        'ترحيل تطبيق Node.js من البنية التحتية المحلية (On-Premise) إلى AWS، مما حسّن قابلية التوسع والتوافر باستخدام Terraform.',
+        'ترحيل تطبيق Node.js من البنية التحتية المحلية (On-Premise) إلى AWS، مع تعريف البنية التحتية باستخدام Terraform.',
       'Serverless Students API (AWS)':
         'بناء واجهة برمجة تطبيقات Serverless REST API باستخدام AWS Lambda و API Gateway لإدارة بيانات الطلاب.',
     },
   },
   certifications: {
-    subtitle: 'الشهادات',
-    title: 'الشهادات المهنية',
+    subtitle: 'التدريب',
+    title: 'شهادات الكورسات والتدريب',
     prevAria: 'الشهادة السابقة',
     nextAria: 'الشهادة التالية',
     verifyBadge: 'شهادة',
     viewCertificate: 'عرض الشهادة',
     coverTop: 'سجل الشهادات',
     verifiedWord: 'شهادات',
-    coverTitle: 'الشهادات والاعتمادات',
+    coverTitle: 'شهادات الكورسات',
     coverSubtitle: 'شهادات كورسات في DevOps والسحابة والشبكات وإدارة الأنظمة.',
     credentialsWord: 'شهادات',
     scrollOpen: 'دوس التالي للفتح',
@@ -290,10 +291,10 @@ const ar = {
         description:
           'تطوير حلول سحابية وحلول DevOps مع التركيز على الأتمتة والأمان والموثوقية.',
         responsibilities: [
-          'تصميم وتنفيذ أنظمة سحابية تركز على قابلية التوسع والأمان والأداء.',
+          'تصميم وتنفيذ أنظمة سحابية مع التركيز على الأمان والأتمتة.',
           'بناء خطوط CI/CD باستخدام Jenkins و GitHub Actions.',
           'نشر التطبيقات المعتمدة على الحاويات باستخدام Docker في بيئات Linux.',
-          'رفع موثوقية النظام وتقليل النشر اليدوي عبر الأتمتة.',
+          'أتمتة خطوات النشر لتقليل العمل اليدوي.',
         ],
         tags: [
           'Cloud',
@@ -347,7 +348,7 @@ const ar = {
       {
         phase: '05',
         title: 'البنية التحتية ككود (IaC)',
-        desc: 'أتمتة تجهيز البنية التحتية باستخدام Terraform لبناء بيئات قابلة للتوسع والتكرار.',
+        desc: 'أتمتة تجهيز البنية التحتية باستخدام Terraform لبناء بيئات قابلة للتكرار.',
         tags: ['Terraform', 'IaC', 'Automation', 'Scalability'],
       },
       {
@@ -466,7 +467,7 @@ const ar = {
   },
   footer: {
     description:
-      'أتمتة البنية التحتية وبناء حلول سحابية قابلة للتوسع بشغف.',
+      'أتمتة البنية التحتية وبناء حلول سحابية عملية.',
     statusBadge: 'متاح للفرص الوظيفية',
     linksHeader: '$ ls ./links',
     contactHeader: '$ cat ./contact',

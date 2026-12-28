@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 0,
     title: 'Scalable Telemedicine Platform',
-     desc: 'A scalable full-stack telemedicine platform built with frontend, backend, and PostgreSQL. Implemented DevOps practices using Docker, Kubernetes, GitHub Actions, Terraform, Ansible, Prometheus, Grafana, and Nginx on AWS.',
+     desc: 'A full-stack telemedicine platform built with frontend, backend, and PostgreSQL. Implemented DevOps practices using Docker, Kubernetes, GitHub Actions, Terraform, Ansible, Prometheus, Grafana, and Nginx on AWS.',
     image: 'https://drive.google.com/thumbnail?id=1fxiYpNCtv_DUPd5BXkBkGW62mEqCXuu5&sz=w1000',
     tags: ['AWS', 'Kubernetes', 'Terraform'],
     repo: 'https://github.com/ahmed1707hamed-tech/telemedicine-devops-project',
@@ -10,7 +10,7 @@ export const projects = [
   {
     id: 1,
     title: 'Smart Inventory DevOps Platform',
-     desc: 'A cloud-native inventory management system (frontend, backend, PostgreSQL) deployed on AWS using Docker, Kubernetes, Jenkins, Terraform, and Nginx.',
+     desc: 'An inventory management system (frontend, backend, PostgreSQL) deployed on AWS using Docker, Kubernetes, Jenkins, Terraform, and Nginx.',
     image: 'https://drive.google.com/thumbnail?id=1U0rh2lDPonW0dkxwnob3GNnMHt6AGR5-&sz=w1000',
     tags: ['Docker', 'Jenkins', 'AWS'],
     repo: 'https://github.com/ahmed1707hamed-tech/smart-inventory-devops',
@@ -26,7 +26,7 @@ export const projects = [
   {
     id: 3,
     title: 'On-Prem to AWS Migration',
-     desc: 'Migrated a Node.js application from on-premise infrastructure to AWS, improving scalability and availability using Terraform.',
+     desc: 'Migrated a Node.js application from on-premise infrastructure to AWS, with the cloud infrastructure defined in Terraform.',
     image: 'https://drive.google.com/thumbnail?id=10rvsZQKo6_ApNrpHIHzL4xrgQHvqxDwC&sz=w1000',
     tags: ['AWS', 'Terraform', 'Node.js'],
     repo: 'https://github.com/ahmed1707hamed-tech/Migration-app-aws',

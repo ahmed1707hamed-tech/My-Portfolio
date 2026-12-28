@@ -26,13 +26,13 @@ export const journeyPhases = [
   {
     phase: '05',
     title: 'Infrastructure as Code',
-    description: 'Automating infrastructure provisioning with Terraform to build scalable, repeatable environments.',
+    description: 'Automating infrastructure provisioning with Terraform to build repeatable environments.',
     tags: ['Terraform', 'IaC', 'Automation', 'Scalability'],
   },
   {
     phase: '06',
     title: 'Kubernetes & Observability',
-    description: 'Running workloads on Kubernetes with full observability using Prometheus, Grafana, and logging.',
+    description: 'Running workloads on Kubernetes with monitoring using Prometheus, Grafana, and logging.',
     tags: ['Kubernetes', 'Prometheus', 'Grafana', 'Logging', 'Monitoring'],
   },
 ];
